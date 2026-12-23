@@ -1,0 +1,114 @@
+/**
+ * review.ts
+ * What it does: takes a finished round and grades every move in it.
+ * Why it exists: the review is the lesson. It compares each decision with perfect play.
+ */
+import type { Action, Case, Habit, Move } from '../engine/types';
+import { decisionScore, gradeMove, step } from '../engine/grade';
+import { makeSolver, type Solver } from '../engine/solver';
+import { explain, type Explained } from './explain';
+
+/** One move in the review. */
+export interface ReviewedMove extends Move, Explained {
+  minutes: number;
+}
+
+export interface Review {
+  moves: ReviewedMove[];
+  yourMinutes: number;
+  /** What perfect play would have done with this same fault, and how long it takes. */
+  perfect: Action[];
+  perfectMinutes: number;
+  /** Average minutes for perfect play before anyone knows the fault. */
+  startValue: number;
+  totalLost: number;
+  score: number;
+  habits: Record<Habit, number>;
+  /** The habit that cost the most, or null if nothing was lost. */
+  topHabit: Habit | null;
+  /** Index of the most expensive move, or null if nothing was lost. */
+  worst: number | null;
+}
+
+/** Totals below this are rounding, not lost minutes. */
+const NOTHING = 1e-6;
+
+const minutesOf = (c: Case, a: Action): number =>
+  (a.kind === 'test' ? c.tests[a.i]?.min : c.parts[a.i]?.swapMin) ?? 0;
+
+/** Minutes for a list of moves. */
+export const totalMinutes = (c: Case, moves: readonly Action[]): number =>
+  moves.reduce((sum, a) => sum + minutesOf(c, a), 0);
+
+/** The moves perfect play makes when part `fault` is the broken one. */
+export function perfectPlay(c: Case, solver: Solver, start: number, fault: number): Action[] {
+  const out: Action[] = [];
+  for (let S = start; S;) {
+    const a = solver.best(S);
+    out.push(a);
+    S = step(c, S, a, fault);
+  }
+  return out;
+}
+
+const noHabits = (): Record<Habit, number> => ({
+  'swapped-too-early': 0,
+  'already-knew': 0,
+  'weak-split': 0,
+  'ruled-out-part': 0,
+});
+
+/** The habit with the most lost minutes, or null. */
+export function biggest(habits: Record<Habit, number>): Habit | null {
+  const [top] = (Object.entries(habits) as [Habit, number][]).sort((a, b) => b[1] - a[1]);
+  return top && top[1] > NOTHING ? top[0] : null;
+}
+
+/** Grade a whole round. `opening` moves were made for the learner and are not graded. */
+export function reviewRound(
+  c: Case,
+  fault: number,
+  played: readonly Action[],
+  opening: readonly Action[] = [],
+): Review {
+  const solver = makeSolver(c);
+  const start = opening.reduce((S, a) => step(c, S, a, fault), c.start);
+  const habits = noHabits();
+  const moves: ReviewedMove[] = [];
+  let S = start;
+  for (const action of played) {
+    const { lost, grade, tag } = gradeMove(c, solver, S, action);
+    const after = step(c, S, action, fault);
+    const best = solver.best(S);
+    const fixed = after === 0;
+    const reason = explain({ c, solver, S, action, best, lost, tag, fixed });
+    moves.push({
+      before: S,
+      action,
+      after,
+      lost,
+      grade,
+      tag,
+      best,
+      minutes: minutesOf(c, action),
+      ...reason,
+    });
+    if (tag !== 'none') habits[tag] += lost;
+    S = after;
+  }
+  const totalLost = moves.reduce((sum, m) => sum + m.lost, 0);
+  const perfect = perfectPlay(c, solver, start, fault);
+  const costliest = moves.reduce((top, m, i) => (m.lost > (moves[top]?.lost ?? 0) ? i : top), 0);
+  return {
+    moves,
+    yourMinutes: totalMinutes(c, played),
+    perfect,
+    perfectMinutes: totalMinutes(c, perfect),
+    startValue: solver.V(start),
+    totalLost,
+    score: decisionScore(solver.V(start), totalLost),
+    habits,
+    topHabit: biggest(habits),
+    worst: totalLost > NOTHING ? costliest : null,
+  };
+}
