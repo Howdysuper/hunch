@@ -51,19 +51,18 @@ export function ListView({ c, moment, onAct }: BoardProps): JSX.Element {
                   <button
                     type="button"
                     className={ui.button}
-                    aria-label={`Run check: ${test.name} ${minutes(test.min)}`}
                     onClick={() => onAct({ kind: 'test', i: k })}
                   >
-                    Check, {minutes(test.min)}
+                    Check <span className="hidden">{test.name}</span> {minutes(test.min)}
                   </button>
                 )}
                 <button
                   type="button"
                   className={ui.button}
-                  aria-label={`${p.fix ?? `Replace ${p.name}`}, ${minutes(p.swapMin)}`}
                   onClick={() => onAct({ kind: 'swap', i })}
                 >
-                  {p.fix ?? 'Replace'}, {minutes(p.swapMin)}
+                  {p.fix ?? 'Replace'} {!p.fix && <span className="hidden">{p.name}</span>}{' '}
+                  {minutes(p.swapMin)}
                 </button>
               </div>
             )}

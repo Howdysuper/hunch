@@ -1,0 +1,70 @@
+/* cases.module.css: one line per case, like a job sheet. */
+.title {
+  margin: var(--s6) 0 var(--s2);
+}
+.list {
+  list-style: none;
+  border-top: 1.5px solid var(--ink);
+}
+.list li {
+  display: grid;
+  grid-template-columns: 9rem 1fr auto;
+  gap: var(--s2) var(--s5);
+  align-items: center;
+  padding: var(--s3) 0;
+  border-bottom: 1px solid var(--line);
+}
+.list h3 {
+  font-size: var(--t-l);
+}
+.list h3 a {
+  display: inline-block;
+  padding: var(--s1) 0;
+  color: var(--ink);
+}
+.best {
+  font-size: var(--t-s);
+}
+.next {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--s5) var(--s6);
+  margin-top: var(--s4);
+  padding: var(--s5);
+  background: var(--sheet);
+  border: 1.5px solid var(--ink);
+}
+.habits {
+  display: grid;
+  gap: var(--s2);
+  font-size: var(--t-s);
+}
+.habits dd {
+  display: flex;
+  gap: var(--s2);
+  align-items: center;
+  padding-right: 9rem;
+}
+.habits dd > :first-child {
+  flex: none;
+  min-width: 2px;
+  height: 0.75rem;
+  background: var(--suspect);
+}
+.habits dd > :last-child {
+  white-space: nowrap;
+}
+.open {
+  margin-top: var(--s4);
+}
+@media (max-width: 40em) {
+  .list li {
+    grid-template-columns: 5.5rem 1fr;
+  }
+  .best {
+    grid-column: 2;
+  }
+  .next {
+    padding: var(--s4);
+  }
+}

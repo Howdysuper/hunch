@@ -1,0 +1,19 @@
+/* mini.module.css */
+.mini {
+  width: 100%;
+  height: 4.5rem;
+}
+.mini path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 8;
+}
+.mini rect {
+  fill: var(--sheet);
+  stroke: var(--ink-soft);
+  stroke-width: 8;
+}
+.mini rect[data-suspect='true'] {
+  fill: var(--suspect-wash);
+  stroke: var(--suspect);
+}

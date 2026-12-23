@@ -4,17 +4,19 @@
  * Why it exists: the next step depends on where the round came from: the next case, the next
  * lesson, or sending a result to a teacher.
  */
-import type { JSX } from 'react';
+import { lazy, Suspense, type JSX } from 'react';
 import { lessonById } from '../../cases/lessons';
 import { HABITS } from '../../game/habits';
 import type { Review } from '../../game/review';
 import type { Round } from '../../game/round';
 import { nextAfter } from '../../game/sources';
-import { SendResult } from '../class/SendResult';
 import ui from '../parts/ui.module.css';
 import { linkTo } from '../router';
 import { useGame } from '../store';
 import s from './review.module.css';
+
+// Only class mode needs QR codes, so everyone else skips that download.
+const SendResult = lazy(() => import('../class/SendResult'));
 
 export function AfterReview({ round, review }: { round: Round; review: Review }): JSX.Element {
   const again = useGame((g) => g.again);
@@ -28,7 +30,11 @@ export function AfterReview({ round, review }: { round: Round; review: Review })
           <strong>The idea:</strong> {HABITS[lesson.habit].idea}
         </p>
       )}
-      {source.kind === 'class' && <SendResult source={source} round={round} review={review} />}
+      {source.kind === 'class' && (
+        <Suspense fallback={null}>
+          <SendResult source={source} round={round} review={review} />
+        </Suspense>
+      )}
       <div className={ui.row}>
         {next && (
           <a className={`${ui.button} ${ui.main}`} href={linkTo('play', { ...next })}>

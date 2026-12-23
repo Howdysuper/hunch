@@ -1,0 +1,84 @@
+/* how.module.css */
+.switches {
+  position: relative;
+  overflow-x: auto;
+  background: var(--sheet);
+  border: 1.5px solid var(--ink);
+}
+.row {
+  display: grid;
+  grid-template-columns: minmax(9rem, 2fr) repeat(3, minmax(5rem, 1fr)) minmax(6rem, 1fr);
+  gap: var(--s2);
+  align-items: center;
+  min-width: 34rem;
+  padding: var(--s2) var(--s4);
+  border-bottom: 1px solid var(--line);
+}
+.row:last-child {
+  border-bottom: 0;
+}
+.row > p {
+  font-size: var(--t-s);
+}
+.row > strong {
+  font-size: var(--t-s);
+  text-align: center;
+}
+.row button,
+.row > span {
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+  border-radius: 3px;
+}
+.row button {
+  background: var(--paper);
+  border: 1.5px solid var(--ink-soft);
+}
+.row button[data-on='true'] {
+  color: #fff;
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.row > span[data-on='true'] {
+  font-weight: 600;
+  background: var(--suspect-wash);
+  outline: 2px solid var(--suspect);
+  outline-offset: -2px;
+}
+.row > span[data-on='false'] {
+  color: var(--ink-soft);
+}
+.text {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s6);
+}
+.text section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s3);
+}
+.text ul {
+  display: grid;
+  gap: var(--s2);
+  padding-left: 1.25rem;
+}
+.text pre {
+  margin: 0;
+  padding: var(--s3) var(--s4);
+  overflow-x: auto;
+  font-family: var(--numbers);
+  font-size: var(--t-s);
+  line-height: 1.6;
+  background: var(--sheet);
+  border: 1.5px solid var(--ink);
+}
+.text kbd {
+  padding: 0 var(--s2);
+  font-family: var(--numbers);
+  font-size: var(--t-s);
+  background: var(--sheet);
+  border: 1.5px solid var(--ink-soft);
+  border-radius: 3px;
+}

@@ -4,10 +4,27 @@
  * Why it exists: screens that a first-time player does not need are loaded later, so the first
  * case appears as fast as possible.
  */
-import { Suspense, type JSX } from 'react';
+import { lazy, Suspense, type JSX } from 'react';
 import { linkTo, usePlace, type Route } from './ui/router';
 import { Play } from './ui/screens/Play';
 import s from './ui/app.module.css';
+
+const Cases = lazy(() => import('./ui/screens/Cases'));
+const Build = lazy(() => import('./ui/screens/Build'));
+const Open = lazy(() => import('./ui/screens/Open'));
+const Class = lazy(() => import('./ui/screens/Class'));
+const Join = lazy(() => import('./ui/screens/Join'));
+const How = lazy(() => import('./ui/screens/How'));
+
+const SCREENS = {
+  play: Play,
+  cases: Cases,
+  build: Build,
+  open: Open,
+  class: Class,
+  join: Join,
+  how: How,
+};
 
 const LINKS: { route: Route; label: string }[] = [
   { route: 'cases', label: 'Cases' },
@@ -18,6 +35,7 @@ const LINKS: { route: Route; label: string }[] = [
 
 export function App(): JSX.Element {
   const { route, params } = usePlace();
+  const Screen = SCREENS[route];
   return (
     <>
       <a className="hidden skip" href="#main" onClick={skipToMain}>
@@ -42,7 +60,7 @@ export function App(): JSX.Element {
         ))}
       </nav>
       <Suspense fallback={null}>
-        <Play params={params} />
+        <Screen params={params} />
       </Suspense>
     </>
   );

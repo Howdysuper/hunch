@@ -13,7 +13,7 @@ interface ShareProps {
   link: string;
   /** What the QR code is for, such as "Scan to play this case". */
   label: string;
-  file: { name: string; text: string };
+  file?: { name: string; text: string };
 }
 
 export function Share({ link, label, file }: ShareProps): JSX.Element {
@@ -23,7 +23,7 @@ export function Share({ link, label, file }: ShareProps): JSX.Element {
       await navigator.clipboard.writeText(link);
       setSaid('Link copied.');
     } catch {
-      setSaid('Copying is blocked here. Use the file instead.');
+      setSaid('Copying is blocked in this browser. Use the QR code instead.');
     }
   };
   return (
@@ -35,13 +35,15 @@ export function Share({ link, label, file }: ShareProps): JSX.Element {
           <button type="button" className={ui.button} onClick={() => void copy()}>
             Copy link
           </button>
-          <button
-            type="button"
-            className={ui.button}
-            onClick={() => downloadText(file.name, file.text, 'application/json')}
-          >
-            Save as a file
-          </button>
+          {file && (
+            <button
+              type="button"
+              className={ui.button}
+              onClick={() => downloadText(file.name, file.text, 'application/json')}
+            >
+              Save as a file
+            </button>
+          )}
         </div>
         <p role="status" className={ui.small}>
           {said}

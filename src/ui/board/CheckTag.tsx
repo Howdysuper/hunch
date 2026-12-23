@@ -13,16 +13,15 @@ interface CheckTagProps {
   reading: 'good' | 'bad' | null;
   flipped: boolean;
   height: number;
-  played: boolean;
-  better: boolean;
+  /** A label for the review, such as "Your move". */
+  pin: string | undefined;
   onAim: (on: boolean) => void;
   onRun: (() => void) | undefined;
 }
 
 export function CheckTag(props: CheckTagProps): JSX.Element | null {
-  const { test, reading, flipped, height, played, better, onAim, onRun } = props;
+  const { test, reading, flipped, height, pin, onAim, onRun } = props;
   if (!test) return null;
-  const result = reading && `${test[reading]}, ${reading}`;
   return (
     <button
       type="button"
@@ -30,10 +29,8 @@ export function CheckTag(props: CheckTagProps): JSX.Element | null {
       style={{ height }}
       data-reading={reading ?? 'none'}
       data-flipped={flipped}
-      data-played={played}
-      data-better={better}
+      data-pin={pin}
       disabled={!onRun}
-      aria-label={`${test.name} ${test.min} min.${result ? ` Read: ${result}.` : ''}`}
       onClick={onRun}
       onPointerEnter={() => onAim(true)}
       onPointerLeave={() => onAim(false)}

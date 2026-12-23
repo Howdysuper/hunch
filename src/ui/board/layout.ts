@@ -38,6 +38,7 @@ export interface Layout {
 
 const GAP = 40; // between columns; the test points sit in the middle of it
 const EDGE = 28; // room at each side for wires that fold back
+const DEAD_END = 10; // a part that feeds nothing has a short stub, clear of other wires
 const ROW_GAP = 26;
 const NARROW = 190; // boxes slimmer than this need taller text areas
 const IDEAL_BOX = 200;
@@ -91,7 +92,7 @@ export function layOut(parts: readonly Pick<Part, 'fedBy'>[], dead: number, widt
   const w = Math.min(MAX_BOX, Math.floor((width - 2 * EDGE - (cols - 1) * GAP) / cols));
   const left = Math.max(EDGE, Math.floor((width - cols * w - (cols - 1) * GAP) / 2));
   const h = w < NARROW ? 104 : 68;
-  const box = { w, h, tagTop: h + 10, tagH: w < NARROW ? 78 : 50 };
+  const box = { w, h, tagTop: h + 10, tagH: w < NARROW ? 88 : 50 };
   const rowH = box.tagTop + box.tagH + ROW_GAP;
 
   // A band is one pass across the screen. Inside a band, each lane in use gets a row.
@@ -107,7 +108,8 @@ export function layOut(parts: readonly Pick<Part, 'fedBy'>[], dead: number, widt
       const step = (depth[i] ?? 0) % cols;
       const x = left + (flipped ? cols - 1 - step : step) * (w + GAP);
       const y = top + used.indexOf(lane[i] ?? 0) * rowH;
-      const probe = { x: flipped ? x - GAP / 2 : x + w + GAP / 2, y: y + h / 2 };
+      const reach = parts.some((p) => p.fedBy === i) ? GAP / 2 : DEAD_END;
+      const probe = { x: flipped ? x - reach : x + w + reach, y: y + h / 2 };
       spots.push({ i, x, y, flipped, depth: depth[i] ?? 0, probe });
     }
     top += used.length * rowH;

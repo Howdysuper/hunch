@@ -6,7 +6,7 @@
 import { useEffect, useRef, type JSX } from 'react';
 import type { Part } from '../../engine/types';
 import type { PartState } from '../../game/round';
-import { minutes, plural } from '../../game/words';
+import { plural } from '../../game/words';
 import { Tally } from './Tally';
 import s from './board.module.css';
 
@@ -25,15 +25,15 @@ interface PartBoxProps {
   /** This is the part that is not working. */
   dead: boolean;
   aimed: boolean;
-  played: boolean;
-  better: boolean;
+  /** A label for the review, such as "Your move". */
+  pin: string | undefined;
   asking: boolean;
   onAsk: ((on: boolean) => void) | undefined;
   onReplace: () => void;
 }
 
 export function PartBox(props: PartBoxProps): JSX.Element | null {
-  const { part, state, dead, aimed, played, better, asking, onAsk, onReplace } = props;
+  const { part, state, dead, aimed, pin, asking, onAsk, onReplace } = props;
   const box = useRef<HTMLButtonElement>(null);
   const confirm = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -45,8 +45,10 @@ export function PartBox(props: PartBoxProps): JSX.Element | null {
     onAsk?.(false);
     box.current?.focus();
   };
-  const seen = plural(part.prior, 'failure');
-  const label = `${part.name}, ${dead ? 'not working, ' : ''}${STATE_WORDS[state]}, ${seen} in the repair log, ${minutes(part.swapMin)} to fix`;
+  const replace = (): void => {
+    onReplace();
+    box.current?.focus(); // this panel is about to close, so do not lose the keyboard
+  };
 
   return (
     <>
@@ -56,15 +58,15 @@ export function PartBox(props: PartBoxProps): JSX.Element | null {
         className={s.part}
         data-state={state}
         data-aimed={aimed}
-        data-played={played}
-        data-better={better}
-        aria-label={label}
+        data-pin={pin}
         aria-expanded={onAsk ? asking : undefined}
         disabled={!onAsk}
         onClick={() => onAsk?.(!asking)}
       >
         <span className={s.name}>{part.name}</span>
+        {dead && <span className="hidden">not working</span>}
         <span className={s.state}>{STATE_WORDS[state]}</span>
+        <span className="hidden">{plural(part.prior, 'failure')} in the repair log</span>
         <Tally count={part.prior} />
         <span className={`${s.cost} num`}>fix {part.swapMin} min</span>
       </button>
@@ -75,7 +77,7 @@ export function PartBox(props: PartBoxProps): JSX.Element | null {
           aria-label={`Replace ${part.name}?`}
           onKeyDown={(e) => e.key === 'Escape' && close()}
         >
-          <button ref={confirm} type="button" className={s.replace} onClick={onReplace}>
+          <button ref={confirm} type="button" className={s.replace} onClick={replace}>
             {part.fix ?? `Replace ${part.name}`}
             <span className="num">{part.swapMin} min</span>
           </button>

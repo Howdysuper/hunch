@@ -1,0 +1,139 @@
+/**
+ * How.tsx
+ * What it does: explains the engine, what it assumes, similar products, and your data.
+ * Why it exists: we say the limits before anyone has to ask.
+ */
+import { useState, type JSX } from 'react';
+import { deleteEverything } from '../../data/db';
+import { Switches } from '../how/Switches';
+import ui from '../parts/ui.module.css';
+import s from '../how/how.module.css';
+
+const SIMILAR = [
+  {
+    name: 'Faultpath',
+    url: 'https://faultpath.org',
+    what: 'practice for factory maintenance, where every check costs time.',
+  },
+  {
+    name: 'Faultline101',
+    url: 'https://faultline101.com',
+    what: 'industrial scenarios with 3D machines, for trade workers.',
+  },
+  {
+    name: 'TEAMS-RDS',
+    url: 'https://teamqsi.com',
+    what: 'field service software that compares a trainee with its own best choice.',
+  },
+];
+
+export default function How(): JSX.Element {
+  return (
+    <main id="main" className={`${ui.page} ${ui.narrow} ${s.text}`}>
+      <section>
+        <h1>How it works</h1>
+        <p>
+          Hunch never guesses what a good move is. It works it out: for every list of suspects, it
+          tries every useful move and keeps the fastest one on average.
+        </p>
+      </section>
+      <section>
+        <h2>1. Suspects are switches</h2>
+        <p>
+          Each part is a switch: on means suspected, off means cleared. A check splits the switches
+          into two groups. Flip some and watch.
+        </p>
+        <Switches />
+      </section>
+      <section>
+        <h2>2. Every list has a value</h2>
+        <p>
+          The value is the average minutes left with perfect play. To find it, try every move and
+          keep the cheapest:
+        </p>
+        <pre tabIndex={0}>
+          {`a check   = its minutes
+          + chance it reads bad  x value of the "bad" list
+          + chance it reads good x value of the "good" list
+
+a repair  = its minutes
+          + chance it was not that part x value of the rest`}
+        </pre>
+        <p>
+          The value of a long list needs the values of shorter ones. Each answer is saved, so no
+          list is worked out twice.
+        </p>
+      </section>
+      <section>
+        <h2>3. Your score is about choices</h2>
+        <p>
+          Minutes lost is the cost of your move minus the cost of the best move. A lucky guess still
+          loses minutes. The score is 100 when nothing is lost.
+        </p>
+      </section>
+      <section>
+        <h2>What it assumes</h2>
+        <ul>
+          <li>Exactly one part is broken.</li>
+          <li>Checks never lie, and a repair always works.</li>
+          <li>
+            The failure counts and minutes in the ready cases are estimates for teaching. They were
+            not measured.
+          </li>
+          <li>Hunch is practice. It is not a repair guide for real powered equipment.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Similar products</h2>
+        <p>Practicing fault finding on a computer is not a new idea. These came first:</p>
+        <ul>
+          {SIMILAR.map((x) => (
+            <li key={x.name}>
+              <a href={x.url} rel="noreferrer">
+                {x.name}
+              </a>
+              : {x.what}
+            </li>
+          ))}
+        </ul>
+        <p>
+          What we added: you draw your own machine, and the best moves are computed from the
+          drawing. Choosing the most useful measurement comes from published research, starting with
+          de Kleer and Williams (1987), “Diagnosing Multiple Faults”.
+        </p>
+      </section>
+      <section>
+        <h2>Keyboard</h2>
+        <p>
+          <kbd>Tab</kbd> or the arrow keys move along the wires. <kbd>Enter</kbd> runs a check or
+          opens a part. <kbd>Esc</kbd> closes a part. “Show as a list” turns the diagram into text.
+        </p>
+      </section>
+      <YourData />
+    </main>
+  );
+}
+
+function YourData(): JSX.Element {
+  const [said, setSaid] = useState('');
+  const erase = async (): Promise<void> => {
+    if (!window.confirm('Delete every case, score, class and result on this device?')) return;
+    await deleteEverything();
+    setSaid('Everything was deleted.');
+  };
+  return (
+    <section>
+      <h2>Your data</h2>
+      <p>
+        Cases, scores and class results are saved on this device only. There is no account and no
+        server. Hunch works with no internet after the first visit.
+      </p>
+      <div className={ui.row}>
+        <button type="button" className={ui.button} onClick={() => void erase()}>
+          Delete everything
+        </button>
+        <p role="status">{said}</p>
+      </div>
+    </section>
+  );
+}

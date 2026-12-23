@@ -77,6 +77,9 @@
   border: 1.5px solid var(--ink-soft);
   border-radius: 3px;
 }
+select.input {
+  padding-inline: var(--s2);
+}
 .input[aria-invalid='true'] {
   border-color: var(--suspect);
   border-width: 2.5px;

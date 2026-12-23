@@ -22,6 +22,8 @@ export interface BoardProps {
   /** Moves to point at in the review. */
   played?: Action | undefined;
   better?: Action | undefined;
+  /** What to call the better move. */
+  betterLabel?: string;
 }
 
 const same = (a: Action | undefined, kind: Action['kind'], i: number): boolean =>
@@ -38,7 +40,8 @@ function walk(e: KeyboardEvent<HTMLElement>): void {
   stops[(at + by + stops.length) % stops.length]?.focus();
 }
 
-export function Board({ c, moment, onAct, played, better }: BoardProps): JSX.Element {
+export function Board(props: BoardProps): JSX.Element {
+  const { c, moment, onAct, played, better, betterLabel = 'Better move' } = props;
   const [ref, width] = useWidth<HTMLDivElement>();
   const plan = useMemo(() => (width ? layOut(c.parts, c.dead, width) : null), [c, width]);
   /** The check being pointed at: its whole path lights up. */
@@ -50,6 +53,12 @@ export function Board({ c, moment, onAct, played, better }: BoardProps): JSX.Ele
   const origin = moment.lastAt === null ? 0 : (plan?.spots[moment.lastAt]?.depth ?? 0);
   const stepsAway = (i: number): CSSProperties =>
     ({ '--step': Math.abs((plan?.spots[i]?.depth ?? 0) - origin) }) as CSSProperties;
+
+  /** The label to pin on a move in the review, if it has one. */
+  const pin = (kind: Action['kind'], i: number): string | undefined => {
+    if (same(better, kind, i)) return betterLabel;
+    return same(played, kind, i) ? 'Your move' : undefined;
+  };
 
   const act = (a: Action): void => {
     setAsking(null);
@@ -84,8 +93,7 @@ export function Board({ c, moment, onAct, played, better }: BoardProps): JSX.Ele
               state={state}
               dead={spot.i === c.dead}
               aimed={has(covers, spot.i)}
-              played={same(played, 'swap', spot.i)}
-              better={same(better, 'swap', spot.i)}
+              pin={pin('swap', spot.i)}
               asking={asking === spot.i}
               onAsk={onAct && !moment.fixed ? (on) => setAsking(on ? spot.i : null) : undefined}
               onReplace={() => act({ kind: 'swap', i: spot.i })}
@@ -96,8 +104,7 @@ export function Board({ c, moment, onAct, played, better }: BoardProps): JSX.Ele
                 reading={moment.readings[test] ?? null}
                 flipped={spot.flipped}
                 height={plan.box.tagH}
-                played={same(played, 'test', test)}
-                better={same(better, 'test', test)}
+                pin={pin('test', test)}
                 onAim={(on) => setAimed(on ? test : null)}
                 onRun={onAct && !moment.fixed ? () => act({ kind: 'test', i: test }) : undefined}
               />
