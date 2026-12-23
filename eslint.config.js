@@ -5,7 +5,18 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import globals from 'globals';
 
 export default tseslint.config(
-  { ignores: ['dist', 'coverage', 'docs/api', 'public', 'dev-dist', 'node_modules', 'scripts'] },
+  {
+    ignores: [
+      'dist',
+      'dist-design',
+      'coverage',
+      'docs/api',
+      'public',
+      'dev-dist',
+      'node_modules',
+      'scripts',
+    ],
+  },
   js.configs.recommended,
   ...tseslint.configs.strict,
   {

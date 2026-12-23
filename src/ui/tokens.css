@@ -14,6 +14,16 @@
   --good-wash: #e3f0e8;
   --reading: #2b5f9e;
   --reading-wash: #e6eef8;
+  --white: #fff;
+
+  /* The bench: green rubber, warm light, and the shadow under a floating part. */
+  --mat: #1f5145;
+  --mat-line: rgb(225 238 220 / 0.16);
+  --glow: rgb(255 190 70 / 0.8);
+  --glow-soft: rgb(255 214 130 / 0.38);
+  --hot: #e06a33;
+  --awake: #b9d6f5;
+  --shadow: rgb(16 30 26 / 0.3);
 
   --words: 'IBM Plex Sans', system-ui, sans-serif;
   --numbers: 'IBM Plex Mono', ui-monospace, monospace;

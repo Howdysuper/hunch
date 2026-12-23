@@ -51,3 +51,31 @@ One entry per choice that shaped the code.
 
 - **Why:** the QR code tools are a third of the code, and a first-time player does not need them. The service worker still saves everything for offline use.
 - **Turned down:** one big file.
+
+## 11. We changed our minds about 3D
+
+- **Before:** the requirements said "no 3D machines", because 3D is often decoration and we could not explain a big 3D program.
+- **What changed:** we found a job for it. A part that floats means "I am not sure about this one", and a part that settles means "this one is fine". The picture now shows the list of suspects, which is the thing the app teaches.
+- **What keeps it honest:** the game does not need it. The flat board has the same labels in the same places, and slow computers never load a slow bench.
+- **Turned down:** 3D with no flat version, and a camera you can move. Moving the camera is one more thing to learn, and it does not help you find the fault.
+- **Still open:** six people try both views on February 1 to 5. If it does not help, or slows people down, we cut it.
+
+## 12. Parts are made by code, not downloaded
+
+- **Why:** anyone can type a machine that we never thought of. 23 shapes made from boxes and rods cover almost any name, and the last word of the name picks one: a "motor cable" is a cable. There is no license to track, and no model to load.
+- **Turned down:** 3D models from the internet. They would not match each other, and we could not make one for a machine that a judge just invented.
+
+## 13. An empty hole in the shape of the part
+
+- **Why:** workshops paint the outline of each tool on the wall, so you can see what is missing. A suspect leaves its hole empty. You can count the holes without reading a word.
+- **Turned down for now:** an instruction sheet and parts on threads. All three are in `design/`, for the team to choose from. Run `npm run dev` and open `/design/`.
+
+## 14. The flat pictures are photos of the 3D parts
+
+- **Why:** one kit to change, and both views always agree. All 26 pictures together are 56 KB.
+- **Turned down:** drawing a second set of icons by hand.
+
+## 15. Branches share a row
+
+- **Why:** each branch used to get its own row, so the greenhouse needed five rows and a lot of scrolling. Now a branch runs back underneath the part that feeds it, and it needs three.
+- **Turned down:** letting people drag the boxes around.

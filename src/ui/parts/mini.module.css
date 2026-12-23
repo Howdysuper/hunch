@@ -1,11 +1,10 @@
 /* mini.module.css: a small cutting mat with the machine on it. */
 .mini {
-  --grid-line: rgb(225 238 220 / 0.16);
   padding: var(--s1);
-  background-color: #1f5145;
+  background-color: var(--mat);
   background-image:
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    linear-gradient(var(--mat-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--mat-line) 1px, transparent 1px);
   background-size: 0.75rem 0.75rem;
   border-radius: 3px;
 }
@@ -14,4 +13,12 @@
   width: 100%;
   height: 6rem;
   overflow: visible;
+}
+/* Dark wires would disappear on the green mat. */
+.mini svg path {
+  fill: var(--paper);
+  stroke: var(--paper);
+}
+.mini svg g > path {
+  fill: none;
 }

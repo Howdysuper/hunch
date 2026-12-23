@@ -31,7 +31,7 @@
   flex: none;
   min-width: 0;
   border-right: 1.5px solid var(--sheet);
-  color: #fff;
+  color: var(--white);
   animation: pull 260ms var(--ease);
   transform-origin: left;
 }
@@ -54,7 +54,7 @@
   text-decoration: underline;
 }
 .blocks button:focus-visible {
-  outline-color: #fff;
+  outline-color: var(--white);
   outline-offset: -5px;
 }
 .blocks li[data-tone='check'] {
@@ -68,7 +68,7 @@
 }
 /* Lost time is striped as well as orange, so it does not rely on color. */
 .blocks li[data-tone='lost'] {
-  background: repeating-linear-gradient(-45deg, #a83414 0 7px, #b93b19 7px 14px);
+  background: repeating-linear-gradient(-45deg, var(--suspect-ink) 0 7px, #b93b19 7px 14px);
 }
 .blocks li[data-picked='true'] {
   box-shadow: inset 0 -6px 0 var(--ink);

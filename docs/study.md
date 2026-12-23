@@ -45,6 +45,23 @@ Five new people. Open the first screen, hand over the laptop, and say nothing. W
 | P9   |                       |                           |            |                    |
 | P10  |                       |                           |            |                    |
 
+## The bench test: keep 3D or cut it? February 1 to 5
+
+**Question:** does the 3D bench help, or is it only nice to look at?
+
+Six people. Three start in 3D, and three start with "Flat view". Each person plays the robot, then switches and plays the coffee maker. After the first check, ask: "What just changed, and which parts could still be broken?"
+
+**Keep it if** at least 5 of 6 answer correctly in 3D, nobody is slower or more confused than with the flat view, and it runs smoothly on the competition laptop. **If not, cut it.** The flat app is complete without it.
+
+| Code | Started in | Correct in 3D? | Correct in flat? | Which did they choose? | What confused them |
+| ---- | ---------- | -------------- | ---------------- | ---------------------- | ------------------ |
+| B1   | 3D         |                |                  |                        |                    |
+| B2   | Flat       |                |                  |                        |                    |
+| B3   | 3D         |                |                  |                        |                    |
+| B4   | Flat       |                |                  |                        |                    |
+| B5   | 3D         |                |                  |                        |                    |
+| B6   | Flat       |                |                  |                        |                    |
+
 ## Test 3: does it teach? February 8 to 21
 
 **Question:** do people who practice with Hunch make better choices on machines they have not seen?
@@ -65,6 +82,8 @@ Do not change the rules of the game during the study.
 
 ## Also needed
 
+- [ ] Choose a bench design (A, B or C) and a flashlight timing from the design pages.
+- [ ] Turn the sound on and listen to it.
 - [ ] Ask someone who repairs robots for real failure counts and minutes. Put them in `src/cases/robot.ts`, with the source.
 - [ ] Three people play each of the eight ready cases.
 - [ ] Time the engine on the competition laptop.

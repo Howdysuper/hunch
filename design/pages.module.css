@@ -1,0 +1,144 @@
+/* pages.module.css: the design pages. */
+.all {
+  display: grid;
+  gap: var(--s4);
+  max-width: 100rem;
+  margin: 0 auto;
+  padding: var(--s6);
+}
+.all > p {
+  max-width: 70ch;
+}
+.three {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: var(--s6) var(--s5);
+}
+.three article {
+  display: grid;
+  gap: var(--s2);
+  align-content: start;
+  container-type: inline-size;
+}
+/* Each idea is drawn at full size, then shrunk to the width of its column. */
+.small {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1300 / 590;
+  border: 1.5px solid var(--ink);
+}
+.small iframe {
+  width: 1300px;
+  height: 590px;
+  border: 0;
+  pointer-events: none;
+  transform: scale(calc(tan(atan2(100cqw, 1300px))));
+  transform-origin: 0 0;
+}
+.one {
+  min-height: 100vh;
+  padding: var(--s5) 0;
+  overflow-x: auto;
+}
+.one header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3) var(--s5);
+  align-items: center;
+  width: 1240px;
+  max-width: calc(100vw - 2 * var(--s4));
+  margin: 0 auto var(--s5);
+}
+.one header h1 {
+  font-size: var(--t-xl);
+}
+.one header p {
+  max-width: 60ch;
+}
+.one button {
+  min-height: 2.75rem;
+  margin-right: var(--s2);
+  padding: 0 var(--s4);
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--sheet);
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+}
+.one button[aria-pressed='true'] {
+  color: var(--sheet);
+  background: var(--ink);
+}
+[data-bare] .one {
+  padding: var(--s5) 0 0;
+}
+[data-bare] .one header {
+  display: none;
+}
+.bench {
+  position: relative;
+  width: 1240px;
+  margin: 0 auto;
+}
+.scene {
+  position: absolute;
+}
+.scene canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.label {
+  position: absolute;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 2.75rem;
+  padding: 0 var(--s3);
+  background: var(--sheet);
+  border: 1.5px solid var(--ink-soft);
+  border-top: 4px solid var(--suspect);
+  border-radius: 3px;
+}
+.label span {
+  color: var(--suspect-ink);
+  font-weight: 600;
+  font-size: var(--t-s);
+}
+.label[data-state='cleared'] {
+  color: var(--ink-soft);
+  background: var(--paper);
+  border-top-color: var(--good);
+}
+.label[data-state='cleared'] strong {
+  text-decoration: line-through 2px;
+}
+.label[data-state='cleared'] span {
+  color: var(--good);
+}
+
+/* B: a printed sheet. */
+.one[data-idea='sheet'] {
+  background: var(--sheet);
+}
+.one[data-idea='sheet'] .label {
+  background: none;
+  border: 0;
+  border-top: 1.5px solid var(--ink);
+  border-radius: 0;
+}
+/* C: a dark room with one lamp. */
+.one[data-idea='threads'] {
+  color: var(--paper);
+  background: #0f1614;
+}
+.one[data-idea='threads'] .scene {
+  mask-image:
+    linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent),
+    linear-gradient(transparent, #000 10%, #000 85%, transparent);
+  mask-composite: intersect;
+}
+.one[data-idea='threads'] .label {
+  color: var(--ink);
+}

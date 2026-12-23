@@ -1,0 +1,139 @@
+/** bench.spec.ts: the 3D bench plays the same game, and gets out of the way when it should. */
+import { expect, test, type Page } from '@playwright/test';
+import { READY_CASES } from '../../src/cases';
+import { partBox, replace } from './helpers';
+
+/** The test computer has no graphics card, so ask for 3D instead of waiting for "fast enough". */
+const askFor = (page: Page, wish: 'bench' | 'flat'): Promise<unknown> =>
+  page.addInitScript((w) => localStorage.setItem('hunch-view', JSON.stringify({ wish: w })), wish);
+
+const board = (page: Page) => page.getByRole('group', { name: /^Diagram/ });
+const inBench = (page: Page): Promise<void> =>
+  expect(board(page)).toHaveAttribute('data-bench', 'true', { timeout: 25_000 });
+
+/** Replace suspects in order until the machine works. Without a mouse if `keys` is true. */
+async function fixIt(page: Page, names: string[], keys: boolean): Promise<void> {
+  for (const name of names) {
+    const box = partBox(page, name);
+    if (!(await box.count()) || (await box.isDisabled())) continue;
+    if ((await box.getAttribute('data-state')) !== 'suspect') continue;
+    if (keys) {
+      await box.press('Enter');
+      await page.keyboard.press('Enter'); // the confirm button has the focus now
+    } else {
+      await box.click();
+      await page
+        .getByRole('group', { name: /^Replace/ })
+        .getByRole('button')
+        .first()
+        .click();
+    }
+  }
+  await expect(page.getByRole('button', { name: 'See how you did' })).toBeVisible();
+}
+
+READY_CASES.forEach((r, k) => {
+  const keys = k % 2 === 1;
+  test(`3D: ${r.id} can be fixed with the ${keys ? 'keyboard' : 'mouse'}`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await askFor(page, 'bench');
+    await page.goto(`/#/play?case=${r.id}&round=1008`);
+    await inBench(page);
+    await fixIt(
+      page,
+      r.drawing.parts.map((p) => p.name),
+      keys,
+    );
+    expect(errors).toEqual([]);
+  });
+});
+
+test('switching to flat and back moves no buttons', async ({ page }) => {
+  await askFor(page, 'bench');
+  await page.goto('/#/play?case=robot&round=1008');
+  await inBench(page);
+  const inThree = await partBox(page, 'Motor').boundingBox();
+  await page.getByRole('button', { name: 'Flat view' }).click();
+  await expect(page.locator('canvas')).toHaveCount(0);
+  expect(await partBox(page, 'Motor').boundingBox()).toEqual(inThree);
+  await page.getByRole('button', { name: '3D view' }).click();
+  await inBench(page);
+  expect(await partBox(page, 'Motor').boundingBox()).toEqual(inThree);
+});
+
+test('without 3D on the device, the flat board stays and nothing breaks', async ({ page }) => {
+  await askFor(page, 'bench');
+  await page.addInitScript(() => {
+    HTMLCanvasElement.prototype.getContext = () => null;
+  });
+  await page.goto('/#/play?case=flashlight');
+  await page.waitForTimeout(2500);
+  await expect(board(page)).toHaveAttribute('data-bench', 'false');
+  await replace(page, 'Batteries');
+  await expect(page.getByRole('status').first()).not.toContainText('Something here is broken');
+});
+
+const frames = async (page: Page): Promise<number> =>
+  Number(await page.locator('canvas').getAttribute('data-frames'));
+
+test('with reduced motion, a move draws the result at once and then rests', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await askFor(page, 'bench');
+  await page.goto('/#/play?case=robot&round=1008');
+  await inBench(page);
+  await page.waitForTimeout(500);
+  const before = await frames(page);
+  await page.getByRole('button', { name: 'Is the hub light on?' }).click();
+  await page.waitForTimeout(1000);
+  const after = await frames(page);
+  expect(after).toBeGreaterThan(before);
+  expect(after - before).toBeLessThan(8); // pointing at the check, then running it
+  await page.waitForTimeout(1000);
+  expect(await frames(page)).toBe(after);
+});
+
+test('a bench at rest draws nothing, to save the battery', async ({ page }) => {
+  await askFor(page, 'bench');
+  await page.goto('/#/play?case=robot&round=1008');
+  await inBench(page);
+  await page.waitForTimeout(1000);
+  const before = await frames(page);
+  await page.waitForTimeout(1000);
+  expect(await frames(page)).toBe(before);
+});
+
+test('3D works with no network', async ({ page, context }) => {
+  await askFor(page, 'bench');
+  await page.goto('/');
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await expect
+    .poll(() => page.evaluate(() => navigator.serviceWorker.controller !== null))
+    .toBe(true);
+  await context.setOffline(true);
+  await page.reload();
+  await inBench(page);
+});
+
+test('the review can be dragged through time, up to the fixed machine', async ({ page }) => {
+  await askFor(page, 'flat');
+  await page.goto('/#/play?case=flashlight&round=1008');
+  await fixIt(page, ['Batteries', 'Switch', 'Bulb'], false);
+  await page.getByRole('button', { name: 'See how you did' }).click();
+  const slider = page.getByRole('slider', { name: 'Drag to go back in time' });
+  await slider.press('End');
+  await expect(page.getByRole('heading', { name: 'Fixed', exact: true })).toBeVisible();
+  await expect(page.getByText('perfect play had already fixed it')).toBeVisible();
+  await slider.press('Home');
+  await expect(page.getByRole('heading', { name: /^Before move 1 of/ })).toBeVisible();
+});
+
+test('a chosen shape is saved and shared', async ({ page }) => {
+  await askFor(page, 'flat');
+  await page.goto('/#/build');
+  await page.getByRole('button', { name: 'Start from this one' }).click();
+  await page.getByLabel('Shape').nth(2).selectOption('motor');
+  await expect(board(page).locator('img').nth(2)).toHaveAttribute('src', '/pictures/motor.webp');
+  await page.getByRole('button', { name: 'Play it' }).click();
+  await expect(board(page).locator('img').nth(2)).toHaveAttribute('src', '/pictures/motor.webp');
+});

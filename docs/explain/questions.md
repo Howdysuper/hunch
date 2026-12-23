@@ -1,4 +1,4 @@
-# Thirty questions a judge could ask
+# Thirty-eight questions a judge could ask
 
 Try each one out loud, with the file open. There are no answers here on purpose. If you get stuck, read the page for that folder, then try again. Each person on the team should be able to answer any of them.
 
@@ -43,3 +43,14 @@ Try each one out loud, with the file open. There are no answers here on purpose.
 28. `src/ui/board/layout.ts`: how does the diagram know where to put each box?
 29. `src/ui/tokens.css`: how would a person who cannot see red and green play this?
 30. `tests/unit/engine.test.ts`: how do you know that the "best" move is really the best?
+
+## The bench
+
+31. `src/ui/bench/scene.ts`: why does every suspect float at the same height?
+32. `src/ui/bench/spring.ts`: work out two steps by hand, with `w` = 10 and a step of 0.02 seconds.
+33. `src/ui/bench/spring.ts`: what does the `2` in `2 * this.w * this.v` do? What happens with a smaller number?
+34. `src/ui/bench/quality.ts`: why do we take the middle time of ten frames, and not the average?
+35. `src/builder/lookFor.ts`: why is a "motor cable" a cable? What does the code do with "cable to the motor"?
+36. `src/ui/bench/scene.ts`: how does a part end up exactly above its label?
+37. Turn off 3D. What can a player no longer do?
+38. Your first plan said "no 3D". Why did you change your minds, and how will you know if you were right?

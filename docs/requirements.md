@@ -43,9 +43,25 @@ Hunch teaches people to find what is broken. You draw a machine, the app hides a
 
 These are shown in the app on the "How it works" screen.
 
+## The 3D bench (added December 22, 2026)
+
+The first plan left out 3D. [Decision 11](decisions.md) says why we changed our minds.
+
+| Rule                                                                 | Checked by                     |
+| -------------------------------------------------------------------- | ------------------------------ |
+| The flat board shows first, and always works by itself               | A browser test without 3D      |
+| All eight cases can be played on the bench                           | Browser tests, mouse and keys  |
+| Every suspect floats at the same height, so it gives no hints        | Reading `know()` in `scene.ts` |
+| Labels and buttons never move, and are real page elements            | A browser test                 |
+| It works offline, and obeys "reduce motion"                          | Browser tests                  |
+| Any machine someone types gets real shapes, and old links still open | Unit tests                     |
+| **Keep or cut: six people try both views, February 1 to 5**          | **Not done yet**               |
+
+We do not claim that 3D teaches better. Nobody has tested that.
+
 ## Left out on purpose
 
 - A chatbot, or any AI inside the app. It needs the internet, and it would hide the part we want to explain.
 - Accounts, a server or cloud storage.
-- 3D machines.
+- Walking around in 3D, a camera you can spin, sparks and explosions, and downloaded 3D models.
 - Streaks, coins or badges. The review is the reward.

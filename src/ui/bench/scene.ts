@@ -71,8 +71,8 @@ export class Bench {
   private clock = 0;
   private runsUntil = 0;
   private size = { w: 1, h: 1, unit: 1 };
-  /** How many frames have been drawn. The tests use it to prove that a still bench rests. */
-  drawn = 0;
+  private drawn = 0;
+  private quality: 'full' | 'light' | null = null;
 
   constructor(
     canvas: HTMLCanvasElement,
@@ -92,9 +92,12 @@ export class Bench {
 
   /** Full quality has shadows and sharp edges. Light quality has neither. */
   setQuality(q: 'full' | 'light'): void {
+    const changed = q !== this.quality;
+    this.quality = q;
     this.gl.shadowMap.enabled = this.sun.castShadow = q === 'full';
     this.gl.setPixelRatio(q === 'full' ? Math.min(devicePixelRatio, 2) : 1);
     this.gl.setSize(this.size.w, this.size.h, false);
+    if (changed) this.warmUp();
     this.wake();
   }
 
@@ -117,7 +120,13 @@ export class Bench {
       plan.wires.forEach((wire) => this.addCord(wire.from, wire.at.map(at), 0.07));
     }
     this.addProbe();
+    this.warmUp();
     this.wake();
+  }
+
+  /** Get everything ready to draw, hidden things too, so the first move does not stutter. */
+  private warmUp(): void {
+    this.gl.compile(this.scene, this.camera);
   }
 
   /** Show what the player knows now. `tested` is the part whose check just ran, if any. */
@@ -465,7 +474,8 @@ export class Bench {
 
   private draw(): void {
     this.gl.render(this.scene, this.camera);
-    this.drawn++;
+    // The tests read this count, to prove that a bench at rest draws nothing.
+    this.gl.domElement.dataset.frames = String(++this.drawn);
   }
 }
 

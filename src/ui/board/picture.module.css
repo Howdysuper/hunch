@@ -95,11 +95,11 @@
     filter 420ms var(--wait);
 }
 .spot[data-state='suspect'] img {
-  filter: drop-shadow(0 calc(var(--unit) * 0.42) 4px rgb(22 33 31 / 0.3));
+  filter: drop-shadow(0 calc(var(--unit) * 0.42) 4px var(--shadow));
   transform: translate(-50%, calc(var(--unit) * -0.5)) rotate(-6deg);
 }
 .spot[data-tray='false'][data-state='suspect'] img {
-  filter: drop-shadow(0 calc(var(--unit) * 0.25) 5px rgb(22 33 31 / 0.22));
+  filter: drop-shadow(0 calc(var(--unit) * 0.25) 5px var(--shadow));
   transform: translate(-50%, calc(var(--unit) * -0.12)) rotate(-3deg);
 }
 .spot[data-state='suspect'][data-aimed='true'] img {

@@ -81,12 +81,12 @@
   border-color: var(--line);
 }
 .part[data-state='fixed'] {
-  color: #fff;
+  color: var(--white);
   background: var(--good);
   border-color: var(--good);
 }
 .part:not(:disabled):hover {
-  background: #fff;
+  background: var(--white);
 }
 .part[data-aimed='true'] {
   outline: 2.5px solid var(--reading);
@@ -96,7 +96,7 @@
 }
 .board[data-bench='true'] .part,
 .board[data-bench='true'] .check {
-  box-shadow: 0 2px 7px rgb(6 22 17 / 0.4);
+  box-shadow: 0 2px 7px var(--shadow);
 }
 .board[data-slim='true'] .part,
 .board[data-slim='true'] .check {
@@ -227,7 +227,7 @@
   background: var(--sheet);
   border: 2px solid var(--ink);
   border-radius: 3px;
-  box-shadow: 0 0.5rem 1.25rem rgb(22 33 31 / 0.22);
+  box-shadow: 0 0.5rem 1.25rem var(--shadow);
 }
 .replace,
 .keep {
@@ -243,7 +243,7 @@
   padding: var(--s1) var(--s3);
   text-align: left;
   line-height: 1.2;
-  color: #fff;
+  color: var(--white);
   font-weight: 600;
   background: var(--ink);
   border: 0;
@@ -269,7 +269,7 @@
   top: -0.9rem;
   left: var(--s2);
   padding: 0 var(--s2);
-  color: #fff;
+  color: var(--white);
   font-size: var(--t-s);
   font-weight: 500;
   line-height: 1.35;
@@ -283,7 +283,8 @@
 /* On phones a label has three lines, so that long names are never cut off. */
 .board[data-slim='true'] .part {
   grid-template-columns: auto 1fr;
-  height: 4.5rem;
+  height: auto;
+  min-height: 4.5rem;
   line-height: 1.15;
 }
 .board[data-slim='true'] .name,
@@ -295,5 +296,6 @@
   justify-self: end;
 }
 .board[data-slim='true'] .check {
-  height: 4.5rem;
+  height: auto;
+  min-height: 4.5rem;
 }
