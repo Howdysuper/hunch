@@ -1,0 +1,99 @@
+/* build.module.css */
+.line {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--s3);
+  align-items: end;
+  margin: var(--s4) 0;
+}
+.bench {
+  margin-inline: calc(-1 * var(--s4));
+  padding: var(--s5) var(--s4);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 1.25rem 1.25rem;
+  border-block: 1.5px solid var(--ink);
+}
+.bench[data-waiting='true'] {
+  opacity: 0.55;
+}
+.coach {
+  display: grid;
+  gap: var(--s3);
+  justify-items: start;
+  padding: var(--s4) 0;
+}
+.rows {
+  display: grid;
+  gap: var(--s3);
+  justify-items: start;
+}
+.part {
+  display: grid;
+  grid-template-columns: 1.6fr 1.6fr 1fr 6rem 6rem auto auto;
+  gap: var(--s2) var(--s3);
+  align-items: end;
+  width: 100%;
+  padding-bottom: var(--s3);
+  border-bottom: 1px solid var(--line);
+}
+.problem {
+  grid-column: 1 / -1;
+}
+.tick {
+  display: flex;
+  gap: var(--s2);
+  align-items: center;
+  min-height: 2.75rem;
+}
+.tick input {
+  width: 1.375rem;
+  height: 1.375rem;
+  accent-color: var(--ink);
+}
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr auto;
+  gap: var(--s3);
+  align-items: end;
+  width: 100%;
+}
+.finish {
+  display: grid;
+  gap: var(--s4);
+  margin-top: var(--s5);
+}
+/* On wide screens only the first row shows its labels, so the rows read like a table. */
+@media (min-width: 56.01em) {
+  .part:not(:first-of-type) > label > span:first-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+@media (max-width: 56em) {
+  .part {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .part > label:nth-of-type(-n + 2) {
+    grid-column: span 3;
+  }
+  .part > label:nth-of-type(n + 3):nth-of-type(-n + 5) {
+    grid-column: span 2;
+  }
+  .part > label:nth-of-type(6),
+  .part > button {
+    grid-column: span 3;
+  }
+  .about {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 40em) {
+  .line {
+    grid-template-columns: 1fr;
+  }
+}
