@@ -58,6 +58,8 @@ More: [requirements](docs/requirements.md), [decisions](docs/decisions.md), [AI 
 - Perfect play always scores 100, and a tie for best counts as best.
 - A browser plays full games with the mouse, with only the keyboard, and with no internet.
 
+- First visit on a slow phone connection (Chrome's "Slow 4G" setting with a 4x slower processor): ready to play in 5 to 8 seconds over three tries, with about 230 KB downloaded. After that it is saved on the device.
+
 ## What it does not do
 
 - It assumes one broken part, checks that never lie, and repairs that always work.

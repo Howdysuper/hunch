@@ -97,6 +97,10 @@ a {
   color: var(--reading);
   text-underline-offset: 0.18em;
 }
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink-soft) transparent;
+}
 :focus-visible {
   outline: 3px solid var(--reading);
   outline-offset: 2px;

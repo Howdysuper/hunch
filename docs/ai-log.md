@@ -22,6 +22,8 @@ Every AI-assisted change, written the same day: the tool, what was asked, what i
 | "How it works" scrolled sideways on phones.                                                     | A browser test at 390 and 320 pixels                 |
 | The class QR code held the whole case and was too dense.                                        | Looking at a screenshot                              |
 
+**Design review findings we did not change.** The review tool dislikes the paper color and IBM Plex, but our plan chose both. It also asks for a component library in place of plain buttons and inputs. We kept the plain ones, because they work with the keyboard and are easy to explain.
+
 **What was not checked.** No person outside the project has tried it. All failure counts and minutes are estimates. A QR code has not been scanned with a real phone.
 
 **Checked by the team:** not yet. Write the date and who read which folder here (use roles, not names).
