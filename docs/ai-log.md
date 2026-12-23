@@ -73,7 +73,7 @@ Every AI-assisted change, written the same day: the tool, what was asked, what i
 | On a computer with no graphics chip, testing the 3D froze the page for seconds. Now it does not try.        | A browser test that ran out of time   |
 | Turning a phone played the opening again.                                                                   | Looking at screenshots                |
 
-**Measured.** On one laptop (Core i7-1355U, built-in Iris Xe graphics, Chrome, plugged in), turning the bench took 16.6 ms for the middle frame and under 17 ms for nine of ten. That is 60 a second. The greenhouse draws 85% of the pixels in each direction while it moves, to keep that pace. Run it again with `node scripts/smooth.mjs`.
+**Measured.** On one laptop (Core i7-1355U, built-in Iris Xe graphics, Chrome, plugged in), turning the bench took 16.6 ms for the middle frame and under 17 ms for nine of ten. That is 60 a second. To keep that pace, one of the three dropped to 85% of the width and height while moving. Which one it was changed from run to run. Run it again with `node scripts/smooth.mjs`.
 
 **Too big to skip explaining.** `src/ui/bench` is now about 4800 lines. Judges can ask about any of it. `photo.ts` is the hardest file. If the team cannot explain it, delete it and let `scene.ts` draw directly: the bench still works, with harder shadows.
 
