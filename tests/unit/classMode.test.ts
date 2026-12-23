@@ -6,6 +6,7 @@ import {
   cleanNickname,
   makeResult,
   newClassCode,
+  packAssignment,
   parseAssignment,
   parseResult,
 } from '../../src/data/classCodes';
@@ -25,7 +26,10 @@ describe('class mode', () => {
   it('sends a case out and a result back', () => {
     const code = newClassCode();
     const sent = { code, drawing: flashlight.drawing };
-    expect(parseAssignment(pack(sent))).toEqual({ ok: true, value: sent });
+    expect(parseAssignment(packAssignment(sent))).toEqual({ ok: true, value: sent });
+    expect(packAssignment(sent).length).toBeLessThan(80);
+    const own = { code, drawing: { ...flashlight.drawing, title: 'Mine' } };
+    expect(parseAssignment(packAssignment(own))).toEqual({ ok: true, value: own });
     const result = makeResult(code, 'blue fox', c.title, review);
     expect(parseResult(unpack(pack(result)))).toEqual({ ok: true, value: result });
     expect(result.habits[0]).toBeGreaterThan(0);

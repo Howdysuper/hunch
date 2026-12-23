@@ -1,0 +1,46 @@
+/* class.module.css */
+.make {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--s3);
+  align-items: end;
+}
+.classes {
+  list-style: none;
+  border-top: 1.5px solid var(--ink);
+}
+.classes li {
+  display: flex;
+  gap: var(--s4);
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+.classes a {
+  padding: var(--s3) 0;
+}
+.scroll {
+  overflow-x: auto;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--sheet);
+  border: 1.5px solid var(--ink);
+}
+.table th,
+.table td {
+  padding: var(--s2) var(--s3);
+  text-align: left;
+  vertical-align: bottom;
+  border-bottom: 1px solid var(--line);
+}
+.table thead th {
+  font-size: var(--t-s);
+  border-bottom: 1.5px solid var(--ink);
+}
+@media (max-width: 40em) {
+  .make {
+    grid-template-columns: 1fr;
+  }
+}

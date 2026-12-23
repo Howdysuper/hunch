@@ -6,7 +6,8 @@
  */
 import type { Drawing } from '../builder/buildCase';
 import { cleanText, isObject, parseDrawing, type Parsed } from '../builder/parse';
-import { unpack } from '../builder/share';
+import { pack, unpack } from '../builder/share';
+import { READY_CASES, readyCase } from '../cases';
 import type { Habit } from '../engine/types';
 import type { Review } from '../game/review';
 
@@ -60,12 +61,20 @@ export const cleanNickname = (x: unknown): string =>
 
 const isCode = (x: string): boolean => /^[A-Z0-9]{5}$/.test(x);
 
+/** Pack an assignment. A ready case is sent as its id, which keeps the QR code easy to scan. */
+export function packAssignment({ code, drawing }: Assignment): string {
+  const text = JSON.stringify(drawing);
+  const ready = READY_CASES.find((r) => JSON.stringify(r.drawing) === text);
+  return pack({ code, drawing: ready?.id ?? drawing });
+}
+
 /** Read an assignment from a link. */
 export function parseAssignment(packed: string): Parsed<Assignment> {
   const x = unpack(packed);
   if (!isObject(x) || !isCode(cleanText(x.code, 5)))
     return { ok: false, message: 'This class link is damaged. Ask for it again.' };
-  const drawing = parseDrawing(x.drawing);
+  const ready = typeof x.drawing === 'string' ? readyCase(x.drawing) : undefined;
+  const drawing = parseDrawing(ready?.drawing ?? x.drawing);
   if (!drawing.ok) return drawing;
   return { ok: true, value: { code: cleanText(x.code, 5), drawing: drawing.value } };
 }
