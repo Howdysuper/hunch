@@ -108,6 +108,38 @@ export function ClassPage({ room }: { room: SavedClass }): JSX.Element {
   );
 }
 
+/** Made-up results, so a new teacher can see what a class looks like when it is finished. */
+const EXAMPLE: ClassResult[] = (
+  [
+    ['Heron', 91, 9, 7, [0, 0, 2, 0]],
+    ['Otter', 64, 21, 7, [11, 0, 2, 0]],
+    ['Finch', 72, 16, 7, [8, 2, 0, 0]],
+    ['Newt', 48, 34, 7, [15, 3, 5, 0]],
+  ] as const
+).map(([nickname, score, used, perfect, habits]) => ({
+  id: nickname,
+  code: 'EXAMPLE',
+  nickname,
+  title: 'The robot will not drive',
+  at: 0,
+  score,
+  minutes: used,
+  perfect,
+  moves: 4,
+  habits: [...habits],
+}));
+
+export function ExampleClass(): JSX.Element {
+  return (
+    <section className={ui.stack} aria-label="An example class">
+      <h2>What you will see</h2>
+      <p>This is an example. The names and numbers are made up.</p>
+      <ClassHabit results={EXAMPLE} />
+      <ResultsTable results={EXAMPLE} />
+    </section>
+  );
+}
+
 /** The habit that cost the whole class the most. */
 function ClassHabit({ results }: { results: readonly ClassResult[] }): JSX.Element | null {
   const totals = HABIT_ORDER.map((habit, k) => ({

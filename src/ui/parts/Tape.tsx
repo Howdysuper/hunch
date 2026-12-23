@@ -30,16 +30,23 @@ function numberEvery(span: number): number {
   return [1, 2, 5, 10, 20, 50, 100].find((n) => span / n <= 10) ?? 200;
 }
 
-export function Tape({ rows, span }: { rows: TapeRow[]; span: number }): JSX.Element {
+interface TapeProps {
+  rows: TapeRow[];
+  span: number;
+  /** During play the total is already at the top, so the tape is thinner and has no label. */
+  slim?: boolean;
+}
+
+export function Tape({ rows, span, slim = false }: TapeProps): JSX.Element {
   const every = numberEvery(span);
   // Stop before the very end, where a number would be cut off.
   const marks = Array.from({ length: Math.floor((span * 0.96) / every) + 1 }, (_, k) => k * every);
   const at = (n: number): string => `${(100 * n) / span}%`;
   return (
-    <div className={s.tape}>
+    <div className={s.tape} data-slim={slim}>
       {rows.map((row) => (
         <div key={row.label} className={s.row}>
-          <p className={s.label}>
+          <p className={slim ? 'hidden' : s.label}>
             {row.label}{' '}
             <span className="num">{minutes(row.blocks.reduce((t, b) => t + b.minutes, 0))}</span>
           </p>

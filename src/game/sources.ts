@@ -3,14 +3,14 @@
  * What it does: turns "play the robot case" or "play lesson 2" into something playable.
  * Why it exists: ready cases, lessons and class cases all start the same way after this.
  */
-import { buildCase } from '../builder/buildCase';
+import { buildCase, type Machine } from '../builder/buildCase';
 import { playable, readyCase, READY_CASES } from '../cases';
 import { lessonById, LESSONS } from '../cases/lessons';
-import type { Action, Case } from '../engine/types';
+import type { Action } from '../engine/types';
 import type { Source } from './round';
 
 export interface Start {
-  c: Case;
+  c: Machine;
   source: Source;
   fault?: number;
   opening?: Action[];

@@ -4,7 +4,8 @@
  * Why it exists: a round is only a case, a hidden fault and a list of moves. Everything on the
  * screen is worked out from those three, so the review can replay any moment exactly.
  */
-import type { Action, Case } from '../engine/types';
+import type { Machine } from '../builder/buildCase';
+import type { Action } from '../engine/types';
 import { readsBad, step } from '../engine/grade';
 import { count, has } from '../engine/solver';
 import { plural } from './words';
@@ -15,7 +16,7 @@ export type Source =
   | { kind: 'class'; code: string; nickname: string };
 
 export interface Round {
-  c: Case;
+  c: Machine;
   source: Source;
   /** The round number. The same number always hides the same fault. */
   number: number;
@@ -36,6 +37,7 @@ export interface Moment {
   readings: ('good' | 'bad' | null)[];
   /** The part where the last move happened, or null. The crossing-off spreads from here. */
   lastAt: number | null;
+  last: Action | null;
 }
 
 /** The situation after the first `upTo` moves (all of them by default). */
@@ -55,6 +57,7 @@ export function momentOf(r: Round, upTo = r.moves.length): Moment {
   return {
     S,
     fixed,
+    last: last ?? null,
     lastAt: last ? (last.kind === 'swap' ? last.i : (r.c.tests[last.i]?.at ?? null)) : null,
     parts: r.c.parts.map((_, i) => stateOf(i)),
     readings: r.c.tests.map((_, i) => {

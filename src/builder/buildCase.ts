@@ -7,6 +7,7 @@
  * The one rule: a check on a part reads bad if that part, or anything feeding it, is broken.
  */
 import type { Case, Part, Test } from '../engine/types';
+import { lookFor, type Look } from './lookFor';
 
 /** One part as the learner types it. */
 export interface DrawnPart {
@@ -22,6 +23,13 @@ export interface DrawnPart {
   good?: string;
   bad?: string;
   fix?: string;
+  /** Its shape on the bench. Without it, the name decides. */
+  look?: Look | undefined;
+}
+
+/** A case with a shape for each part. The engine never sees the shapes. */
+export interface Machine extends Case {
+  looks: Look[];
 }
 
 /** A whole drawing. */
@@ -61,7 +69,7 @@ function upstream(d: Drawing, at: Map<string, number>, i: number): number {
 }
 
 /** Build the playable case. */
-export function buildCase(d: Drawing, id = 'custom'): Case {
+export function buildCase(d: Drawing, id = 'custom'): Machine {
   const at = new Map(d.parts.map((p, i) => [p.name, i]));
   const parts: Part[] = d.parts.map((p) => ({
     name: p.name,
@@ -95,5 +103,6 @@ export function buildCase(d: Drawing, id = 'custom'): Case {
     dead,
     start: upstream(d, at, dead),
     source: d.source,
+    looks: d.parts.map((p) => p.look ?? lookFor(p.name)),
   };
 }

@@ -16,6 +16,8 @@ import { ListView } from '../board/ListView';
 import { Tape, type Block } from '../parts/Tape';
 import ui from '../parts/ui.module.css';
 import { useGame } from '../store';
+import { playSound } from '../sound';
+import { useView } from '../view';
 import { Review } from './Review';
 import s from './play.module.css';
 
@@ -49,6 +51,33 @@ export function Play({ params }: { params: URLSearchParams }): JSX.Element | nul
   return <PlayRound key={`${round.c.id} ${round.number}`} round={round} />;
 }
 
+/** Switch between the 3D bench and the flat board. It is always here. */
+function ViewButton(): JSX.Element {
+  const { showing, set } = useView();
+  return (
+    <button
+      type="button"
+      className={`${ui.button} ${ui.plain}`}
+      onClick={() => set({ wish: showing ? 'flat' : 'bench' })}
+    >
+      {showing ? 'Flat view' : '3D view'}
+    </button>
+  );
+}
+
+function SoundButton(): JSX.Element {
+  const { sound, set } = useView();
+  return (
+    <button
+      type="button"
+      className={`${ui.button} ${ui.plain}`}
+      onClick={() => set({ sound: !sound })}
+    >
+      {sound ? 'Turn sound off' : 'Turn sound on'}
+    </button>
+  );
+}
+
 /** One round in progress. Class mode uses this too. */
 export function PlayRound({ round }: { round: Round }): JSX.Element {
   const { act, openReview, review } = useGame();
@@ -59,6 +88,14 @@ export function PlayRound({ round }: { round: Round }): JSX.Element {
   useEffect(() => {
     if (review) reviewButton.current?.focus();
   }, [review]);
+  const heard = useRef(round.moves.length);
+  useEffect(() => {
+    const made = round.moves.length;
+    if (made <= heard.current) return;
+    heard.current = made;
+    const [before, now] = [momentOf(round, made - 1), momentOf(round)];
+    if (useView.getState().sound) playSound(now, count(before.S) - count(now.S));
+  }, [round]);
   const View = asList ? ListView : Board;
 
   return (
@@ -99,19 +136,17 @@ export function PlayRound({ round }: { round: Round }): JSX.Element {
       </div>
 
       <section className={s.bench} aria-label="Machine">
-        <View c={round.c} moment={moment} onAct={act} />
+        <View c={round.c} moment={moment} onAct={act} tall />
       </section>
 
       <footer className={s.foot}>
         <Tape
           span={Math.max(SHORTEST_TAPE, used * 1.1)}
-          rows={[{ label: 'Your time', blocks: round.moves.map((a) => blockFor(round.c, a)) }]}
+          slim
+          rows={[{ label: 'Your moves', blocks: round.moves.map((a) => blockFor(round.c, a)) }]}
         />
-        <div className={s.legend}>
-          <p>Tally marks count past failures. More marks, more likely.</p>
-          <p title="The same round number always hides the same fault.">
-            Round <span className="num">{round.number}</span>
-          </p>
+        <div className={s.tools}>
+          {!asList && <ViewButton />}
           <button
             type="button"
             className={`${ui.button} ${ui.plain}`}
@@ -119,6 +154,13 @@ export function PlayRound({ round }: { round: Round }): JSX.Element {
           >
             {asList ? 'Show the diagram' : 'Show as a list'}
           </button>
+          <SoundButton />
+        </div>
+        <div className={s.legend}>
+          <p>Tally marks count past failures. More marks, more likely.</p>
+          <p title="The same round number always hides the same fault.">
+            Round <span className="num">{round.number}</span>
+          </p>
         </div>
       </footer>
     </main>

@@ -1,0 +1,10 @@
+/* bench.module.css: the 3D picture lies under the labels, and never catches a click. */
+.bench {
+  position: absolute;
+  pointer-events: none;
+}
+.bench canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

@@ -6,6 +6,7 @@
  * plain text, so it can never run as HTML.
  */
 import type { Drawing, DrawnPart } from './buildCase';
+import { isLook } from './lookFor';
 import { findProblems, MAX_NAME, MAX_PARTS, MAX_STORY, MAX_WEIGHT } from './validate';
 
 export type Parsed<T> = { ok: true; value: T } | { ok: false; message: string };
@@ -45,6 +46,7 @@ function parsePart(x: unknown): DrawnPart | null {
     ...extra('good'),
     ...extra('bad'),
     ...extra('fix'),
+    ...(isLook(x.look) ? { look: x.look } : {}), // cases from before 3D have no shape
   };
 }
 

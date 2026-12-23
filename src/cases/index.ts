@@ -3,8 +3,8 @@
  * What it does: lists the ready cases in teaching order, from everyday to technical.
  * Why it exists: the case list, the habit suggestion and the tests all read this one list.
  */
-import { buildCase, type Drawing } from '../builder/buildCase';
-import type { Case, Habit } from '../engine/types';
+import { buildCase, type Drawing, type Machine } from '../builder/buildCase';
+import type { Habit } from '../engine/types';
 import { coffee } from './coffee';
 import { flashlight } from './flashlight';
 import { greenhouse } from './greenhouse';
@@ -88,4 +88,4 @@ export const readyCase = (id: string | null): ReadyCase | undefined =>
   READY_CASES.find((c) => c.id === id);
 
 /** The playable version of a ready case. */
-export const playable = (r: ReadyCase): Case => buildCase(r.drawing, r.id);
+export const playable = (r: ReadyCase): Machine => buildCase(r.drawing, r.id);

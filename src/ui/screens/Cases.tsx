@@ -4,12 +4,12 @@
  * Why it exists: the suggestion comes from the habit that cost you the most minutes lately.
  */
 import { useState, type JSX, type ReactNode } from 'react';
-import { buildCase } from '../../builder/buildCase';
+import { buildCase, type Machine } from '../../builder/buildCase';
 import { fromFile } from '../../builder/share';
 import { playable, READY_CASES } from '../../cases';
 import { LESSONS } from '../../cases/lessons';
 import { bestScores, db, recentMoves } from '../../data/db';
-import type { Case, Habit } from '../../engine/types';
+import type { Habit } from '../../engine/types';
 import { HABITS, recentHabits, weakestHabit } from '../../game/habits';
 import { minutes } from '../../game/words';
 import { FilePicker } from '../parts/FilePicker';
@@ -34,12 +34,14 @@ export default function Cases(): JSX.Element {
       <PracticeNext />
 
       <h2 className={s.title}>Ready to play</h2>
+      <p>Failure counts and minutes in these cases are estimates, unless a case says otherwise.</p>
       <ul className={s.list}>
         {READY.map((r) => (
           <CaseRow key={r.id} c={r.c} href={linkTo('play', { case: r.id })} best={best.get(r.id)}>
             <p>{r.teaches}</p>
             <p className={ui.small}>
-              {r.level}. {r.c.parts.length} parts. Numbers: {r.c.source.toLowerCase()}.{' '}
+              {r.level}. {r.c.parts.length} parts.
+              {r.c.source !== 'Estimate' && ` Numbers: ${r.c.source}.`}{' '}
               <a href={linkTo('build', { case: r.id })}>Change this machine</a>
             </p>
           </CaseRow>
@@ -122,7 +124,7 @@ function OpenFile(): JSX.Element {
 }
 
 interface CaseRowProps {
-  c: Case;
+  c: Machine;
   href: string;
   best: number | undefined;
   children: ReactNode;

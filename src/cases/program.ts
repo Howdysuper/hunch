@@ -66,6 +66,7 @@ export const program: Drawing = {
     },
     {
       name: 'Round to cents',
+      look: 'card',
       fedBy: 'Add sales tax',
       howOften: 2,
       swapMin: 3,

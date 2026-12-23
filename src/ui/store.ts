@@ -4,7 +4,8 @@
  * Why it exists: the diagram, the tape and the review all look at the same round.
  */
 import { create } from 'zustand';
-import type { Action, Case } from '../engine/types';
+import type { Machine } from '../builder/buildCase';
+import type { Action } from '../engine/types';
 import { db } from '../data/db';
 import type { Review } from '../game/review';
 import { chooseFault, newRoundNumber } from '../game/rng';
@@ -12,7 +13,7 @@ import { momentOf, type Round, type Source } from '../game/round';
 import { ask } from '../worker/client';
 
 interface Setup {
-  c: Case;
+  c: Machine;
   source: Source;
   /** Use this number to replay a round. */
   number?: number | undefined;

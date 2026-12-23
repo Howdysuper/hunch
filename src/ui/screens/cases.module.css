@@ -8,7 +8,7 @@
 }
 .list li {
   display: grid;
-  grid-template-columns: 9rem 1fr auto;
+  grid-template-columns: 17rem 1fr auto;
   gap: var(--s2) var(--s5);
   align-items: center;
   padding: var(--s3) 0;
@@ -59,10 +59,7 @@
 }
 @media (max-width: 40em) {
   .list li {
-    grid-template-columns: 5.5rem 1fr;
-  }
-  .best {
-    grid-column: 2;
+    grid-template-columns: minmax(0, 1fr);
   }
   .next {
     padding: var(--s4);

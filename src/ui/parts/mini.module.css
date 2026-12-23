@@ -1,19 +1,17 @@
-/* mini.module.css */
+/* mini.module.css: a small cutting mat with the machine on it. */
 .mini {
+  --grid-line: rgb(225 238 220 / 0.16);
+  padding: var(--s1);
+  background-color: #1f5145;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 0.75rem 0.75rem;
+  border-radius: 3px;
+}
+.mini svg {
+  display: block;
   width: 100%;
-  height: 4.5rem;
-}
-.mini path {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 8;
-}
-.mini rect {
-  fill: var(--sheet);
-  stroke: var(--ink-soft);
-  stroke-width: 8;
-}
-.mini rect[data-suspect='true'] {
-  fill: var(--suspect-wash);
-  stroke: var(--suspect);
+  height: 6rem;
+  overflow: visible;
 }

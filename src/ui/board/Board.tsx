@@ -1,30 +1,55 @@
 /**
  * Board.tsx
- * What it does: draws the machine as a wiring diagram you can play on.
- * Why it exists: the diagram IS the game. Checks happen at points on the wire, and parts are
- * crossed off where they sit, so the shape of the problem stays in view.
+ * What it does: shows the machine as something you can play on: a picture of the parts, with a
+ * paper label and a check for each one.
+ * Why it exists: the picture IS the game. The labels are always real buttons in the same places.
+ * Only the picture under them changes, from flat to 3D, when the 3D bench is ready.
  */
-import { useMemo, useState, type CSSProperties, type JSX, type KeyboardEvent } from 'react';
-import type { Action, Case } from '../../engine/types';
+import {
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  type CSSProperties,
+  type JSX,
+  type KeyboardEvent,
+} from 'react';
+import type { Machine } from '../../builder/buildCase';
+import type { Action } from '../../engine/types';
 import { has } from '../../engine/solver';
 import type { Moment } from '../../game/round';
 import { useWidth } from '../hooks';
+import { useView } from '../view';
 import { CheckTag } from './CheckTag';
-import { layOut, type Layout } from './layout';
+import { layOut } from './layout';
 import { PartBox } from './PartBox';
+import { Picture } from './Picture';
+import { TurnsOn } from './TurnsOn';
 import s from './board.module.css';
 
+/** The 3D code is a separate download, so it never slows down the first screen. */
+const BenchView = lazy(() => import('../bench/BenchView'));
+
 export interface BoardProps {
-  c: Case;
+  c: Machine;
   moment: Moment;
-  /** Leave this out to show the diagram without letting anyone play on it. */
+  /** Leave this out to show the machine without letting anyone play on it. */
   onAct?: (a: Action) => void;
+  /** Use the height of the window. The play screen does this. */
+  tall?: boolean;
   /** Moves to point at in the review. */
   played?: Action | undefined;
   better?: Action | undefined;
   /** What to call the better move. */
   betterLabel?: string;
 }
+
+/** Narrower than this, the picture goes on top and the parts become a list below it. */
+const SLIM = 600;
+/** The play screen's other rows take about this much height. */
+const OTHER_ROWS = 372;
 
 const same = (a: Action | undefined, kind: Action['kind'], i: number): boolean =>
   a?.kind === kind && a.i === i;
@@ -40,125 +65,130 @@ function walk(e: KeyboardEvent<HTMLElement>): void {
   stops[(at + by + stops.length) % stops.length]?.focus();
 }
 
+/** True once the browser has nothing better to do, so the flat board always comes first. */
+function useIdle(): boolean {
+  const [idle, setIdle] = useState(false);
+  useEffect(() => {
+    if (!('requestIdleCallback' in window)) {
+      const timer = setTimeout(() => setIdle(true), 300);
+      return () => clearTimeout(timer);
+    }
+    const id = requestIdleCallback(() => setIdle(true), { timeout: 2000 });
+    return () => cancelIdleCallback(id);
+  }, []);
+  return idle;
+}
+
 export function Board(props: BoardProps): JSX.Element {
-  const { c, moment, onAct, played, better, betterLabel = 'Better move' } = props;
+  const { c, moment, onAct, tall, played, better, betterLabel = 'Better move' } = props;
   const [ref, width] = useWidth<HTMLDivElement>();
-  const plan = useMemo(() => (width ? layOut(c.parts, c.dead, width) : null), [c, width]);
+  const slim = width < SLIM;
+  const plan = useMemo(() => {
+    if (!width) return null;
+    if (slim) return layOut(c.parts, c.dead, width, (rows) => (rows > 2 ? 78 : 104), 'picture');
+    const room = tall ? window.innerHeight - OTHER_ROWS : 0;
+    return layOut(c.parts, c.dead, width, (rows) => Math.min(250, Math.max(88, room / rows - 128)));
+  }, [c, width, slim, tall]);
+
   /** The check being pointed at: its whole path lights up. */
   const [aimed, setAimed] = useState<number | null>(null);
   const [asking, setAsking] = useState<number | null>(null);
-  const covers = aimed === null ? 0 : (c.tests[aimed]?.failMask ?? 0);
+  const covers = aimed === null || moment.fixed ? 0 : (c.tests[aimed]?.failMask ?? 0);
+
+  const { wish, set } = useView();
+  const idle = useIdle();
+  const wanted = idle && wish !== 'flat';
+  const [ready, setReady] = useState(false);
+  const bench = wanted && ready;
+  const onReady = useCallback(
+    (ok: boolean) => {
+      setReady(ok);
+      set({ showing: ok });
+    },
+    [set],
+  );
+  useEffect(() => {
+    if (!wanted) onReady(false);
+    return () => set({ showing: false });
+  }, [wanted, onReady, set]);
 
   /** Steps along the wire from the last move, so parts are crossed off one after another. */
   const origin = moment.lastAt === null ? 0 : (plan?.spots[moment.lastAt]?.depth ?? 0);
-  const stepsAway = (i: number): CSSProperties =>
-    ({ '--step': Math.abs((plan?.spots[i]?.depth ?? 0) - origin) }) as CSSProperties;
+  const stepsAway = (i: number): number => Math.abs((plan?.spots[i]?.depth ?? 0) - origin);
 
   /** The label to pin on a move in the review, if it has one. */
   const pin = (kind: Action['kind'], i: number): string | undefined => {
     if (same(better, kind, i)) return betterLabel;
     return same(played, kind, i) ? 'Your move' : undefined;
   };
-
   const act = (a: Action): void => {
     setAsking(null);
     onAct?.(a);
   };
+  const canAct = onAct && !moment.fixed;
 
   return (
     <div
       ref={ref}
       className={s.board}
-      style={{ height: plan?.height, '--box': `${plan?.box.h ?? 0}px` } as CSSProperties}
-      data-narrow={plan ? plan.box.h > 90 : false}
       onKeyDown={walk}
       role="group"
       aria-label={`Diagram: ${c.title}`}
+      data-slim={slim}
+      data-bench={bench}
       data-fixed={moment.fixed}
+      data-tested={moment.last?.kind === 'test'}
     >
-      {plan && <Wires {...{ c, plan, moment, covers, stepsAway }} />}
-      {plan?.spots.map((spot) => {
-        const test = c.tests.findIndex((t) => t.at === spot.i);
-        const state = moment.parts[spot.i] ?? 'aside';
-        const place: CSSProperties = { left: spot.x, top: spot.y, width: plan.box.w };
-        return (
-          <div
-            key={spot.i}
-            className={s.spot}
-            style={{ ...place, ...stepsAway(spot.i) }}
-            data-asking={asking === spot.i}
-          >
-            <PartBox
-              part={c.parts[spot.i]}
-              state={state}
-              dead={spot.i === c.dead}
-              aimed={has(covers, spot.i)}
-              pin={pin('swap', spot.i)}
-              asking={asking === spot.i}
-              onAsk={onAct && !moment.fixed ? (on) => setAsking(on ? spot.i : null) : undefined}
-              onReplace={() => act({ kind: 'swap', i: spot.i })}
-            />
-            {test >= 0 && (
-              <CheckTag
-                test={c.tests[test]}
-                reading={moment.readings[test] ?? null}
-                flipped={spot.flipped}
-                height={plan.box.tagH}
-                pin={pin('test', test)}
-                onAim={(on) => setAimed(on ? test : null)}
-                onRun={onAct && !moment.fixed ? () => act({ kind: 'test', i: test }) : undefined}
+      {plan && (
+        <div className={s.view} style={{ height: plan.height }}>
+          {!bench && <Picture {...{ c, plan, moment, covers, stepsAway }} />}
+          {wanted && (
+            <Suspense fallback={null}>
+              <div className={s.bench} data-ready={ready}>
+                <BenchView {...{ c, plan, moment, covers, onReady }} inset={slim ? 8 : 24} />
+              </div>
+            </Suspense>
+          )}
+          {moment.fixed && <TurnsOn c={c} plan={plan} bench={bench} />}
+        </div>
+      )}
+      <div className={s.labels}>
+        {plan?.spots.map((spot) => {
+          const test = c.tests.findIndex((t) => t.at === spot.i);
+          const place: CSSProperties = slim
+            ? {}
+            : { left: spot.x, top: spot.y + plan.box.art, width: plan.box.w };
+          return (
+            <div
+              key={spot.i}
+              className={s.spot}
+              style={{ ...place, '--step': stepsAway(spot.i) } as CSSProperties}
+              data-asking={asking === spot.i}
+            >
+              <PartBox
+                part={c.parts[spot.i]}
+                state={moment.parts[spot.i] ?? 'aside'}
+                dead={spot.i === c.dead}
+                aimed={has(covers, spot.i)}
+                pin={pin('swap', spot.i)}
+                asking={asking === spot.i}
+                onAsk={canAct ? (on) => setAsking(on ? spot.i : null) : undefined}
+                onReplace={() => act({ kind: 'swap', i: spot.i })}
               />
-            )}
-          </div>
-        );
-      })}
+              {test >= 0 && (
+                <CheckTag
+                  test={c.tests[test]}
+                  reading={moment.readings[test] ?? null}
+                  flipped={spot.flipped && !slim}
+                  pin={pin('test', test)}
+                  onAim={(on) => setAimed(on ? test : null)}
+                  onRun={canAct ? () => act({ kind: 'test', i: test }) : undefined}
+                />
+              )}
+            </div>
+          );
+        })}
+      </div>
     </div>
-  );
-}
-
-interface WiresProps {
-  c: Case;
-  plan: Layout;
-  moment: Moment;
-  covers: number;
-  stepsAway: (i: number) => CSSProperties;
-}
-
-/** The wires, the test points on them, and the short leads down to each check. */
-function Wires({ c, plan, moment, covers, stepsAway }: WiresProps): JSX.Element {
-  const { box } = plan;
-  const proven = (i: number): boolean => moment.fixed || moment.parts[i] === 'cleared';
-  return (
-    <svg className={s.wires} width={plan.width} height={plan.height} aria-hidden="true">
-      {plan.spots.map((spot) => {
-        const test = c.tests.findIndex((t) => t.at === spot.i);
-        if (test < 0) return null;
-        const { x, y } = spot.probe;
-        const partSide = spot.flipped ? spot.x : spot.x + box.w;
-        const down = spot.y + box.tagTop + box.tagH / 2;
-        return (
-          <g key={spot.i} data-aimed={has(covers, spot.i)} className={s.point}>
-            <path d={`M${partSide} ${y}H${x}`} className={s.stub} />
-            <path d={`M${x} ${y}V${down}H${partSide}`} className={s.lead} />
-          </g>
-        );
-      })}
-      {plan.wires.map((w) => (
-        <path
-          key={w.to}
-          d={w.path}
-          className={s.wire}
-          data-good={proven(w.from)}
-          data-aimed={has(covers, w.from)}
-          style={stepsAway(w.from)}
-        />
-      ))}
-      {plan.spots.map(({ i, probe }) => {
-        const test = c.tests.findIndex((t) => t.at === i);
-        const reading = moment.readings[test] ?? 'none';
-        if (test < 0) return null;
-        return <circle key={i} cx={probe.x} cy={probe.y} r="6" data-reading={reading} />;
-      })}
-    </svg>
   );
 }

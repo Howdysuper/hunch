@@ -1,0 +1,119 @@
+/* picture.module.css: the flat machine. Doubt lifts a part. Evidence sets it down. */
+.picture {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.picture svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+.picture svg path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+.picture marker path {
+  fill: var(--ink);
+  stroke: none;
+}
+/* Current: dashes that run from the source toward the part that is not working. */
+.picture svg .current {
+  stroke: var(--reading);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 1 11;
+  opacity: 0;
+}
+.picture svg [data-aimed='true'] > .current,
+.picture[data-fixed='true'] svg .current {
+  opacity: 1;
+  animation: run 420ms linear infinite;
+}
+.picture[data-fixed='true'] svg .current {
+  stroke: var(--good);
+  animation-iteration-count: 12;
+}
+@keyframes run {
+  to {
+    stroke-dashoffset: -12;
+  }
+}
+.picture circle {
+  fill: var(--paper);
+  stroke: var(--reading);
+  stroke-width: 2.5;
+}
+.picture circle[data-reading='good'] {
+  fill: var(--good);
+  stroke: var(--good);
+}
+.picture circle[data-reading='bad'] {
+  fill: var(--suspect);
+  stroke: var(--suspect);
+}
+
+.spot {
+  position: absolute;
+}
+/* The tray: where the part belongs. */
+.spot[data-tray='true']::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--unit) * -1.05);
+  top: calc(var(--unit) * -0.7);
+  width: calc(var(--unit) * 2.1);
+  height: calc(var(--unit) * 1.42);
+  background: var(--sheet);
+  border: 2.5px solid var(--suspect);
+  border-radius: 50%;
+  transition: border-color var(--quick) var(--wait);
+}
+.spot {
+  --wait: calc(var(--after, 0ms) + var(--step, 0) * 80ms);
+}
+.spot[data-state='cleared']::before,
+.spot[data-state='replaced']::before {
+  border-color: var(--good);
+}
+.spot[data-state='aside']::before {
+  border-color: var(--line);
+}
+[data-fixed='true'] .spot::before {
+  border-color: var(--good);
+  background: var(--good-wash);
+}
+.spot img {
+  position: absolute;
+  left: 0;
+  bottom: calc(var(--unit) * -0.69);
+  max-width: none;
+  transform: translateX(calc(-50% + var(--home)));
+  transition:
+    transform 420ms var(--ease) var(--wait),
+    filter 420ms var(--wait);
+}
+.spot[data-state='suspect'] img {
+  filter: drop-shadow(0 calc(var(--unit) * 0.42) 4px rgb(22 33 31 / 0.3));
+  transform: translate(-50%, calc(var(--unit) * -0.5)) rotate(-6deg);
+}
+.spot[data-tray='false'][data-state='suspect'] img {
+  filter: drop-shadow(0 calc(var(--unit) * 0.25) 5px rgb(22 33 31 / 0.22));
+  transform: translate(-50%, calc(var(--unit) * -0.12)) rotate(-3deg);
+}
+.spot[data-state='suspect'][data-aimed='true'] img {
+  transform: translate(-50%, calc(var(--unit) * -0.26)) rotate(-3deg);
+}
+.spot[data-state='cleared'] img {
+  filter: saturate(0.3) brightness(1.18) contrast(0.8);
+}
+/* A new part shines, even when it was not the answer. */
+.spot[data-state='replaced'] img,
+.spot[data-state='fixed'] img {
+  filter: brightness(1.12) saturate(1.15);
+}
+/* The body lies over the batteries and the bulb, so they disappear inside it. */
+.spot[data-tray='false']:nth-of-type(2) {
+  z-index: 1;
+}

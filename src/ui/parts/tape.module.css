@@ -17,6 +17,15 @@
   border-radius: 2px;
   overflow: hidden;
 }
+.tape[data-slim='true'] {
+  position: relative;
+}
+.tape[data-slim='true'] .blocks {
+  height: 1.75rem;
+}
+.tape[data-slim='true'] .blocks li > * {
+  line-height: 1.6rem;
+}
 .blocks li {
   display: flex;
   flex: none;

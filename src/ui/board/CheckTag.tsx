@@ -12,7 +12,6 @@ interface CheckTagProps {
   test: Test | undefined;
   reading: 'good' | 'bad' | null;
   flipped: boolean;
-  height: number;
   /** A label for the review, such as "Your move". */
   pin: string | undefined;
   onAim: (on: boolean) => void;
@@ -20,13 +19,12 @@ interface CheckTagProps {
 }
 
 export function CheckTag(props: CheckTagProps): JSX.Element | null {
-  const { test, reading, flipped, height, pin, onAim, onRun } = props;
+  const { test, reading, flipped, pin, onAim, onRun } = props;
   if (!test) return null;
   return (
     <button
       type="button"
       className={s.check}
-      style={{ height }}
       data-reading={reading ?? 'none'}
       data-flipped={flipped}
       data-pin={pin}

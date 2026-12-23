@@ -5,6 +5,7 @@
  */
 import { useId, type JSX } from 'react';
 import { addPart, changePart, removePart, type DraftPart } from '../../builder/draft';
+import { LOOKS, lookFor, type Look } from '../../builder/lookFor';
 import { MAX_NAME, MAX_PARTS, MAX_STORY, type Problem } from '../../builder/validate';
 import { useDraft } from '../draftStore';
 import ui from '../parts/ui.module.css';
@@ -16,6 +17,16 @@ const HOW_OFTEN = [
   { word: 'Sometimes', weight: 3 },
   { word: 'Often', weight: 6 },
 ];
+
+/** Shapes whose short name would not be clear in a list. */
+const SHAPE_NAMES: Partial<Record<Look, string>> = {
+  board: 'Circuit board',
+  plate: 'Hot plate',
+  print: 'Printed part',
+  spool: 'Spool of thread',
+  card: 'Step of a program',
+  box: 'Plain box',
+};
 
 export function PartRows({ problems }: { problems: Problem[] }): JSX.Element {
   const { draft, edit } = useDraft();
@@ -101,6 +112,22 @@ function PartRow({ part, problems }: { part: DraftPart; problems: Problem[] }): 
           onChange={(e) => set({ name: e.target.value })}
           {...linked('name')}
         />
+      </label>
+      <label className={`${ui.field} ${s.shape}`}>
+        <span>Shape</span>
+        <img src={`/pictures/${part.look ?? lookFor(part.name)}.webp`} alt="" />
+        <select
+          className={ui.input}
+          value={part.look ?? ''}
+          onChange={(e) => set({ look: (e.target.value || undefined) as Look | undefined })}
+        >
+          <option value="">From its name</option>
+          {LOOKS.map((look) => (
+            <option key={look} value={look}>
+              {SHAPE_NAMES[look] ?? look[0]?.toUpperCase() + look.slice(1)}
+            </option>
+          ))}
+        </select>
       </label>
       <label className={ui.field}>
         <span>Fed by</span>

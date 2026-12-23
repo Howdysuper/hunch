@@ -5,13 +5,12 @@
  * works out perfect play from the drawing.
  */
 import { useEffect, useMemo, useState, type JSX } from 'react';
-import { buildCase } from '../../builder/buildCase';
-import { fromChain, toDrawing } from '../../builder/draft';
+import { buildCase, type Machine } from '../../builder/buildCase';
+import { EMPTY_DRAFT, fromChain, toDrawing } from '../../builder/draft';
 import { pack, toFile } from '../../builder/share';
 import { findProblems } from '../../builder/validate';
 import { readyCase } from '../../cases';
 import { db } from '../../data/db';
-import type { Case } from '../../engine/types';
 import type { Round } from '../../game/round';
 import { momentOf } from '../../game/round';
 import { Board } from '../board/Board';
@@ -33,8 +32,12 @@ async function openFrom(params: URLSearchParams): Promise<void> {
   if (saved) useDraft.getState().open(saved.drawing, saved.id);
 }
 
+/** A finished drawing, so the empty screen shows what one typed line can do. */
+const EXAMPLE_LINE = 'Outlet > Timer switch > Pump > Garden hose > Sprinkler';
+const EXAMPLE = buildCase(toDrawing(fromChain(EMPTY_DRAFT, EXAMPLE_LINE)), 'example');
+
 /** A case that has not been played, so the diagram has something to draw. */
-const asRound = (c: Case): Round => ({
+const asRound = (c: Machine): Round => ({
   c,
   source: { kind: 'mine', id: c.id },
   number: 0,
@@ -57,10 +60,11 @@ export default function Build({ params }: { params: URLSearchParams }): JSX.Elem
     [problems, drawing, id],
   );
   // While a name is half typed there may be no valid case, so keep showing the last one.
-  const [lastGood, setLastGood] = useState<Case | null>(null);
+  const [lastGood, setLastGood] = useState<Machine | null>(null);
   if (c && c !== lastGood) setLastGood(c);
   const shown = draft.parts.length ? (c ?? lastGood) : null;
   const study = useStudy(c);
+  const moment = useMemo(() => momentOf(asRound(shown ?? EXAMPLE)), [shown]);
 
   const draw = (): void => {
     if (!line.trim()) return;
@@ -89,7 +93,7 @@ export default function Build({ params }: { params: URLSearchParams }): JSX.Elem
           <input
             className={ui.input}
             value={line}
-            placeholder="Outlet > Cord > Switch > Bulb"
+            placeholder={EXAMPLE_LINE}
             onChange={(e) => setLine(e.target.value)}
           />
         </label>
@@ -102,10 +106,29 @@ export default function Build({ params }: { params: URLSearchParams }): JSX.Elem
         <section className={s.bench} aria-label="Your drawing" data-waiting={!c}>
           <Board
             c={shown}
-            moment={momentOf(asRound(shown))}
+            moment={moment}
             better={showBest && c ? study?.bestFirst : undefined}
             betterLabel="Best first move"
           />
+        </section>
+      )}
+
+      {draft.parts.length === 0 && (
+        <section className={s.bench} aria-label="An example">
+          <div className={s.example}>
+            <p>
+              <strong>An example.</strong> This one line drew the machine below:{' '}
+              <span className="num">{EXAMPLE_LINE}</span>
+            </p>
+            <button
+              type="button"
+              className={ui.button}
+              onClick={() => edit((d) => fromChain(d, EXAMPLE_LINE))}
+            >
+              Start from this one
+            </button>
+          </div>
+          <Board c={EXAMPLE} moment={moment} />
         </section>
       )}
 

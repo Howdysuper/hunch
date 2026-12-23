@@ -43,6 +43,7 @@ export const laptop: Drawing = {
     },
     {
       name: 'Saved network',
+      look: 'card',
       fedBy: 'Wi-Fi switch',
       howOften: 3,
       swapMin: 5,

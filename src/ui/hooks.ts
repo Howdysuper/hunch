@@ -3,7 +3,7 @@
  * What it does: small helpers that connect React to the browser, storage and the engine.
  * Why it exists: screens stay short when the waiting and measuring happens here.
  */
-import { useEffect, useRef, useState, type RefObject } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react';
 import { liveQuery } from 'dexie';
 import type { Case } from '../engine/types';
 import { ask } from '../worker/client';
@@ -13,8 +13,10 @@ import type { Study } from '../worker/jobs';
 export function useWidth<T extends HTMLElement>(): [RefObject<T | null>, number] {
   const ref = useRef<T>(null);
   const [width, setWidth] = useState(0);
-  useEffect(() => {
+  // A layout effect runs before the browser paints, so nobody sees an empty board.
+  useLayoutEffect(() => {
     if (!ref.current) return;
+    setWidth(Math.floor(ref.current.getBoundingClientRect().width));
     const watcher = new ResizeObserver(([entry]) => {
       if (entry) setWidth(Math.floor(entry.contentRect.width));
     });

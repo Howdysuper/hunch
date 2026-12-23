@@ -10,7 +10,7 @@ import { unpack } from '../../builder/share';
 import { READY_CASES } from '../../cases';
 import { newClassCode, parseResult } from '../../data/classCodes';
 import { db } from '../../data/db';
-import { ClassPage } from '../class/ClassPage';
+import { ClassPage, ExampleClass } from '../class/ClassPage';
 import ui from '../parts/ui.module.css';
 import { useSaved } from '../hooks';
 import { go, linkTo } from '../router';
@@ -49,6 +49,7 @@ export default function Class({ params }: { params: URLSearchParams }): JSX.Elem
           </ul>
         </>
       )}
+      {classes?.length === 0 && <ExampleClass />}
     </main>
   );
 }

@@ -1,11 +1,12 @@
 /**
  * layout.ts
- * What it does: decides where each part and wire goes on the diagram.
- * Why it exists: the diagram draws itself from "what feeds what", at any screen width.
+ * What it does: decides where every part and wire goes, from what feeds what.
+ * Why it exists: nobody places anything by hand, so a machine that a judge just made up gets a
+ * tidy diagram too. The flat board and the 3D bench both use these places.
  *
- * How: the main line runs from the source to the part that is not working. Side branches get
- * their own row underneath. When a line is too long for the screen it folds back on itself,
- * like a garden hose on a wall: left to right, then right to left.
+ * Idea: the line from the source to the dead part folds back and forth like a snake. A branch
+ * drops down from the part that feeds it and runs the other way, underneath, so two short
+ * branches can share a row.
  */
 import type { Part } from '../../engine/types';
 
@@ -17,14 +18,17 @@ export interface Spot {
   flipped: boolean;
   /** Steps from the source. */
   depth: number;
-  /** Where the test point sits on the wire leaving this part. */
+  /** Where the part stands: the middle of its picture, on the wire. */
+  stand: { x: number; y: number };
+  /** Where the test point sits: on the wire leaving this part, or on the part if it is last. */
   probe: { x: number; y: number };
 }
 
 export interface Wire {
   from: number;
   to: number;
-  path: string;
+  /** Corners of the wire, from one part to the next. */
+  at: { x: number; y: number }[];
 }
 
 export interface Layout {
@@ -32,18 +36,24 @@ export interface Layout {
   wires: Wire[];
   width: number;
   height: number;
-  /** Size of a part box, and of the check tag under it. */
-  box: { w: number; h: number; tagTop: number; tagH: number };
+  rows: number;
+  /** From the middle of one column to the middle of the next. */
+  between: number;
+  /** One cell: a picture on top, then the part's label, then its check. */
+  box: { w: number; art: number; labelH: number; tagTop: number; tagH: number };
 }
 
-const GAP = 40; // between columns; the test points sit in the middle of it
-const EDGE = 28; // room at each side for wires that fold back
-const DEAD_END = 10; // a part that feeds nothing has a short stub, clear of other wires
-const ROW_GAP = 26;
-const NARROW = 190; // boxes slimmer than this need taller text areas
-const IDEAL_BOX = 200;
-const MAX_BOX = 300;
-const TWO_COLUMNS_FROM = 330; // narrower than this, use one column
+/** With words, each cell holds a label and a check. Without, it is only a picture. */
+export type Style = 'words' | 'picture';
+
+const SIZES = {
+  words: { gap: 40, edge: 28, ideal: 200, most: 290, labelH: 58, tagH: 48, rowGap: 16 },
+  picture: { gap: 14, edge: 14, ideal: 74, most: 220, labelH: 0, tagH: 0, rowGap: 8 },
+};
+const TAG_GAP = 6;
+const MOST_COLUMNS = 5;
+/** How far down its picture a part stands. */
+const STANDS_AT = 0.68;
 
 /** How far each part is from its source. */
 function depths(parts: readonly Pick<Part, 'fedBy'>[]): number[] {
@@ -58,79 +68,144 @@ function depths(parts: readonly Pick<Part, 'fedBy'>[]): number[] {
   });
 }
 
-/** Give every part a lane. The line to the dead part keeps lane 0. */
-function lanes(parts: readonly Pick<Part, 'fedBy'>[], dead: number): number[] {
+/** One square of the grid. `dir` is 1 on rows that run left to right, and -1 on the others. */
+interface Cell {
+  row: number;
+  col: number;
+  dir: 1 | -1;
+}
+
+/** Split the machine into lines. The first line runs from the source to the dead part. */
+function linesOf(parts: readonly Pick<Part, 'fedBy'>[], dead: number): number[][] {
   const main = new Set<number>();
   for (let k: number | null = dead; k !== null && !main.has(k); k = parts[k]?.fedBy ?? null)
     main.add(k);
-  const lane = parts.map(() => 0);
-  let next = 0;
-  const place = (i: number, own: number): void => {
-    lane[i] = own;
-    const kids = parts.map((_, k) => k).filter((k) => parts[k]?.fedBy === i);
-    kids.sort((a, b) => Number(main.has(b)) - Number(main.has(a))); // main line goes first
-    kids.forEach((k, order) => place(k, order === 0 ? own : next++));
+  const fedFrom = (from: number | null): number[] =>
+    parts
+      .map((_, i) => i)
+      .filter((i) => parts[i]?.fedBy === from)
+      .sort((a, b) => Number(main.has(b)) - Number(main.has(a))); // the main line goes first
+  const lines: number[][] = [];
+  const starts = fedFrom(null);
+  for (let first = starts.shift(); first !== undefined; first = starts.shift()) {
+    const line: number[] = [];
+    for (let k: number | undefined = first; k !== undefined;) {
+      line.push(k);
+      const [next, ...branches] = fedFrom(k);
+      starts.push(...branches);
+      k = next;
+    }
+    lines.push(line);
+  }
+  return lines;
+}
+
+/** Give every part a cell. */
+function placeAll(
+  parts: readonly Pick<Part, 'fedBy'>[],
+  dead: number,
+  cols: number,
+): { cells: Cell[]; rows: number } {
+  const cells: Cell[] = [];
+  /** Rows from top to bottom. Each one lists its taken columns and the main row it hangs from. */
+  const rows: { taken: Set<number>; under: number | null; id: number }[] = [];
+  let nextId = 0;
+
+  for (const line of linesOf(parts, dead)) {
+    const parent = cells[parts[line[0] ?? 0]?.fedBy ?? -1];
+    let dir: 1 | -1 = parent ? (parent.dir === 1 ? -1 : 1) : 1;
+    let col = parent?.col ?? 0;
+    const home = rows.find((r) => r.id === parent?.row);
+    const under = home ? (home.under ?? home.id) : null;
+    for (let done = 0; done < line.length;) {
+      const room = dir === 1 ? cols - col : col + 1;
+      const run = line.slice(done, done + room);
+      const wants = run.map((_, k) => col + k * dir);
+      // A branch may share a row with another branch of the same main row.
+      let row = rows.find(
+        (r) => under !== null && r.under === under && wants.every((c) => !r.taken.has(c)),
+      );
+      if (!row) {
+        row = { taken: new Set(), under, id: nextId++ };
+        const last = rows.findLastIndex((r) => r.id === under || r.under === under);
+        rows.splice(under === null ? rows.length : last + 1, 0, row);
+      }
+      for (const [k, i] of run.entries()) {
+        cells[i] = { row: row.id, col: col + k * dir, dir };
+        row.taken.add(col + k * dir);
+      }
+      done += run.length;
+      col = dir === 1 ? cols - 1 : 0;
+      dir = dir === 1 ? -1 : 1;
+    }
+  }
+  const order = new Map(rows.map((r, at) => [r.id, at]));
+  return {
+    cells: cells.map((c) => ({ ...c, row: order.get(c.row) ?? 0 })),
+    rows: rows.length,
   };
-  const roots = parts.map((_, i) => i).filter((i) => parts[i]?.fedBy === null);
-  roots.sort((a, b) => Number(main.has(b)) - Number(main.has(a)));
-  roots.forEach((r) => place(r, next++));
-  return lane;
 }
 
 /** Pick how many columns fit, then even out the rows (7 parts: 4 + 3, not 5 + 2). */
-function columnsFor(width: number, longest: number): number {
-  if (width < TWO_COLUMNS_FROM) return 1;
-  const fit = Math.min(5, Math.max(2, Math.floor((width - 2 * EDGE + GAP) / (IDEAL_BOX + GAP))));
+function columnsFor(width: number, longest: number, style: Style): number {
+  const { gap, edge, ideal } = SIZES[style];
+  const room = Math.floor((width - 2 * edge + gap) / (ideal + gap));
+  const fit = Math.min(MOST_COLUMNS, Math.max(1, room));
   return Math.ceil(longest / Math.ceil(longest / fit));
 }
 
-/** Lay out a diagram for this width. `dead` is the part that is not working. */
-export function layOut(parts: readonly Pick<Part, 'fedBy'>[], dead: number, width: number): Layout {
+/**
+ * Lay out a diagram for this width. `dead` is the part that is not working. `art` is the height
+ * of each picture: a number, or a rule that picks one once the number of rows is known.
+ */
+export function layOut(
+  parts: readonly Pick<Part, 'fedBy'>[],
+  dead: number,
+  width: number,
+  art: number | ((rows: number) => number) = 104,
+  style: Style = 'words',
+): Layout {
+  const { gap, edge, most, labelH, tagH, rowGap } = SIZES[style];
   const depth = depths(parts);
-  const lane = lanes(parts, dead);
-  const cols = columnsFor(width, Math.max(...depth, 0) + 1);
-  const w = Math.min(MAX_BOX, Math.floor((width - 2 * EDGE - (cols - 1) * GAP) / cols));
-  const left = Math.max(EDGE, Math.floor((width - cols * w - (cols - 1) * GAP) / 2));
-  const h = w < NARROW ? 104 : 68;
-  const box = { w, h, tagTop: h + 10, tagH: w < NARROW ? 88 : 50 };
-  const rowH = box.tagTop + box.tagH + ROW_GAP;
+  const cols = columnsFor(width, Math.max(...depth, 0) + 1, style);
+  const w = Math.min(most, Math.floor((width - 2 * edge - (cols - 1) * gap) / cols));
+  const left = Math.max(edge, Math.floor((width - cols * w - (cols - 1) * gap) / 2));
 
-  // A band is one pass across the screen. Inside a band, each lane in use gets a row.
-  const bandOf = (i: number): number => Math.floor((depth[i] ?? 0) / cols);
-  const bands = Math.max(...parts.map((_, i) => bandOf(i)), 0) + 1;
-  const spots: Spot[] = [];
-  let top = 0;
-  for (let band = 0; band < bands; band++) {
-    const here = parts.map((_, i) => i).filter((i) => bandOf(i) === band);
-    const used = [...new Set(here.map((i) => lane[i] ?? 0))].sort((a, b) => a - b);
-    const flipped = band % 2 === 1;
-    for (const i of here) {
-      const step = (depth[i] ?? 0) % cols;
-      const x = left + (flipped ? cols - 1 - step : step) * (w + GAP);
-      const y = top + used.indexOf(lane[i] ?? 0) * rowH;
-      const reach = parts.some((p) => p.fedBy === i) ? GAP / 2 : DEAD_END;
-      const probe = { x: flipped ? x - reach : x + w + reach, y: y + h / 2 };
-      spots.push({ i, x, y, flipped, depth: depth[i] ?? 0, probe });
-    }
-    top += used.length * rowH;
-  }
-  spots.sort((a, b) => a.i - b.i);
-  return { spots, wires: wiresFor(parts, spots, box), width, height: top - ROW_GAP, box };
+  const { cells, rows } = placeAll(parts, dead, cols);
+  const tall = typeof art === 'number' ? art : art(rows);
+  const tagTop = tall + labelH + (tagH ? TAG_GAP : 0);
+  const rowH = tagTop + tagH + rowGap;
+
+  const spots = parts.map((_, i): Spot => {
+    const { row, col, dir } = cells[i] ?? { row: 0, col: 0, dir: 1 };
+    const flipped = dir === -1;
+    const x = left + col * (w + gap);
+    const y = row * rowH;
+    const stand = { x: x + w / 2, y: y + tall * STANDS_AT };
+    // Nothing leaves the last part of a line, so it is checked on the part itself.
+    const last = !parts.some((p) => p.fedBy === i);
+    const probe = last ? stand : { x: flipped ? x - gap / 2 : x + w + gap / 2, y: stand.y };
+    return { i, x, y, flipped, depth: depth[i] ?? 0, stand, probe };
+  });
+  const box = { w, art: tall, labelH, tagTop, tagH };
+  return {
+    spots,
+    wires: wiresFor(parts, spots),
+    width,
+    height: rows * rowH - rowGap,
+    rows,
+    between: w + gap,
+    box,
+  };
 }
 
-function wiresFor(
-  parts: readonly Pick<Part, 'fedBy'>[],
-  spots: Spot[],
-  box: Layout['box'],
-): Wire[] {
+/** Leave the part, reach the test point, go down if needed, then into the next part. */
+function wiresFor(parts: readonly Pick<Part, 'fedBy'>[], spots: Spot[]): Wire[] {
   return spots.flatMap((to) => {
     const from = spots[parts[to.i]?.fedBy ?? -1];
     if (!from) return [];
-    const startX = from.flipped ? from.x : from.x + box.w;
-    const endX = to.flipped ? to.x + box.w : to.x;
-    const endY = to.y + box.h / 2;
-    // Leave the part, reach the test point, go down if needed, then into the next part.
-    const path = `M${startX} ${from.probe.y}H${from.probe.x}V${endY}H${endX}`;
-    return [{ from: from.i, to: to.i, path }];
+    const turn = { x: from.probe.x, y: to.stand.y };
+    const at = from.y === to.y ? [from.stand, to.stand] : [from.stand, from.probe, turn, to.stand];
+    return [{ from: from.i, to: to.i, at }];
   });
 }

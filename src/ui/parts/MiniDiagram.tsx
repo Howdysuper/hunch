@@ -1,32 +1,28 @@
 /**
  * MiniDiagram.tsx
- * What it does: a tiny outline of a machine for lists of cases.
- * Why it exists: the shape of the wiring tells you more about a case than an icon would. It
- * uses the same layout as the real diagram.
+ * What it does: a small picture of a machine for lists of cases.
+ * Why it exists: cover the words, and you can still spot the coffee maker. It is the flat board's
+ * own picture, so a machine someone just typed gets one too.
  */
 import { useMemo, type JSX } from 'react';
-import type { Case } from '../../engine/types';
-import { has } from '../../engine/solver';
+import type { Machine } from '../../builder/buildCase';
+import type { Moment } from '../../game/round';
 import { layOut } from '../board/layout';
+import { Picture } from '../board/Picture';
 import s from './mini.module.css';
 
-export function MiniDiagram({ c }: { c: Case }): JSX.Element {
-  const plan = useMemo(() => layOut(c.parts, c.dead, 1000), [c]);
+/** Drawn at this size, then shrunk to fit. */
+const WIDTH = 520;
+
+export function MiniDiagram({ c, moment }: { c: Machine; moment?: Moment }): JSX.Element {
+  const plan = useMemo(() => layOut(c.parts, c.dead, WIDTH, 104, 'picture'), [c]);
   return (
-    <svg className={s.mini} viewBox={`0 0 ${plan.width} ${plan.height}`} aria-hidden="true">
-      {plan.wires.map((w) => (
-        <path key={w.to} d={w.path} />
-      ))}
-      {plan.spots.map((p) => (
-        <rect
-          key={p.i}
-          x={p.x}
-          y={p.y}
-          width={plan.box.w}
-          height={plan.box.h}
-          data-suspect={has(c.start, p.i)}
-        />
-      ))}
-    </svg>
+    <div className={s.mini} aria-hidden="true">
+      <svg viewBox={`0 0 ${WIDTH} ${Math.max(plan.height, 150)}`}>
+        <foreignObject width={WIDTH} height={plan.height} y={Math.max(0, (150 - plan.height) / 2)}>
+          <Picture c={c} plan={plan} {...(moment ? { moment } : {})} />
+        </foreignObject>
+      </svg>
+    </div>
   );
 }
