@@ -1,0 +1,3 @@
+# Keep the same line endings on every computer, so the format check agrees everywhere.
+* text=auto eol=lf
+*.png binary
