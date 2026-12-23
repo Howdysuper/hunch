@@ -16,7 +16,7 @@ export class Spring {
   private v = 0;
   private to: number;
   private wait = 0;
-  private readonly w: number;
+  private w: number;
 
   /** `seconds` is about how long a move takes. `apply` is called with every new value. */
   constructor(
@@ -27,6 +27,16 @@ export class Spring {
     this.to = x;
     this.w = (2 * Math.PI) / seconds;
     apply(x);
+  }
+
+  /** Where it is heading. */
+  get goal(): number {
+    return this.to;
+  }
+
+  /** Make the next moves quicker or slower. It keeps the speed it already has. */
+  pace(seconds: number): void {
+    this.w = (2 * Math.PI) / seconds;
   }
 
   /** Aim for a new value, after an optional wait. It can change its mind at any time. */
@@ -47,7 +57,7 @@ export class Spring {
   step(seconds: number): boolean {
     if (this.x === this.to && this.v === 0) return false;
     // A browser's clock can seem to run backward on the first frame, so never go below zero.
-    const dt = Math.min(LONGEST_STEP, Math.max(0, seconds));
+    const dt = Math.min(LONGEST_STEP, 0.6 / this.w, Math.max(0, seconds));
     if (this.wait > 0) {
       this.wait -= dt;
       return true;

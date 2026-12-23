@@ -62,14 +62,12 @@ const DRAWN: Partial<Record<Show, JSX.Element>> = {
 interface TurnsOnProps {
   c: Machine;
   plan: Layout;
-  /** On the 3D bench the parts do this themselves, so only numbers are shown. */
-  bench: boolean;
 }
 
-export function TurnsOn({ c, plan, bench }: TurnsOnProps): JSX.Element | null {
+export function TurnsOn({ c, plan }: TurnsOnProps): JSX.Element | null {
   const show = SHOWS[c.looks[c.dead] ?? 'box'];
   const spot = plan.spots[c.dead];
-  if (!show || !spot || (bench && show !== 'number')) return null;
+  if (!show || !spot) return null;
   if (isFlashlight(c)) {
     const u = unitFor(plan, true);
     const lens = (plan.spots[1]?.stand.x ?? 0) + ((JOINED[2] ?? 0) + 1) * u;

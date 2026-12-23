@@ -1,0 +1,18 @@
+/* digits.module.css: bars that are off stay a little visible, as on a real display. */
+.digits {
+  display: inline-flex;
+  gap: 0.08em;
+}
+.digits svg {
+  width: 0.6em;
+  height: 1em;
+  transform: skewX(-5deg);
+}
+.digits path {
+  fill: currentColor;
+  opacity: 0.08;
+  transition: opacity 120ms;
+}
+.digits path[data-lit='true'] {
+  opacity: 1;
+}

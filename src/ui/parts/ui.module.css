@@ -11,6 +11,7 @@
   max-width: 62ch;
   color: var(--ink-soft);
 }
+/* Buttons are keys on a tool: they have a thick bottom edge, and they go down when pressed. */
 .button {
   display: inline-flex;
   align-items: center;
@@ -19,35 +20,58 @@
   min-height: 2.75rem;
   padding: var(--s1) var(--s4);
   color: var(--ink);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.2;
   text-decoration: none;
   background: var(--sheet);
   border: 1.5px solid var(--ink);
-  border-radius: 3px;
+  border-radius: var(--round);
+  box-shadow: 0 3px 0 var(--ink);
+  translate: 0 -1px;
+  transition:
+    translate 90ms var(--ease),
+    box-shadow 90ms var(--ease),
+    background-color var(--quick);
 }
 .button:hover {
-  background: var(--grid);
+  background: var(--white);
+  box-shadow: 0 4px 0 var(--ink);
+  translate: 0 -2px;
+}
+.button:active {
+  box-shadow: 0 0 0 var(--ink);
+  translate: 0 2px;
 }
 .button:disabled {
   color: var(--ink-soft);
   border-color: var(--line);
+  box-shadow: none;
+  translate: none;
   cursor: default;
   background: none;
 }
-.main {
-  color: var(--white);
-  background: var(--ink);
+.main:not(:disabled) {
+  background: var(--signal);
 }
-.main:hover {
-  background: #2b3936;
+.main:not(:disabled):hover {
+  background: var(--signal-bright);
 }
-.plain {
+.plain,
+.plain:hover,
+.plain:active {
   padding: var(--s1) var(--s2);
+  font-weight: 500;
   background: none;
   border-color: transparent;
+  box-shadow: none;
+  translate: none;
   text-decoration: underline;
-  text-underline-offset: 0.2em;
+  text-decoration-color: var(--ink-soft);
+  text-underline-offset: 0.25em;
+}
+.plain:hover {
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
 }
 .row {
   display: flex;
@@ -75,7 +99,7 @@
   padding: var(--s1) var(--s3);
   background: var(--sheet);
   border: 1.5px solid var(--ink-soft);
-  border-radius: 3px;
+  border-radius: var(--round);
 }
 select.input {
   padding-inline: var(--s2);
@@ -92,14 +116,16 @@ select.input {
 .note {
   padding: var(--s3) var(--s4);
   background: var(--reading-wash);
-  border: 1.5px solid var(--reading);
+  border-left: 5px solid var(--reading);
+  border-radius: var(--round);
 }
 .safety {
   padding: var(--s2) var(--s4);
   font-weight: 600;
   color: var(--suspect-ink);
   background: var(--suspect-wash);
-  border: 1.5px solid var(--suspect);
+  border-left: 5px solid var(--suspect);
+  border-radius: var(--round);
 }
 .small {
   font-size: var(--t-s);

@@ -13,6 +13,7 @@ import { describeLast, momentOf, type Round } from '../../game/round';
 import { startLesson, startReady } from '../../game/sources';
 import { Board } from '../board/Board';
 import { ListView } from '../board/ListView';
+import { Digits } from '../parts/Digits';
 import { Tape, type Block } from '../parts/Tape';
 import ui from '../parts/ui.module.css';
 import { useGame } from '../store';
@@ -101,32 +102,34 @@ export function PlayRound({ round }: { round: Round }): JSX.Element {
   return (
     <main id="main" className={s.play}>
       <header className={s.head}>
-        <div>
-          <h1>{round.c.title}</h1>
-          <p>{round.c.story}</p>
-          {round.c.safety && <p className={ui.safety}>{round.c.safety}</p>}
-        </div>
-        <dl className={s.meters}>
-          <div>
-            <dt>Time used</dt>
-            <dd className="num">{used} min</dd>
-          </div>
-          <div>
-            <dt>Suspects left</dt>
-            <dd className="num">
-              {count(moment.S)} of {count(round.c.start)}
-            </dd>
-          </div>
-        </dl>
+        <h1>{round.c.title}</h1>
+        <p>{round.c.story}</p>
+        {round.c.safety && <p className={ui.safety}>{round.c.safety}</p>}
       </header>
 
-      <div className={s.say} data-fixed={moment.fixed}>
-        <p role="status">{describeLast(round)}</p>
+      <div className={s.meter} data-fixed={moment.fixed}>
+        <div className={s.screen}>
+          <p role="status">{describeLast(round)}</p>
+          <dl>
+            <div>
+              <dt>Time used</dt>
+              <dd>
+                <Digits value={used} /> min
+              </dd>
+            </div>
+            <div>
+              <dt>Suspects left</dt>
+              <dd>
+                <Digits value={count(moment.S)} /> of {count(round.c.start)}
+              </dd>
+            </div>
+          </dl>
+        </div>
         {moment.fixed && (
           <button
             ref={reviewButton}
             type="button"
-            className={`${ui.button} ${ui.main}`}
+            className={ui.button}
             disabled={!review}
             onClick={openReview}
           >
@@ -157,7 +160,7 @@ export function PlayRound({ round }: { round: Round }): JSX.Element {
           <SoundButton />
         </div>
         <div className={s.legend}>
-          <p>Tally marks count past failures. More marks, more likely.</p>
+          <p>More tally marks, more likely.</p>
           <p title="The same round number always hides the same fault.">
             Round <span className="num">{round.number}</span>
           </p>

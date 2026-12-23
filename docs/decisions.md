@@ -57,7 +57,7 @@ One entry per choice that shaped the code.
 - **Before:** the requirements said "no 3D machines", because 3D is often decoration and we could not explain a big 3D program.
 - **What changed:** we found a job for it. A part that floats means "I am not sure about this one", and a part that settles means "this one is fine". The picture now shows the list of suspects, which is the thing the app teaches.
 - **What keeps it honest:** the game does not need it. The flat board has the same labels in the same places, and slow computers never load a slow bench.
-- **Turned down:** 3D with no flat version, and a camera you can move. Moving the camera is one more thing to learn, and it does not help you find the fault.
+- **Turned down:** 3D with no flat version. We also turned down a camera you can move, and then changed our minds. See decision 16.
 - **Still open:** six people try both views on February 1 to 5. If it does not help, or slows people down, we cut it.
 
 ## 12. Parts are made by code, not downloaded
@@ -68,14 +68,32 @@ One entry per choice that shaped the code.
 ## 13. An empty hole in the shape of the part
 
 - **Why:** workshops paint the outline of each tool on the wall, so you can see what is missing. A suspect leaves its hole empty. You can count the holes without reading a word.
-- **Turned down for now:** an instruction sheet and parts on threads. All three are in `design/`, for the team to choose from. Run `npm run dev` and open `/design/`.
+- **Turned down:** an instruction sheet, and parts on threads. The design pages that compared them are gone from the project, but are still in its history.
 
 ## 14. The flat pictures are photos of the 3D parts
 
-- **Why:** one kit to change, and both views always agree. All 26 pictures together are 56 KB.
+- **Why:** one kit to change, and both views always agree. The foam, the parts and the eight covers are 57 pictures, and about 450 KB together. They load as they are needed.
 - **Turned down:** drawing a second set of icons by hand.
 
 ## 15. Branches share a row
 
 - **Why:** each branch used to get its own row, so the greenhouse needed five rows and a lot of scrolling. Now a branch runs back underneath the part that feeds it, and it needs three.
 - **Turned down:** letting people drag the boxes around.
+
+## 16. You can turn the bench after all
+
+- **Before:** we turned down a camera you can move, because it is one more thing to learn.
+- **What changed:** people try to grab a 3D object. If nothing happens, it feels like a picture. So you can turn it, but you never have to.
+- **What keeps it simple:** home is the one view where every label is on its part. Any move you make brings you back there, and so does the "Back to the bench" button. Every drag also has a button.
+- **Still open:** the test on February 1 to 5 has to show that turning the bench does not slow people down. If it does, remove `useHand` in `BenchView.tsx`, and the rest still works.
+
+## 17. A long photo while nothing moves
+
+- **Why:** soft shadows need many pictures added together, and that is too slow for a moving scene on a laptop. But this bench rests most of the time. So while it moves, it draws one quick picture for each frame. When it stops, it takes 72 pictures with the light moved a little each time, and shows the average. Then it stops drawing.
+- **Turned down:** smoothing every moving frame four times over (called MSAA). On our laptop it was the largest cost of all. A cheaper way of smoothing edges looks almost the same while things move.
+
+## 18. It looks like a repair shop
+
+- **Why:** the first look was cream paper with dark boxes, which could be any app. Now each thing on the screen is a thing in a workshop: a cutting mat, foam trays, job tags, a yellow test meter, a tape measure for time, and repair manuals for the cases.
+- **What it still has to do:** colors keep one meaning. Orange is a suspect, green is cleared, and blue is a check. Each one also has a word.
+- **Turned down:** screws, rust and brushed metal on the buttons. They would be decoration.

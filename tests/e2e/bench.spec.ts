@@ -8,6 +8,8 @@ const askFor = (page: Page, wish: 'bench' | 'flat'): Promise<unknown> =>
   page.addInitScript((w) => localStorage.setItem('hunch-view', JSON.stringify({ wish: w })), wish);
 
 const board = (page: Page) => page.getByRole('group', { name: /^Diagram/ });
+/** The picture of a part on the flat board, but not of the foam it sits in. */
+const photo = (page: Page, k: number) => board(page).locator('img:not([src*="-tray"])').nth(k);
 const inBench = (page: Page): Promise<void> =>
   expect(board(page)).toHaveAttribute('data-bench', 'true', { timeout: 25_000 });
 
@@ -74,18 +76,23 @@ test('without 3D on the device, the flat board stays and nothing breaks', async 
   await expect(page.getByRole('status').first()).not.toContainText('Something here is broken');
 });
 
+/** Moving pictures drawn so far. */
 const frames = async (page: Page): Promise<number> =>
   Number(await page.locator('canvas').getAttribute('data-frames'));
+/** Wait until nothing moves and the picture is finished. */
+const rests = (page: Page): Promise<void> =>
+  expect(page.locator('canvas')).toHaveAttribute('data-resting', 'true', { timeout: 25_000 });
 
 test('with reduced motion, a move draws the result at once and then rests', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await askFor(page, 'bench');
   await page.goto('/#/play?case=robot&round=1008');
   await inBench(page);
-  await page.waitForTimeout(500);
+  await rests(page);
   const before = await frames(page);
   await page.getByRole('button', { name: 'Is the hub light on?' }).click();
   await page.waitForTimeout(1000);
+  await rests(page);
   const after = await frames(page);
   expect(after).toBeGreaterThan(before);
   expect(after - before).toBeLessThan(8); // pointing at the check, then running it
@@ -97,10 +104,48 @@ test('a bench at rest draws nothing, to save the battery', async ({ page }) => {
   await askFor(page, 'bench');
   await page.goto('/#/play?case=robot&round=1008');
   await inBench(page);
-  await page.waitForTimeout(1000);
+  await rests(page);
   const before = await frames(page);
   await page.waitForTimeout(1000);
   expect(await frames(page)).toBe(before);
+});
+
+test('you can look around, press a part there, and come back', async ({ page }) => {
+  await askFor(page, 'bench');
+  await page.goto('/#/play?case=robot&round=1008');
+  await inBench(page);
+  await rests(page);
+  const home = await partBox(page, 'Motor').boundingBox();
+  await page.getByRole('button', { name: 'Turn left' }).click();
+  await rests(page);
+  expect(await partBox(page, 'Motor').boundingBox()).not.toEqual(home);
+  // A label is only a name now, but it still works.
+  await partBox(page, 'Motor').click();
+  await expect(page.getByRole('group', { name: 'Replace Motor?' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Back to the bench' }).click();
+  await rests(page);
+  await page.mouse.move(2, 2);
+  await expect.poll(() => partBox(page, 'Motor').boundingBox()).toEqual(home);
+});
+
+test('dragging turns the bench, and a short press picks the part under it', async ({ page }) => {
+  await askFor(page, 'bench');
+  await page.goto('/#/play?case=robot&round=1008');
+  await inBench(page);
+  await rests(page);
+  const label = await partBox(page, 'Motor').boundingBox();
+  if (!label) throw new Error('The motor has no label');
+  const [x, y] = [label.x + label.width / 2, label.y - 30];
+  await page.mouse.click(x, y);
+  await expect(page.getByRole('group', { name: 'Replace Motor?' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + 60, y, { steps: 5 });
+  await page.mouse.move(x + 120, y - 20, { steps: 5 });
+  await page.mouse.up();
+  await expect(page.getByRole('button', { name: 'Back to the bench' })).toBeVisible();
 });
 
 test('3D works with no network', async ({ page, context }) => {
@@ -133,7 +178,7 @@ test('a chosen shape is saved and shared', async ({ page }) => {
   await page.goto('/#/build');
   await page.getByRole('button', { name: 'Start from this one' }).click();
   await page.getByLabel('Shape').nth(2).selectOption('motor');
-  await expect(board(page).locator('img').nth(2)).toHaveAttribute('src', '/pictures/motor.webp');
+  await expect(photo(page, 2)).toHaveAttribute('src', '/pictures/motor.webp');
   await page.getByRole('button', { name: 'Play it' }).click();
-  await expect(board(page).locator('img').nth(2)).toHaveAttribute('src', '/pictures/motor.webp');
+  await expect(photo(page, 2)).toHaveAttribute('src', '/pictures/motor.webp');
 });

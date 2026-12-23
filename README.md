@@ -40,17 +40,17 @@ The list of suspects is one number, with one bit for each part. The solver tries
 
 Start with [docs/explain/solver.md](docs/explain/solver.md), which works out one move by hand.
 
-| Folder         | What is in it                                | Explained in                          |
-| -------------- | -------------------------------------------- | ------------------------------------- |
-| `src/engine`   | The math                                     | [engine.md](docs/explain/engine.md)   |
-| `src/builder`  | Turns a drawing into a case                  | [builder.md](docs/explain/builder.md) |
-| `src/cases`    | Eight cases and four lessons                 | [cases.md](docs/explain/cases.md)     |
-| `src/game`     | The rules of a round, review and habits      | [game.md](docs/explain/game.md)       |
-| `src/worker`   | Runs the math in the background              | [worker.md](docs/explain/worker.md)   |
-| `src/data`     | What is saved on this device                 | [data.md](docs/explain/data.md)       |
-| `src/ui`       | The screens                                  | [ui.md](docs/explain/ui.md)           |
-| `src/ui/bench` | The 3D bench                                 | [bench.md](docs/explain/bench.md)     |
-| `design`       | Three designs to choose from. Not in the app | `npm run design`                      |
+| Folder         | What is in it                           | Explained in                          |
+| -------------- | --------------------------------------- | ------------------------------------- |
+| `src/engine`   | The math                                | [engine.md](docs/explain/engine.md)   |
+| `src/builder`  | Turns a drawing into a case             | [builder.md](docs/explain/builder.md) |
+| `src/cases`    | Eight cases and four lessons            | [cases.md](docs/explain/cases.md)     |
+| `src/game`     | The rules of a round, review and habits | [game.md](docs/explain/game.md)       |
+| `src/worker`   | Runs the math in the background         | [worker.md](docs/explain/worker.md)   |
+| `src/data`     | What is saved on this device            | [data.md](docs/explain/data.md)       |
+| `src/ui`       | The screens                             | [ui.md](docs/explain/ui.md)           |
+| `src/ui/bench` | The 3D bench                            | [bench.md](docs/explain/bench.md)     |
+| `design`       | Photographs the parts. Not in the app   | `npm run pictures`                    |
 
 More: [requirements](docs/requirements.md), [decisions](docs/decisions.md), [AI log](docs/ai-log.md), [testing with people](docs/study.md), [judge questions](docs/explain/questions.md), [reflection draft](docs/reflection-draft.md).
 
@@ -59,7 +59,7 @@ More: [requirements](docs/requirements.md), [decisions](docs/decisions.md), [AI 
 - A second program that tries every sequence, with no shortcuts, agrees with the solver on 300 of 300 random cases.
 - Perfect play always scores 100, and a tie for best counts as best.
 - A browser plays full games with the mouse, with only the keyboard, and with no internet. It plays all eight cases on the 3D bench too.
-- First visit on a slow phone connection (Chrome's "Slow 4G" setting with a 4x slower processor): ready to play in 5 to 8 seconds over three tries, with about 230 KB downloaded. We measured this before adding the 3D bench, which is another 155 KB and loads after the first screen. After that it is saved on the device.
+- First visit on a slow phone connection (Chrome's "Slow 4G" setting with a 4x slower processor): ready to play in 5 to 8 seconds over three tries, with about 230 KB downloaded. We measured this before the 3D bench and the new look, so it has to be measured again. The bench is about 178 KB more, compressed, and loads after the first screen. After that it is saved on the device.
 
 ## What it does not do
 
@@ -70,7 +70,9 @@ More: [requirements](docs/requirements.md), [decisions](docs/decisions.md), [AI 
 
 ## The 3D bench
 
-Parts you suspect float above the bench. When a check clears one, it settles into its place. It is made with [Three.js](https://threejs.org) (MIT license), and every part is built by our code. On a slow computer, or with "Flat view", you get pictures of the same parts, and nothing else changes.
+Parts you suspect float above the bench. When a check clears one, it settles into its place. It is made with [Three.js](https://threejs.org) (MIT license), and every part is built by our code. Drag to turn the bench, and pinch or scroll to come closer. When you fix the fault, the camera goes to the whole machine and it runs. On a slow computer, or with "Flat view", you get pictures of the same parts, and nothing else changes.
+
+Titles use [Barlow Condensed](https://github.com/jpt/barlow) (Open Font License). The license is in `src/ui/fonts`.
 
 ## Privacy
 

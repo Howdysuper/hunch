@@ -11,17 +11,17 @@
 }
 .picture svg path {
   fill: none;
-  stroke: var(--ink);
-  stroke-width: 2.5;
+  stroke: var(--mat-ink);
+  stroke-width: 3;
 }
 .picture marker path {
-  fill: var(--ink);
+  fill: var(--mat-ink);
   stroke: none;
 }
 /* Current: dashes that run from the source toward the part that is not working. */
 .picture svg .current {
-  stroke: var(--reading);
-  stroke-width: 4;
+  stroke: #5db4ff;
+  stroke-width: 5;
   stroke-linecap: round;
   stroke-dasharray: 1 11;
   opacity: 0;
@@ -32,7 +32,7 @@
   animation: run 420ms linear infinite;
 }
 .picture[data-fixed='true'] svg .current {
-  stroke: var(--good);
+  stroke: #5fe0a2;
   animation-iteration-count: 12;
 }
 @keyframes run {
@@ -41,13 +41,13 @@
   }
 }
 .picture circle {
-  fill: var(--paper);
-  stroke: var(--reading);
-  stroke-width: 2.5;
+  fill: var(--mat);
+  stroke: var(--signal);
+  stroke-width: 3;
 }
 .picture circle[data-reading='good'] {
-  fill: var(--good);
-  stroke: var(--good);
+  fill: #5fe0a2;
+  stroke: #5fe0a2;
 }
 .picture circle[data-reading='bad'] {
   fill: var(--suspect);
@@ -55,65 +55,46 @@
 }
 
 .spot {
-  position: absolute;
-}
-/* The tray: where the part belongs. */
-.spot[data-tray='true']::before {
-  content: '';
-  position: absolute;
-  left: calc(var(--unit) * -1.05);
-  top: calc(var(--unit) * -0.7);
-  width: calc(var(--unit) * 2.1);
-  height: calc(var(--unit) * 1.42);
-  background: var(--sheet);
-  border: 2.5px solid var(--suspect);
-  border-radius: 50%;
-  transition: border-color var(--quick) var(--wait);
-}
-.spot {
   --wait: calc(var(--after, 0ms) + var(--step, 0) * 80ms);
+  position: absolute;
 }
-.spot[data-state='cleared']::before,
-.spot[data-state='replaced']::before {
-  border-color: var(--good);
-}
-.spot[data-state='aside']::before {
-  border-color: var(--line);
-}
-[data-fixed='true'] .spot::before {
-  border-color: var(--good);
-  background: var(--good-wash);
-}
+/* Both photos have the ground at the same height, so the part fits its own hole. */
 .spot img {
   position: absolute;
   left: 0;
   bottom: calc(var(--unit) * -0.69);
   max-width: none;
+  transform: translateX(-50%);
+}
+.spot .tray {
+  filter: drop-shadow(0 calc(var(--unit) * 0.08) 5px var(--shadow));
+}
+.spot .part {
   transform: translateX(calc(-50% + var(--home)));
   transition:
     transform 420ms var(--ease) var(--wait),
     filter 420ms var(--wait);
 }
-.spot[data-state='suspect'] img {
-  filter: drop-shadow(0 calc(var(--unit) * 0.42) 4px var(--shadow));
-  transform: translate(-50%, calc(var(--unit) * -0.5)) rotate(-6deg);
+.spot[data-state='suspect'] .part {
+  filter: drop-shadow(0 calc(var(--unit) * 0.4) 5px var(--shadow));
+  transform: translate(-50%, calc(var(--unit) * -0.62)) rotate(-6deg);
 }
-.spot[data-tray='false'][data-state='suspect'] img {
-  filter: drop-shadow(0 calc(var(--unit) * 0.25) 5px var(--shadow));
-  transform: translate(-50%, calc(var(--unit) * -0.12)) rotate(-3deg);
+.spot[data-loose='true'][data-state='suspect'] .part {
+  filter: drop-shadow(0 calc(var(--unit) * 0.25) 6px var(--shadow));
+  transform: translate(-50%, calc(var(--unit) * -0.12)) rotate(-2deg);
 }
-.spot[data-state='suspect'][data-aimed='true'] img {
-  transform: translate(-50%, calc(var(--unit) * -0.26)) rotate(-3deg);
+.spot[data-state='suspect'][data-aimed='true'] .part {
+  transform: translate(-50%, calc(var(--unit) * -0.3)) rotate(-3deg);
 }
-.spot[data-state='cleared'] img {
-  filter: saturate(0.3) brightness(1.18) contrast(0.8);
+.spot[data-state='cleared'] .part {
+  filter: saturate(0.5) brightness(0.92);
 }
 /* A new part shines, even when it was not the answer. */
-.spot[data-state='replaced'] img,
-.spot[data-state='fixed'] img {
-  filter: brightness(1.12) saturate(1.15);
+.spot[data-state='replaced'] .part,
+.spot[data-state='fixed'] .part {
+  filter: brightness(1.12) saturate(1.1);
 }
 /* The body lies over the batteries and the bulb, so they disappear inside it. */
-.spot[data-tray='false']:nth-of-type(2) {
+.spot[data-loose='true']:nth-of-type(2) {
   z-index: 1;
 }

@@ -9,7 +9,7 @@ import type { Machine } from '../../builder/buildCase';
 import { has } from '../../engine/solver';
 import type { Moment, PartState } from '../../game/round';
 import type { Layout, Wire } from './layout';
-import { isFlashlight, JOINED, PICTURE, pictureOf, unitFor } from './pictures';
+import { isFlashlight, JOINED, PICTURE, pictureOf, trayOf, unitFor } from './pictures';
 import s from './picture.module.css';
 
 interface PictureProps {
@@ -94,7 +94,7 @@ export function Picture(props: PictureProps): JSX.Element {
           className={s.spot}
           data-state={stateOf(spot.i)}
           data-aimed={has(covers, spot.i)}
-          data-tray={!flashlight}
+          data-loose={flashlight}
           style={
             {
               ...step(spot.i),
@@ -105,7 +105,17 @@ export function Picture(props: PictureProps): JSX.Element {
             } as CSSProperties
           }
         >
+          {!flashlight && (
+            <img
+              className={s.tray}
+              src={trayOf(c, spot.i)}
+              alt=""
+              width={Math.round(w * unit)}
+              height={Math.round(h * unit)}
+            />
+          )}
           <img
+            className={s.part}
             src={pictureOf(c, spot.i)}
             alt=""
             width={Math.round(w * unit)}

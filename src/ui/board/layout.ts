@@ -47,7 +47,7 @@ export interface Layout {
 export type Style = 'words' | 'picture';
 
 const SIZES = {
-  words: { gap: 40, edge: 28, ideal: 200, most: 290, labelH: 58, tagH: 48, rowGap: 16 },
+  words: { gap: 40, edge: 28, ideal: 190, most: 290, labelH: 58, tagH: 48, rowGap: 16 },
   picture: { gap: 14, edge: 14, ideal: 74, most: 220, labelH: 0, tagH: 0, rowGap: 8 },
 };
 const TAG_GAP = 6;
@@ -168,7 +168,11 @@ export function layOut(
   const { gap, edge, most, labelH, tagH, rowGap } = SIZES[style];
   const depth = depths(parts);
   const cols = columnsFor(width, Math.max(...depth, 0) + 1, style);
-  const w = Math.min(most, Math.floor((width - 2 * edge - (cols - 1) * gap) / cols));
+  // A machine with few parts can have larger ones.
+  const w = Math.min(
+    cols > 3 ? most : most * 1.25,
+    Math.floor((width - 2 * edge - (cols - 1) * gap) / cols),
+  );
   const left = Math.max(edge, Math.floor((width - cols * w - (cols - 1) * gap) / 2));
 
   const { cells, rows } = placeAll(parts, dead, cols);

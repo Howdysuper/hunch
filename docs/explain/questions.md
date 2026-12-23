@@ -49,8 +49,12 @@ Try each one out loud, with the file open. There are no answers here on purpose.
 31. `src/ui/bench/scene.ts`: why does every suspect float at the same height?
 32. `src/ui/bench/spring.ts`: work out two steps by hand, with `w` = 10 and a step of 0.02 seconds.
 33. `src/ui/bench/spring.ts`: what does the `2` in `2 * this.w * this.v` do? What happens with a smaller number?
-34. `src/ui/bench/quality.ts`: why do we take the middle time of ten frames, and not the average?
+34. `src/ui/bench/quality.ts`: why do we take the middle time of a few frames, and not the average?
 35. `src/builder/lookFor.ts`: why is a "motor cable" a cable? What does the code do with "cable to the motor"?
 36. `src/ui/bench/scene.ts`: how does a part end up exactly above its label?
 37. Turn off 3D. What can a player no longer do?
 38. Your first plan said "no 3D". Why did you change your minds, and how will you know if you were right?
+39. `src/ui/bench/photo.ts`: a pixel is lit in 18 of 72 pictures. How bright is it at the end, and what does that look like?
+40. `src/ui/bench/rig.ts`: you turn the bench three times around. Why does it not spin three times on the way home?
+41. `src/ui/bench/scene.ts`: a computer is too slow. What does `pace()` change, and when does it stop trying?
+42. `src/ui/bench/BenchView.tsx`: how does it tell a press on a part from a drag?

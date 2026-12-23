@@ -13,6 +13,7 @@ import { totalMinutes, type Review as ReviewData, type ReviewedMove } from '../.
 import { momentOf, type Round } from '../../game/round';
 import { minutes, plural } from '../../game/words';
 import { Board } from '../board/Board';
+import { Digits } from '../parts/Digits';
 import { MiniDiagram } from '../parts/MiniDiagram';
 import { Tape, type Block } from '../parts/Tape';
 import ui from '../parts/ui.module.css';
@@ -73,7 +74,9 @@ export function Review({ round, review }: ReviewProps): JSX.Element {
           </p>
         </div>
         <p className={s.score}>
-          <strong className="num">{review.score}</strong>
+          <strong>
+            <Digits value={review.score} least={3} />
+          </strong>
           <span>decision score out of 100. It grades your choices, not your luck.</span>
         </p>
       </header>

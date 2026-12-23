@@ -3,7 +3,8 @@
   position: relative;
   overflow-x: auto;
   background: var(--sheet);
-  border: 1.5px solid var(--ink);
+  border-radius: var(--round);
+  box-shadow: 0 1px 3px var(--shadow);
 }
 .row {
   display: grid;
@@ -29,7 +30,7 @@
   display: grid;
   place-items: center;
   min-height: 2.75rem;
-  border-radius: 3px;
+  border-radius: var(--round);
 }
 .row button {
   background: var(--paper);
@@ -72,7 +73,8 @@
   font-size: var(--t-s);
   line-height: 1.6;
   background: var(--sheet);
-  border: 1.5px solid var(--ink);
+  border-radius: var(--round);
+  box-shadow: 0 1px 3px var(--shadow);
 }
 .text kbd {
   padding: 0 var(--s2);
@@ -80,5 +82,5 @@
   font-size: var(--t-s);
   background: var(--sheet);
   border: 1.5px solid var(--ink-soft);
-  border-radius: 3px;
+  border-radius: var(--round);
 }

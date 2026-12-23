@@ -82,7 +82,8 @@ Do not change the rules of the game during the study.
 
 ## Also needed
 
-- [ ] Choose a bench design (A, B or C) and a flashlight timing from the design pages.
+- [ ] Watch how people use "look around". Do they find it? Does it slow them down?
+- [ ] Try the bench on a school laptop, an Android phone and an iPhone. It was only measured on one laptop.
 - [ ] Turn the sound on and listen to it.
 - [ ] Ask someone who repairs robots for real failure counts and minutes. Put them in `src/cases/robot.ts`, with the source.
 - [ ] Three people play each of the eight ready cases.

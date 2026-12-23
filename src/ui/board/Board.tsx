@@ -11,6 +11,7 @@ import {
   useCallback,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type CSSProperties,
   type JSX,
@@ -20,7 +21,7 @@ import type { Machine } from '../../builder/buildCase';
 import type { Action } from '../../engine/types';
 import { has } from '../../engine/solver';
 import type { Moment } from '../../game/round';
-import { useWidth } from '../hooks';
+import { useSize } from '../hooks';
 import { useView } from '../view';
 import { CheckTag } from './CheckTag';
 import { layOut } from './layout';
@@ -30,7 +31,11 @@ import { TurnsOn } from './TurnsOn';
 import s from './board.module.css';
 
 /** The 3D code is a separate download, so it never slows down the first screen. */
-const BenchView = lazy(() => import('../bench/BenchView'));
+const BenchView = lazy(async () => {
+  // Labels on the parts are drawn with this font, so it has to be here first.
+  await document.fonts.load('700 20px "Barlow Condensed"').catch(() => undefined);
+  return import('../bench/BenchView');
+});
 
 export interface BoardProps {
   c: Machine;
@@ -48,8 +53,12 @@ export interface BoardProps {
 
 /** Narrower than this, the picture goes on top and the parts become a list below it. */
 const SLIM = 600;
-/** The play screen's other rows take about this much height. */
-const OTHER_ROWS = 372;
+/** Everything on the play screen that is not the diagram takes about this much height. */
+const OTHER_ROWS = 330;
+/** Pictures of parts are never shorter or taller than this, in pixels. */
+const ART = { least: 92, most: 280 };
+/** Empty bench around the diagram. The space below it is for the "look around" buttons. */
+const ROOM = { wide: { side: 0, top: 34, foot: 46 }, slim: { side: 8, top: 20, foot: 50 } };
 
 const same = (a: Action | undefined, kind: Action['kind'], i: number): boolean =>
   a?.kind === kind && a.i === i;
@@ -81,18 +90,32 @@ function useIdle(): boolean {
 
 export function Board(props: BoardProps): JSX.Element {
   const { c, moment, onAct, tall, played, better, betterLabel = 'Better move' } = props;
-  const [ref, width] = useWidth<HTMLDivElement>();
-  const slim = width < SLIM;
+  const [ref, size] = useSize<HTMLDivElement>();
+  const slim = size.w < SLIM;
+  const room = slim ? ROOM.slim : ROOM.wide;
+  const width = size.w - 2 * room.side;
   const plan = useMemo(() => {
-    if (!width) return null;
-    if (slim) return layOut(c.parts, c.dead, width, (rows) => (rows > 2 ? 78 : 104), 'picture');
-    const room = tall ? window.innerHeight - OTHER_ROWS : 0;
-    return layOut(c.parts, c.dead, width, (rows) => Math.min(250, Math.max(88, room / rows - 128)));
+    if (width <= 0) return null;
+    if (slim) return layOut(c.parts, c.dead, width, (rows) => (rows > 2 ? 78 : 112), 'picture');
+    const free = tall ? window.innerHeight - OTHER_ROWS : 0;
+    return layOut(c.parts, c.dead, width, (rows) =>
+      Math.min(ART.most, Math.max(ART.least, free / rows - 128)),
+    );
   }, [c, width, slim, tall]);
+  /** The picture fills the whole stage. The diagram lies in the middle of it. */
+  const needs = plan ? plan.height + room.top + room.foot : 0;
+  const frame = useMemo(() => {
+    const h = Math.max(size.h, needs);
+    const top = room.top + Math.floor((h - needs) / 2);
+    return { w: size.w, h, left: room.side, top };
+  }, [size, needs, room]);
+  const labels = useRef<HTMLDivElement>(null);
 
   /** The check being pointed at: its whole path lights up. */
   const [aimed, setAimed] = useState<number | null>(null);
   const [asking, setAsking] = useState<number | null>(null);
+  /** The part being pointed at, on its label or on the bench. */
+  const [pointed, setPointed] = useState<number | null>(null);
   const covers = aimed === null || moment.fixed ? 0 : (c.tests[aimed]?.failMask ?? 0);
 
   const { wish, set } = useView();
@@ -112,6 +135,11 @@ export function Board(props: BoardProps): JSX.Element {
     return () => set({ showing: false });
   }, [wanted, onReady, set]);
 
+  // When it is fixed, bring the running machine to the middle of the window.
+  useEffect(() => {
+    if (tall && bench && moment.fixed) ref.current?.scrollIntoView({ block: 'center' });
+  }, [tall, bench, moment.fixed, ref]);
+
   /** Steps along the wire from the last move, so parts are crossed off one after another. */
   const origin = moment.lastAt === null ? 0 : (plan?.spots[moment.lastAt]?.depth ?? 0);
   const stepsAway = (i: number): number => Math.abs((plan?.spots[i]?.depth ?? 0) - origin);
@@ -129,30 +157,43 @@ export function Board(props: BoardProps): JSX.Element {
 
   return (
     <div
-      ref={ref}
       className={s.board}
       onKeyDown={walk}
       role="group"
       aria-label={`Diagram: ${c.title}`}
       data-slim={slim}
+      data-tall={tall}
       data-bench={bench}
       data-fixed={moment.fixed}
       data-tested={moment.last?.kind === 'test'}
     >
-      {plan && (
-        <div className={s.view} style={{ height: plan.height }}>
-          {!bench && <Picture {...{ c, plan, moment, covers, stepsAway }} />}
-          {wanted && (
-            <Suspense fallback={null}>
-              <div className={s.bench} data-ready={ready}>
-                <BenchView {...{ c, plan, moment, covers, onReady }} inset={slim ? 8 : 24} />
-              </div>
-            </Suspense>
-          )}
-          {moment.fixed && <TurnsOn c={c} plan={plan} bench={bench} />}
-        </div>
-      )}
-      <div className={s.labels}>
+      <div ref={ref} className={s.stage} style={{ minHeight: needs }}>
+        {plan && (
+          <div className={s.view} style={{ left: frame.left, top: frame.top, height: plan.height }}>
+            <div className={s.flat}>
+              <Picture {...{ c, plan, moment, covers, stepsAway }} />
+              {moment.fixed && <TurnsOn c={c} plan={plan} />}
+            </div>
+            {wanted && size.h >= needs && (
+              <Suspense fallback={null}>
+                <div className={s.bench} data-ready={ready}>
+                  <BenchView
+                    {...{ c, plan, moment, covers, pointed, frame, labels, onReady }}
+                    celebrate={tall ?? false}
+                    onPoint={setPointed}
+                    onPick={(i) => canAct && setAsking(asking === i ? null : i)}
+                  />
+                </div>
+              </Suspense>
+            )}
+          </div>
+        )}
+      </div>
+      <div
+        ref={labels}
+        className={s.labels}
+        style={slim ? undefined : { left: frame.left, top: frame.top, width }}
+      >
         {plan?.spots.map((spot) => {
           const test = c.tests.findIndex((t) => t.at === spot.i);
           const place: CSSProperties = slim
@@ -164,6 +205,9 @@ export function Board(props: BoardProps): JSX.Element {
               className={s.spot}
               style={{ ...place, '--step': stepsAway(spot.i) } as CSSProperties}
               data-asking={asking === spot.i}
+              data-pointed={pointed === spot.i}
+              onPointerEnter={() => setPointed(spot.i)}
+              onPointerLeave={() => setPointed(null)}
             >
               <PartBox
                 part={c.parts[spot.i]}

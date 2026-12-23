@@ -20,6 +20,9 @@ const PIECES = ['flashlight-back', 'flashlight-body', 'flashlight-head'];
 export const pictureOf = (c: Machine, i: number): string =>
   `/pictures/${isFlashlight(c) ? PIECES[i] : c.looks[i]}.webp`;
 
+/** The foam under a part, with a hole in its shape. */
+export const trayOf = (c: Machine, i: number): string => `/pictures/${c.looks[i]}-tray.webp`;
+
 /** The width and height of a picture, measured in the bench's own units. */
 export const PICTURE = { part: { w: 2.9, h: 2.15 }, piece: { w: 4.1, h: 2.3 } };
 

@@ -2,16 +2,24 @@
 
 **The idea in one line:** doubt pulls the machine apart, and evidence puts it back together.
 
-A suspect floats above its tray and leaves an empty hole in its own shape. When a check clears it, it drops in and fills the hole. When the machine works again, everything is home and the machine runs.
+A suspect floats above its tray and leaves a bright hole in its own shape. When a check clears it, it drops in and fills the hole. When the machine works again, everything is home and the machine runs.
 
-| File            | What it does                                                  |
-| --------------- | ------------------------------------------------------------- |
-| `kit.ts`        | Builds 23 kinds of parts from boxes, rods and rings.          |
-| `flashlight.ts` | The one machine we modeled by hand, and its beam of light.    |
-| `spring.ts`     | Moves one number smoothly to a new value, with no bounce.     |
-| `scene.ts`      | The camera, light, mat, trays, wires and probe.               |
-| `quality.ts`    | Draws ten test frames, then picks full 3D, light 3D, or flat. |
-| `BenchView.tsx` | Connects the bench to the game.                               |
+| File            | What it does                                                      |
+| --------------- | ----------------------------------------------------------------- |
+| `shapes.ts`     | Boxes, rods, rings and text, and joining many shapes into one.    |
+| `paint.ts`      | The colors and surfaces, and the room that metal reflects.        |
+| `kit.ts`        | Builds 23 kinds of parts from those shapes.                       |
+| `machines.ts`   | The whole machines that run when you win.                         |
+| `flashlight.ts` | The one machine that comes apart for real, and its beam of light. |
+| `tray.ts`       | Foam with a hole in the shape of its part.                        |
+| `cords.ts`      | The wires, the test points and the probe.                         |
+| `room.ts`       | The bench, the mat, the wall, the tools and the light.            |
+| `spring.ts`     | Moves one number smoothly to a new value, with no bounce.         |
+| `rig.ts`        | The camera, and its way home.                                     |
+| `photo.ts`      | Turns the scene into the picture you see.                         |
+| `scene.ts`      | Puts it all together, and decides when to draw.                   |
+| `quality.ts`    | Picks full 3D, light 3D, or flat.                                 |
+| `BenchView.tsx` | Connects the bench to the game and to your hand.                  |
 
 `src/builder/lookFor.ts` picks a shape from a name. It is in the builder folder because a shape is saved with a case.
 
@@ -51,27 +59,47 @@ The time step can never be below zero. A browser's clock can seem to run backwar
 
 `src/ui/board/layout.ts` gives every part a place on the page, in pixels. `ground()` in `scene.ts` aims a line from the camera through that pixel, and finds where it hits the mat. The part goes there. The flat board uses the same places, so switching between flat and 3D moves nothing.
 
+## Looking around
+
+The camera is on the end of a stick. `turn` and `tilt` say where the stick points, and `away` is how long it is. Each one is a spring, the same kind that moves the parts. Dragging changes where the springs want to go, so the camera never jumps.
+
+Home is the one view where every label is on its part. When you leave home, `sayWhere()` works out where each part is on the page, and the labels follow as small name tags. They keep all of their words for screen readers.
+
 ## A slow computer stays flat
 
-The flat board is always drawn first. The 3D code is a separate file that loads afterward. Then `quality.ts` draws ten frames that nobody sees, and takes the middle time.
+The flat board is always drawn first. The 3D code is a separate file that loads afterward. Then `quality.ts` asks the browser if there is a graphics chip. If there is, it draws six frames that nobody sees, and takes the middle time.
 
-| Middle time           | What you get                               |
-| --------------------- | ------------------------------------------ |
-| 20 ms or less         | Full 3D                                    |
-| More than 20 ms       | Try again with no shadows and fewer pixels |
-| Still more than 35 ms | The flat board stays                       |
+| What it finds                            | What you get              |
+| ---------------------------------------- | ------------------------- |
+| 45 ms or less                            | Full 3D                   |
+| More than 45 ms                          | Try again with no shadows |
+| Still more than 40 ms, or no chip at all | The flat board stays      |
+
+45 ms sounds slow. But while things move, `pace()` in `scene.ts` draws fewer pixels if a computer cannot keep up, down to 55%. When they stop, it draws all of them.
 
 If a device has no 3D at all, the flat board stays and nothing else changes. "Flat view" and "3D view" are always on the play screen, and the app remembers the choice.
 
-**Measured on December 22, 2026,** on one laptop (Core i7-1355U, built-in Iris Xe graphics, 1366 x 768): a test frame took 12 to 17 ms on the flashlight, robot and greenhouse, so they ran in full 3D. While parts moved, a new frame came every 16.6 ms, which is 60 a second. We have not measured it on a school laptop or a phone.
+**Measured on December 22, 2026,** on one laptop (Core i7-1355U, built-in Iris Xe graphics, 1366 x 768, plugged in): while turning the flashlight, robot and greenhouse, the middle frame took 16.6 ms, which is 60 a second. We have not measured it on battery, on a school laptop or on a phone.
+
+## The long photo
+
+A real lamp is not a point, so real shadows have soft edges. To copy that, you need the shadow from many places on the lamp. That is too slow for every frame.
+
+But the bench rests most of the time. So when it stops, `develop()` takes 72 pictures. Before each one it moves the light a little, and the camera by less than a pixel. `photo.ts` keeps the average:
+
+```
+new average = old average + (new picture - old average) / count
+```
+
+Say a pixel in the edge of a shadow is lit in pictures 1 and 2, and dark in picture 3. The average goes 1, then 1 + (1 - 1) / 2 = 1, then 1 + (0 - 1) / 3 = 0.67. After 72 pictures it is as bright as the share of the lamp it can see.
 
 ## It rests
 
-When every spring has arrived, the loop stops. A still picture costs no battery. `tests/e2e/bench.spec.ts` counts frames to prove it.
+When every spring has arrived and the long photo is finished, the loop stops. After a win, the machine runs for 16 seconds first. A still picture costs no battery. `tests/e2e/bench.spec.ts` counts frames to prove it.
 
 ## Where the flat pictures come from
 
-`scripts/make-pictures.mjs` opens `design/pictures.html`, which photographs every part in the kit. If you change `kit.ts`, run it again.
+`scripts/make-pictures.mjs` opens `design/pictures.html`, which photographs every part, its foam and the eight covers. If you change `kit.ts`, `machines.ts` or `tray.ts`, run `npm run dev -- --port 5180`, and then `npm run pictures`.
 
 ## Try it
 

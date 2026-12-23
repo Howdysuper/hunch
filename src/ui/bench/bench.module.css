@@ -1,10 +1,81 @@
-/* bench.module.css: the 3D picture lies under the labels, and never catches a click. */
+/* bench.module.css: the 3D picture lies under the labels. Drag it to look around. */
 .bench {
   position: absolute;
-  pointer-events: none;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.bench[data-held='true'] {
+  cursor: grabbing;
 }
 .bench canvas {
   display: block;
   width: 100%;
   height: 100%;
+}
+/* Every drag also has a button, for people who cannot drag. */
+.tools {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  padding: 0.1875rem;
+  color: var(--white);
+  font-size: var(--t-s);
+  white-space: nowrap;
+  background: var(--case);
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 0.625rem;
+  box-shadow: 0 0.375rem 1rem var(--shadow);
+  transform: translate(-50%, calc(-100% - 0.5rem));
+}
+.tools button {
+  display: grid;
+  place-items: center;
+  min-width: 2.125rem;
+  height: 2rem;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 0.4375rem;
+  transition: background-color var(--quick);
+}
+.tools button:hover {
+  background: rgb(255 255 255 / 0.14);
+}
+.tools button:active {
+  transform: scale(0.94);
+}
+.tools button:focus-visible {
+  outline-color: var(--signal);
+  outline-offset: -2px;
+}
+.tools svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tools span {
+  padding: 0 0.625rem 0 0.375rem;
+  color: rgb(255 255 255 / 0.82);
+}
+.tools .home {
+  margin-left: 0.25rem;
+  padding: 0 0.75rem;
+  color: var(--ink);
+  font-weight: 600;
+  background: var(--signal);
+}
+.tools .home:hover {
+  background: var(--signal-bright);
+}
+@media (max-width: 40em) {
+  .tools span {
+    display: none;
+  }
 }

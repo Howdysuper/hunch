@@ -103,6 +103,14 @@ a repair  = its minutes
         </p>
       </section>
       <section>
+        <h2>Looking around the bench</h2>
+        <p>
+          In the 3D view, drag to turn, and pinch or use the wheel to come closer. The buttons under
+          the machine do the same. While you look around, point at a part to see its label, or press
+          it to replace it. “Back to the bench” puts everything back.
+        </p>
+      </section>
+      <section>
         <h2>Keyboard</h2>
         <p>
           <kbd>Tab</kbd> or the arrow keys move along the wires. <kbd>Enter</kbd> runs a check or

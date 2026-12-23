@@ -63,5 +63,5 @@ We do not claim that 3D teaches better. Nobody has tested that.
 
 - A chatbot, or any AI inside the app. It needs the internet, and it would hide the part we want to explain.
 - Accounts, a server or cloud storage.
-- Walking around in 3D, a camera you can spin, sparks and explosions, and downloaded 3D models.
+- Walking around in 3D, a camera that spins by itself, sparks and explosions, and downloaded 3D models. (You can turn the bench by hand. [Decision 16](decisions.md) says why.)
 - Streaks, coins or badges. The review is the reward.

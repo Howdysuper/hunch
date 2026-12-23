@@ -3,7 +3,7 @@
  * What it does: lists ready cases, lessons and your own cases, and suggests what to do next.
  * Why it exists: the suggestion comes from the habit that cost you the most minutes lately.
  */
-import { useState, type JSX, type ReactNode } from 'react';
+import { useState, type CSSProperties, type JSX, type ReactNode } from 'react';
 import { buildCase, type Machine } from '../../builder/buildCase';
 import { fromFile } from '../../builder/share';
 import { playable, READY_CASES } from '../../cases';
@@ -34,17 +34,10 @@ export default function Cases(): JSX.Element {
       <PracticeNext />
 
       <h2 className={s.title}>Ready to play</h2>
-      <p>Failure counts and minutes in these cases are estimates, unless a case says otherwise.</p>
-      <ul className={s.list}>
+      <p>Failure counts and minutes in these cases are estimates.</p>
+      <ul className={s.shelf}>
         {READY.map((r) => (
-          <CaseRow key={r.id} c={r.c} href={linkTo('play', { case: r.id })} best={best.get(r.id)}>
-            <p>{r.teaches}</p>
-            <p className={ui.small}>
-              {r.level}. {r.c.parts.length} parts.
-              {r.c.source !== 'Estimate' && ` Numbers: ${r.c.source}.`}{' '}
-              <a href={linkTo('build', { case: r.id })}>Change this machine</a>
-            </p>
-          </CaseRow>
+          <Manual key={r.id} ready={r} best={best.get(r.id)} />
         ))}
       </ul>
 
@@ -96,6 +89,56 @@ export default function Cases(): JSX.Element {
   );
 }
 
+/** The color of each cover, and of the words on it. */
+const COVERS: Record<string, { cover: string; words: string }> = {
+  flashlight: { cover: '#f8bd1c', words: '#10242c' },
+  lights: { cover: '#173a4c', words: '#fff' },
+  coffee: { cover: '#1d726e', words: '#fff' },
+  laptop: { cover: '#bf3d17', words: '#fff' },
+  robot: { cover: '#1c5c94', words: '#fff' },
+  printer: { cover: '#7b2b3a', words: '#fff' },
+  program: { cover: '#14603f', words: '#fff' },
+  greenhouse: { cover: '#a5cc86', words: '#10242c' },
+};
+
+/** A ready case, as a repair manual with the machine on its cover. */
+function Manual({ ready, best }: { ready: (typeof READY)[number]; best: number | undefined }) {
+  const { id, c, level, teaches } = ready;
+  const { cover, words } = COVERS[id] ?? { cover: '#173a4c', words: '#fff' };
+  return (
+    <li>
+      <a
+        className={s.book}
+        href={linkTo('play', { case: id })}
+        style={{ '--cover': cover, '--words': words } as CSSProperties}
+      >
+        <h3>{c.title}</h3>
+        <img src={`/pictures/case-${id}.webp`} alt="" width="720" height="540" />
+        <span>
+          <span>{level}</span>
+          <span>{c.parts.length} parts</span>
+        </span>
+      </a>
+      <p>{teaches}</p>
+      <p className={s.under}>
+        <Best score={best} />
+        <a href={linkTo('build', { case: id })}>
+          Change it<span className="hidden">: {c.title}</span>
+        </a>
+      </p>
+    </li>
+  );
+}
+
+function Best({ score }: { score: number | undefined }): JSX.Element {
+  if (score === undefined) return <span>Not played yet</span>;
+  return (
+    <span>
+      Best score <strong className="num">{score}</strong>
+    </span>
+  );
+}
+
 /** Build your own, or open a case file. */
 function OpenFile(): JSX.Element {
   const [problem, setProblem] = useState('');
@@ -141,13 +184,7 @@ function CaseRow({ c, href, best, children }: CaseRowProps): JSX.Element {
         {children}
       </div>
       <p className={s.best}>
-        {best === undefined ? (
-          'Not played yet'
-        ) : (
-          <>
-            Best score <span className="num">{best}</span>
-          </>
-        )}
+        <Best score={best} />
       </p>
     </li>
   );

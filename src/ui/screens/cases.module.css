@@ -1,28 +1,123 @@
-/* cases.module.css: one line per case, like a job sheet. */
+/* cases.module.css: ready cases are repair manuals on a shelf. Lessons and your own machines are
+   job sheets. */
 .title {
-  margin: var(--s6) 0 var(--s2);
+  margin: var(--s6) 0 var(--s1);
+}
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
+  gap: var(--s6) var(--s5);
+  margin-top: var(--s4);
+  list-style: none;
+}
+.shelf li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s2);
+  align-content: start;
+}
+.shelf li > p {
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+/* A cover: a stitched spine on the left, and pages that show on the right and below. */
+.book {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  aspect-ratio: 5 / 6;
+  padding: 1.125rem var(--s4) var(--s3) 1.75rem;
+  color: var(--words);
+  text-decoration: none;
+  background:
+    radial-gradient(120% 70% at 60% 58%, rgb(255 255 255 / 0.22), transparent 70%),
+    linear-gradient(
+      90deg,
+      rgb(0 0 0 / 0.28) 0 0.6875rem,
+      rgb(255 255 255 / 0.2) 0.6875rem 0.8125rem,
+      transparent 0.8125rem
+    ),
+    var(--cover);
+  border-radius: 3px 7px 7px 3px;
+  box-shadow:
+    3px 2px 0 -1px #fbfaf4,
+    4px 3px 0 -1px #c9c9c0,
+    6px 4px 0 -1px #fbfaf4,
+    7px 5px 0 -1px #c9c9c0,
+    0.75rem 1rem 1.5rem var(--shadow);
+  transform: perspective(60rem);
+  transform-origin: left;
+  transition:
+    transform 260ms var(--ease),
+    box-shadow 260ms var(--ease);
+}
+.book:hover,
+.book:focus-visible {
+  transform: perspective(60rem) translateY(-0.375rem) rotateY(-9deg);
+}
+.book:active {
+  transform: perspective(60rem) rotateY(-4deg);
+}
+.book h3 {
+  font-size: 1.9375rem;
+  line-height: 0.98;
+}
+.book img {
+  align-self: center;
+  width: 116%;
+  height: auto;
+  margin-left: -7%;
+  filter: drop-shadow(0 0.5rem 0.5rem rgb(0 0 0 / 0.22));
+  transition: transform 320ms var(--ease);
+}
+.book:hover img {
+  transform: scale(1.06);
+}
+.book > span {
+  display: flex;
+  justify-content: space-between;
+  padding-top: var(--s2);
+  font-family: var(--titles);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  border-top: 2px solid;
+}
+.under {
+  display: flex;
+  justify-content: space-between;
+  color: var(--ink-soft);
 }
 .list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 32rem), 1fr));
+  gap: var(--s3);
+  margin-top: var(--s3);
   list-style: none;
-  border-top: 1.5px solid var(--ink);
 }
 .list li {
   display: grid;
-  grid-template-columns: 17rem 1fr auto;
-  gap: var(--s2) var(--s5);
+  grid-template-columns: 13rem 1fr;
+  gap: var(--s1) var(--s4);
   align-items: center;
-  padding: var(--s3) 0;
-  border-bottom: 1px solid var(--line);
+  padding: var(--s3);
+  background: var(--sheet);
+  border-radius: var(--round);
+  box-shadow: 0 1px 2px var(--shadow);
 }
-.list h3 {
-  font-size: var(--t-l);
+.list li > :first-child {
+  grid-row: span 2;
 }
 .list h3 a {
   display: inline-block;
   padding: var(--s1) 0;
   color: var(--ink);
+  text-decoration-color: var(--signal-deep);
+  text-decoration-thickness: 2px;
 }
 .best {
+  align-self: start;
+  color: var(--ink-soft);
   font-size: var(--t-s);
 }
 .next {
@@ -31,12 +126,21 @@
   gap: var(--s5) var(--s6);
   margin-top: var(--s4);
   padding: var(--s5);
-  background: var(--sheet);
-  border: 1.5px solid var(--ink);
+  color: #dfe9ea;
+  background: var(--ink);
+  border-radius: var(--round);
+}
+.next h2 {
+  color: var(--white);
+}
+.next a {
+  color: var(--ink);
+  box-shadow: 0 3px 0 #000;
 }
 .habits {
   display: grid;
   gap: var(--s2);
+  align-content: center;
   font-size: var(--t-s);
 }
 .habits dd {
@@ -49,15 +153,33 @@
   flex: none;
   min-width: 2px;
   height: 0.75rem;
-  background: var(--suspect);
+  background: #ff7d54;
+  border-radius: 2px;
 }
 .habits dd > :last-child {
+  color: var(--digit);
   white-space: nowrap;
 }
 .open {
-  margin-top: var(--s4);
+  margin-top: var(--s5);
 }
 @media (max-width: 40em) {
+  .shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s5) var(--s4);
+  }
+  .book {
+    padding: var(--s3) 0.625rem var(--s2) 1.25rem;
+  }
+  .book h3 {
+    font-size: 1.375rem;
+  }
+  .book > span {
+    font-size: var(--t-s);
+  }
+  .under {
+    flex-direction: column;
+  }
   .list li {
     grid-template-columns: minmax(0, 1fr);
   }

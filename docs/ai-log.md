@@ -53,3 +53,32 @@ Every AI-assisted change, written the same day: the tool, what was asked, what i
 **Library added.** [Three.js](https://threejs.org) 0.188, MIT license. List it in the resources document.
 
 **Checked by the team:** not yet.
+
+## 2026-12-22 · Claude (Claude Code): the repair shop look, and a bench you can turn
+
+**Asked.** Remove every limit on the 3D that the rules do not ask for, make it smooth and good looking, research other designs, and redesign the screens to fit the theme.
+
+**What it looked at first.** Sites that take machines apart (teardown.co.in, pc-anatomy.com), Teenage Engineering's control panels, the game Assemble with Care, yellow test meters, and Haynes repair manuals. We took ideas from them: covers like a manual, a meter for the time, one color for doubt. No picture, code or logo was copied.
+
+**What it made.** All eight whole machines, which run when you fix them. The camera, the long photo, foam trays with a bright hole, the wires and the probe. The meter with its digits, the manual covers, the job tags, and new styles for every screen. `design/pictures.ts` takes the photos.
+
+**What AI got wrong, and how it was caught.**
+
+| Mistake                                                                                                     | Caught by                             |
+| ----------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| The first version ran at about 20 frames a second. It smoothed edges in the most expensive way.             | Measuring frames in real Chrome       |
+| While the camera moved, labels lost the word "suspect" for screen readers, and checks could not be reached. | A browser test                        |
+| The old photo stayed too long when the camera moved, so everything was seen twice.                          | Looking at screenshots, then the code |
+| The play screen was 39 pixels too tall for a 1366 x 768 window.                                             | A browser test, then measuring        |
+| On a computer with no graphics chip, testing the 3D froze the page for seconds. Now it does not try.        | A browser test that ran out of time   |
+| Turning a phone played the opening again.                                                                   | Looking at screenshots                |
+
+**Measured.** On one laptop (Core i7-1355U, built-in Iris Xe graphics, Chrome, plugged in), turning the bench took 16.6 ms for the middle frame and under 17 ms for nine of ten. That is 60 a second. The greenhouse draws 85% of the pixels in each direction while it moves, to keep that pace. Run it again with `node scripts/smooth.mjs`.
+
+**Too big to skip explaining.** `src/ui/bench` is now about 4800 lines. Judges can ask about any of it. `photo.ts` is the hardest file. If the team cannot explain it, delete it and let `scene.ts` draw directly: the bench still works, with harder shadows.
+
+**What was not checked.** No person has tried it. No phone, school laptop or screen reader has been used, only Chrome pretending to be a phone. It was not measured on battery. The sounds were not listened to.
+
+**Font added.** Barlow Condensed, Open Font License. List it in the resources document.
+
+**Checked by the team:** not yet.

@@ -9,21 +9,29 @@ import type { Case } from '../engine/types';
 import { ask } from '../worker/client';
 import type { Study } from '../worker/jobs';
 
-/** The width of an element, kept up to date. */
-export function useWidth<T extends HTMLElement>(): [RefObject<T | null>, number] {
+export interface Size {
+  w: number;
+  h: number;
+}
+
+/** The size of an element, kept up to date. */
+export function useSize<T extends HTMLElement>(): [RefObject<T | null>, Size] {
   const ref = useRef<T>(null);
-  const [width, setWidth] = useState(0);
+  const [size, setSize] = useState<Size>({ w: 0, h: 0 });
   // A layout effect runs before the browser paints, so nobody sees an empty board.
   useLayoutEffect(() => {
-    if (!ref.current) return;
-    setWidth(Math.floor(ref.current.getBoundingClientRect().width));
-    const watcher = new ResizeObserver(([entry]) => {
-      if (entry) setWidth(Math.floor(entry.contentRect.width));
-    });
-    watcher.observe(ref.current);
+    const el = ref.current;
+    if (!el) return;
+    const measure = (): void => {
+      const [w, h] = [el.clientWidth, el.clientHeight];
+      setSize((was) => (was.w === w && was.h === h ? was : { w, h }));
+    };
+    measure();
+    const watcher = new ResizeObserver(measure);
+    watcher.observe(el);
     return () => watcher.disconnect();
   }, []);
-  return [ref, width];
+  return [ref, size];
 }
 
 /** Read from the database, and read again whenever it changes. `query` must be stable. */

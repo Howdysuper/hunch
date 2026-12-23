@@ -43,6 +43,7 @@ We used Claude (Opus 5.6, in Claude Code). It wrote most of the first version of
 
 - @fontsource/ibm-plex-mono 5.3.2 (OFL-1.1)
 - @fontsource/ibm-plex-sans 5.3.1 (OFL-1.1)
+- Barlow Condensed (OFL-1.1), from https://github.com/jpt/barlow
 - dexie 4.4.7 (Apache-2.0)
 - jsqr 1.4.0 (Apache-2.0)
 - lz-string 1.5.0 (MIT)

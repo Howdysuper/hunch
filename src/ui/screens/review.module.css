@@ -7,21 +7,30 @@
   justify-content: space-between;
   margin-bottom: var(--s5);
 }
+/* The score is on the meter's screen, like the time was. */
 .score {
   display: flex;
-  gap: var(--s3);
+  gap: var(--s4);
   align-items: center;
+  padding: var(--s3) var(--s4);
+  color: #c5d3d6;
   font-size: var(--t-s);
+  background: var(--screen);
+  border: 0.375rem solid var(--signal);
+  border-radius: 0.625rem;
+  box-shadow:
+    0 3px 0 var(--signal-deep),
+    0 0.5rem 1rem var(--shadow);
 }
 .score span {
   max-width: 22ch;
   line-height: 1.35;
 }
 .score strong {
-  font-size: 3.5rem;
-  font-weight: 500;
+  display: flex;
+  color: var(--digit);
+  font-size: 3.25rem;
   line-height: 1;
-  letter-spacing: -0.04em;
 }
 /* The slider lies along your own tape: its thumb points at the minute shown below. */
 .scrub {
@@ -38,16 +47,13 @@
   min-height: 2.75rem;
   margin: 0 0 0 calc(var(--thumb) / -2);
   cursor: grab;
-  accent-color: var(--ink);
+  accent-color: var(--suspect-ink);
 }
 .ghost {
   display: grid;
   grid-template-columns: 14rem minmax(0, 1fr);
   gap: var(--s4);
   align-items: center;
-}
-.ghost > :first-child {
-  opacity: 0.8;
 }
 .perfect {
   margin-top: var(--s2);
@@ -75,16 +81,25 @@
   margin-right: auto;
 }
 .moves {
+  display: grid;
+  gap: var(--s2);
   list-style: none;
-  border-top: 1.5px solid var(--ink);
 }
 .moves li {
   padding: var(--s1) 0 var(--s3) var(--s3);
-  border-bottom: 1px solid var(--line);
+  background: var(--sheet);
+  border-left: 5px solid var(--good);
+  border-radius: var(--round);
+  box-shadow: 0 1px 2px var(--shadow);
+  transition: box-shadow var(--quick);
+}
+.moves li[data-tone='lost'] {
+  border-color: var(--suspect);
 }
 .moves li[data-open='true'] {
-  background: var(--sheet);
-  outline: 1.5px solid var(--ink);
+  box-shadow:
+    0 0 0 2px var(--ink),
+    0 6px 14px var(--shadow);
 }
 .moves button {
   display: grid;
@@ -122,7 +137,8 @@
   margin-top: var(--s5);
   padding: var(--s4);
   background: var(--suspect-wash);
-  border: 1.5px solid var(--suspect);
+  border-left: 5px solid var(--suspect);
+  border-radius: var(--round);
 }
 .after {
   display: grid;
