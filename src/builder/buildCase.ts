@@ -1,0 +1,97 @@
+/**
+ * buildCase.ts
+ * What it does: turns a drawing ("what feeds this part?") into a playable case.
+ * Why it exists: nobody writes answers for Hunch. You say how a machine is connected, and
+ * this file works out what each check would tell you. All eight ready cases use it too.
+ *
+ * The one rule: a check on a part reads bad if that part, or anything feeding it, is broken.
+ */
+import type { Case, Part, Test } from '../engine/types';
+
+/** One part as the learner types it. */
+export interface DrawnPart {
+  name: string;
+  /** Name of the part that feeds this one, or null for the source. */
+  fedBy: string | null;
+  howOften: number;
+  swapMin: number;
+  /** Minutes to check it, or null if it cannot be checked. */
+  checkMin: number | null;
+  /** Optional wording. Without it the check is called "Check <name>". */
+  check?: string;
+  good?: string;
+  bad?: string;
+  fix?: string;
+}
+
+/** A whole drawing. */
+export interface Drawing {
+  title: string;
+  story: string;
+  /** The part that is not working: this is the complaint. */
+  deadPart: string;
+  /** Wall power adds a safety line to the case. */
+  wallPower: boolean;
+  parts: DrawnPart[];
+  /** Where the numbers came from. */
+  source: string;
+}
+
+export const SAFETY_LINE = 'Unplug it first. Do not open powered equipment.';
+
+/** Thrown when the drawing feeds back into itself. `part` is where we noticed. */
+export class LoopError extends Error {
+  constructor(readonly part: string) {
+    super(`${part} ends up feeding itself. Change what feeds it.`);
+  }
+}
+
+/** The part itself plus everything that feeds it, as a suspect number. */
+function upstream(d: Drawing, at: Map<string, number>, i: number): number {
+  let mask = 0;
+  let k: number | undefined = i;
+  while (k !== undefined) {
+    const part: DrawnPart | undefined = d.parts[k];
+    if (!part) break;
+    if ((mask >> k) & 1) throw new LoopError(part.name); // we have been here before
+    mask |= 1 << k; // switch this part's bit on
+    k = part.fedBy === null ? undefined : at.get(part.fedBy); // walk one step toward the source
+  }
+  return mask;
+}
+
+/** Build the playable case. */
+export function buildCase(d: Drawing, id = 'custom'): Case {
+  const at = new Map(d.parts.map((p, i) => [p.name, i]));
+  const parts: Part[] = d.parts.map((p) => ({
+    name: p.name,
+    prior: p.howOften,
+    swapMin: p.swapMin,
+    fedBy: p.fedBy === null ? null : (at.get(p.fedBy) ?? null),
+    ...(p.fix ? { fix: p.fix } : {}),
+  }));
+  const tests: Test[] = d.parts.flatMap((p, i) =>
+    p.checkMin === null
+      ? []
+      : [
+          {
+            name: p.check ?? `Check ${p.name}`,
+            min: p.checkMin,
+            failMask: upstream(d, at, i),
+            at: i,
+            good: p.good ?? 'Working',
+            bad: p.bad ?? 'Not working',
+          },
+        ],
+  );
+  return {
+    id,
+    title: d.title,
+    story: d.story,
+    ...(d.wallPower ? { safety: SAFETY_LINE } : {}),
+    parts,
+    tests,
+    start: upstream(d, at, at.get(d.deadPart) ?? 0),
+    source: d.source,
+  };
+}
