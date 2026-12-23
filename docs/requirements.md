@@ -1,0 +1,40 @@
+# Requirements
+
+Hunch teaches people to find what is broken. You draw a machine, the app hides a fault in it, and every check you make is graded against perfect play.
+
+**Who it is for:** students, robotics teams, and teachers. **Theme:** people practice a skill, learn from the review, and teach by building cases for others.
+
+| #   | Feature            | Done when                                                                                                                   | Needed by   |
+| --- | ------------------ | --------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| 1   | Play               | A new person can start and finish the robot case with no help.                                                              | January 17  |
+| 2   | Review             | Every move shows minutes lost, a grade and a reason. You can step back through the game and see the suspects at each point. | January 17  |
+| 3   | Case builder       | A new person builds a five-part case in under 3 minutes, and it plays correctly.                                            | January 31  |
+| 4   | Lessons and habits | Four short playable lessons. The app picks the next case from your weakest habit.                                           | February 7  |
+| 5   | Eight ready cases  | Each has been played by three people and has a source or an "estimate" label for its weights.                               | February 7  |
+| 6   | Class mode         | A teacher shares a case, imports results by file or QR code, and sees which habit the class needs. Nicknames or codes only. | February 14 |
+
+"Done when" is about people, not code. A feature with working code is **built**, and becomes **done** only after the people test in [study.md](study.md).
+
+## Builder rules
+
+- 3 to 12 parts. Each part has one feeder or is the source.
+- If the drawing loops back on itself, name the part where it happens.
+- Warn if no check can separate two suspects.
+- Show how much better perfect play is than checking parts in order.
+- Share a case as a file or a QR code. No account and no server.
+- Any case with wall power starts with "Unplug it first. Do not open powered equipment."
+
+## What the engine assumes
+
+- Exactly one part is broken.
+- Checks never lie, and a replacement always fixes its own part.
+- Failure weights are teaching estimates unless a source is listed.
+
+These are shown in the app on the "How it works" screen.
+
+## Left out on purpose
+
+- A chatbot, or any AI inside the app. It needs the internet, and it would hide the part we want to explain.
+- Accounts, a server or cloud storage.
+- 3D machines.
+- Streaks, coins or badges. The review is the reward.
