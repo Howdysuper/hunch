@@ -1,0 +1,109 @@
+/* ui.module.css: buttons, boxes to type in, and page layout shared by every screen. */
+.page {
+  max-width: 78rem;
+  margin: 0 auto;
+  padding: var(--s5) var(--s5) var(--s7);
+}
+.narrow {
+  max-width: 46rem;
+}
+.lead {
+  max-width: 62ch;
+  color: var(--ink-soft);
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  min-height: 2.75rem;
+  padding: var(--s1) var(--s4);
+  color: var(--ink);
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  background: var(--sheet);
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+}
+.button:hover {
+  background: var(--grid);
+}
+.button:disabled {
+  color: var(--ink-soft);
+  border-color: var(--line);
+  cursor: default;
+  background: none;
+}
+.main {
+  color: #fff;
+  background: var(--ink);
+}
+.main:hover {
+  background: #2b3936;
+}
+.plain {
+  padding: var(--s1) var(--s2);
+  background: none;
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  align-items: center;
+}
+.stack {
+  display: grid;
+  gap: var(--s4);
+  align-content: start;
+}
+.field {
+  display: grid;
+  gap: var(--s1);
+}
+.field > span,
+.field > label {
+  font-size: var(--t-s);
+  font-weight: 500;
+}
+.input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--s1) var(--s3);
+  background: var(--sheet);
+  border: 1.5px solid var(--ink-soft);
+  border-radius: 3px;
+}
+.input[aria-invalid='true'] {
+  border-color: var(--suspect);
+  border-width: 2.5px;
+}
+.error {
+  color: var(--suspect-ink);
+  font-size: var(--t-s);
+  font-weight: 500;
+}
+.note {
+  padding: var(--s3) var(--s4);
+  background: var(--reading-wash);
+  border-left: 5px solid var(--reading);
+}
+.safety {
+  padding: var(--s2) var(--s4);
+  font-weight: 600;
+  color: var(--suspect-ink);
+  background: var(--suspect-wash);
+  border-left: 5px solid var(--suspect);
+}
+.small {
+  font-size: var(--t-s);
+  color: var(--ink-soft);
+}
+@media (max-width: 40em) {
+  .page {
+    padding: var(--s4) var(--s4) var(--s6);
+  }
+}

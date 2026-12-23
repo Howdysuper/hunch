@@ -59,7 +59,9 @@ function whyBest(p: Position): string {
     return p.fixed ? quick : `${quick} It was not the fault this time, but it was the right call.`;
   }
   const bad = count(S & (c.tests[action.i]?.failMask ?? 0));
-  return `Whatever it read, it would leave ${bad} or ${count(S) - bad} of ${count(S)} suspects. Nothing else here is faster on average.`;
+  const good = count(S) - bad;
+  const left = bad === good ? `${bad}` : `${Math.min(bad, good)} or ${Math.max(bad, good)}`;
+  return `Whatever it read, it would leave ${left} of ${count(S)} suspects. Nothing else here is faster on average.`;
 }
 
 function whyAlreadyKnown({ c, S, action }: Position): string {

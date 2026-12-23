@@ -1,0 +1,298 @@
+/* board.module.css: the wiring diagram. The strike-through is the moment that matters most:
+   when a check clears parts, a line runs through each one in turn along the wire. */
+.board {
+  position: relative;
+  width: 100%;
+  --beat: 90ms; /* delay added for each step along the wire */
+}
+.wires {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.wire,
+.stub,
+.lead {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.wire {
+  transition: stroke var(--quick) calc(var(--step) * var(--beat));
+}
+.wire[data-good='true'] {
+  stroke: var(--good);
+  stroke-width: 3;
+}
+.lead {
+  stroke: var(--reading);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+}
+.wire[data-aimed='true'],
+.point[data-aimed='true'] .stub {
+  stroke: var(--reading);
+  stroke-width: 4;
+  transition: none;
+}
+.wires circle {
+  fill: var(--paper);
+  stroke: var(--reading);
+  stroke-width: 2.5;
+}
+.wires circle[data-reading='good'] {
+  fill: var(--good);
+  stroke: var(--good);
+}
+.wires circle[data-reading='bad'] {
+  fill: var(--suspect);
+  stroke: var(--suspect);
+}
+
+.spot {
+  position: absolute;
+}
+.spot[data-asking='true'] {
+  z-index: 2;
+}
+
+/* A part: a solid box, like a component on a schematic. */
+.part {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: var(--box);
+  padding: var(--s2) var(--s3);
+  text-align: left;
+  color: var(--ink);
+  background: var(--sheet);
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  transition:
+    background-color var(--quick) calc(var(--step) * var(--beat)),
+    border-color var(--quick) calc(var(--step) * var(--beat)),
+    color var(--quick) calc(var(--step) * var(--beat));
+}
+.part[data-state='suspect'] {
+  border-color: var(--suspect);
+  background: var(--suspect-wash);
+}
+.part[data-state='cleared'],
+.part[data-state='replaced'] {
+  color: var(--ink-soft);
+  background: var(--paper);
+  border: 2px dashed var(--line);
+}
+.part[data-state='aside'] {
+  border: 2px solid var(--line);
+}
+.part[data-state='fixed'] {
+  color: #fff;
+  background: var(--good);
+  border-color: var(--good);
+}
+.part:not(:disabled):hover {
+  background: var(--sheet);
+}
+.part:disabled {
+  cursor: default;
+}
+.name {
+  position: relative;
+  overflow: hidden;
+  font-weight: 600;
+  line-height: 1.15;
+  text-overflow: ellipsis;
+  justify-self: start;
+  max-width: 100%;
+}
+/* Slim boxes: the name gets its own line. */
+.board[data-narrow='true'] .part {
+  grid-template-columns: auto 1fr;
+}
+.board[data-narrow='true'] .name,
+.board[data-narrow='true'] .state {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+/* The line that crosses a part off. */
+.name::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 55%;
+  height: 2px;
+  background: var(--good);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.part[data-state='cleared'] .name::after,
+.part[data-state='replaced'] .name::after {
+  transform: scaleX(1);
+  transition: transform 260ms var(--ease) calc(var(--step) * var(--beat));
+}
+.state {
+  font-size: var(--t-s);
+  justify-self: end;
+}
+.part[data-state='suspect'] .state {
+  color: var(--suspect-ink);
+  font-weight: 500;
+}
+.part[data-state='cleared'] .state,
+.part[data-state='replaced'] .state {
+  color: var(--good);
+  font-weight: 500;
+}
+.cost {
+  font-size: var(--t-s);
+  justify-self: end;
+}
+.tally {
+  overflow: visible;
+}
+.tally path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+
+/* A check: a paper tag tied to a point on the wire. */
+.check {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  justify-content: space-between;
+  column-gap: var(--s2);
+  width: 100%;
+  margin-top: 0.625rem;
+  padding: var(--s1) var(--s3);
+  text-align: left;
+  line-height: 1.2;
+  color: var(--ink);
+  background: var(--sheet);
+  border: 1.5px solid var(--reading);
+  border-radius: 1.25rem 3px 3px 1.25rem;
+}
+.check[data-flipped='false'] {
+  border-radius: 3px 1.25rem 1.25rem 3px;
+}
+.check:not(:disabled):hover {
+  background: var(--reading-wash);
+}
+.check:disabled {
+  cursor: default;
+}
+.question {
+  flex: 1 1 60%;
+  font-size: var(--t-s);
+}
+.time,
+.reading {
+  color: var(--reading);
+  font-size: var(--t-s);
+  font-weight: 500;
+}
+.check[data-reading='good'] {
+  border-color: var(--good);
+}
+.check[data-reading='bad'] {
+  border-color: var(--suspect);
+}
+.reading {
+  color: var(--ink);
+}
+.verdict {
+  font-weight: 600;
+}
+.check[data-reading='good'] .verdict {
+  color: var(--good);
+}
+.check[data-reading='bad'] .verdict {
+  color: var(--suspect-ink);
+}
+
+/* Asking before a part is replaced. */
+.confirm {
+  position: absolute;
+  top: calc(var(--box) + 0.375rem);
+  left: 0;
+  right: 0;
+  display: grid;
+  gap: var(--s1);
+  padding: var(--s2);
+  background: var(--sheet);
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  box-shadow: 0 0.5rem 1.25rem rgb(22 33 31 / 0.22);
+}
+.replace,
+.keep {
+  min-height: 2.75rem;
+  border-radius: 3px;
+}
+.replace {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--s2);
+  padding: var(--s1) var(--s3);
+  text-align: left;
+  line-height: 1.2;
+  color: #fff;
+  font-weight: 600;
+  background: var(--ink);
+  border: 0;
+}
+.keep {
+  background: none;
+  border: 1.5px solid var(--line);
+}
+
+/* Review marks: your move, and the better one. */
+[data-played='true'],
+[data-better='true'] {
+  outline-offset: 3px;
+}
+[data-played='true'] {
+  outline: 3px solid var(--ink);
+}
+[data-better='true'] {
+  outline: 3px dashed var(--good);
+}
+[data-played='true']::before,
+[data-better='true']::before {
+  position: absolute;
+  z-index: 1;
+  top: -0.9rem;
+  left: var(--s2);
+  padding: 0 var(--s2);
+  color: #fff;
+  font-size: var(--t-s);
+  font-weight: 500;
+  line-height: 1.35;
+  border-radius: 2px;
+}
+.check[data-played='true'],
+.check[data-better='true'] {
+  position: relative;
+}
+[data-played='true']::before {
+  content: 'Your move';
+  background: var(--ink);
+}
+[data-better='true']::before {
+  content: 'Better move';
+  background: var(--good);
+}
+[data-played='true'][data-better='true']::before {
+  content: 'Your move, and the best';
+}

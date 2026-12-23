@@ -1,0 +1,15 @@
+/* qr.module.css */
+.code {
+  display: block;
+  width: min(100%, 20rem) !important; /* the QR library sets its own size */
+  height: auto !important;
+  border: 1.5px solid var(--ink);
+}
+.scanner {
+  display: grid;
+  gap: var(--s2);
+}
+.scanner video {
+  width: min(100%, 24rem);
+  background: var(--ink);
+}

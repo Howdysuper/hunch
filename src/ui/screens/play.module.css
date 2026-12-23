@@ -1,0 +1,105 @@
+/* play.module.css: the diagram gets the room. Everything else is one line above or below it. */
+.play {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  min-height: calc(100dvh - 3.5rem);
+}
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3) var(--s6);
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: var(--s4) var(--s5) var(--s3);
+}
+.head > div {
+  display: grid;
+  gap: var(--s1);
+  max-width: 62ch;
+}
+.meters {
+  display: flex;
+  gap: var(--s5);
+}
+.meters dt {
+  font-size: var(--t-s);
+  color: var(--ink-soft);
+}
+.meters dd {
+  font-size: var(--t-xl);
+  font-weight: 500;
+  line-height: 1.1;
+}
+/* Tall diagrams scroll, so the last reading stays in view. */
+.say {
+  position: sticky;
+  z-index: 3;
+  top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s4);
+  align-items: center;
+  min-height: 3.75rem;
+  padding: var(--s2) var(--s5);
+  color: #fff;
+  font-size: var(--t-l);
+  font-weight: 500;
+  line-height: 1.3;
+  background: var(--ink);
+}
+.say[data-fixed='true'] {
+  background: var(--good);
+}
+.say button {
+  color: var(--ink);
+  background: #fff;
+  border-color: #fff;
+}
+.say button:hover {
+  background: var(--good-wash);
+}
+.say button:focus-visible {
+  outline-color: #fff;
+}
+/* Graph paper. */
+.bench {
+  display: grid;
+  align-items: center;
+  padding: var(--s5) var(--s4);
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 1.25rem 1.25rem;
+  background-position: center;
+}
+.foot {
+  display: grid;
+  gap: var(--s2);
+  padding: var(--s3) var(--s5);
+  border-top: 1.5px solid var(--ink);
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s5);
+  align-items: center;
+  font-size: var(--t-s);
+  color: var(--ink-soft);
+}
+.legend button {
+  margin-left: auto;
+}
+@media (max-width: 40em) {
+  .head,
+  .foot,
+  .say {
+    padding-inline: var(--s4);
+  }
+  .bench {
+    padding: var(--s5) var(--s2);
+  }
+  .say {
+    font-size: var(--t-m);
+  }
+}

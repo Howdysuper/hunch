@@ -1,0 +1,38 @@
+/* list.module.css: the diagram as rows of text. */
+.list {
+  width: 100%;
+  list-style: none;
+  background: var(--sheet);
+  border: 1.5px solid var(--ink);
+}
+.list li {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--s2) var(--s4);
+  align-items: center;
+  padding: var(--s3) var(--s4);
+  border-bottom: 1px solid var(--line);
+}
+.list li:last-child {
+  border-bottom: 0;
+}
+.list h3 {
+  font-size: var(--t-m);
+}
+.list p {
+  font-size: var(--t-s);
+}
+.list li[data-state='cleared'] h3,
+.list li[data-state='replaced'] h3 {
+  color: var(--ink-soft);
+  text-decoration: line-through;
+}
+.covers {
+  color: var(--ink-soft);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  justify-content: flex-end;
+}

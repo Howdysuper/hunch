@@ -34,6 +34,8 @@ export interface Moment {
   parts: PartState[];
   /** The latest reading for each check, or null if it has not been run. */
   readings: ('good' | 'bad' | null)[];
+  /** The part where the last move happened, or null. The crossing-off spreads from here. */
+  lastAt: number | null;
 }
 
 /** The situation after the first `upTo` moves (all of them by default). */
@@ -49,9 +51,11 @@ export function momentOf(r: Round, upTo = r.moves.length): Moment {
     if (!has(r.c.start, i)) return 'aside';
     return has(S, i) ? 'suspect' : 'cleared';
   };
+  const last = made.at(-1);
   return {
     S,
     fixed,
+    lastAt: last ? (last.kind === 'swap' ? last.i : (r.c.tests[last.i]?.at ?? null)) : null,
     parts: r.c.parts.map((_, i) => stateOf(i)),
     readings: r.c.tests.map((_, i) => {
       if (!ran.has(i)) return null;

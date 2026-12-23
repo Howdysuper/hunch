@@ -1,0 +1,85 @@
+/* tape.module.css: a measuring tape, where length is time. */
+.tape {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s2);
+}
+.label {
+  font-size: var(--t-s);
+  font-weight: 500;
+}
+.blocks {
+  display: flex;
+  height: 2.75rem;
+  list-style: none;
+  background: var(--sheet);
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.blocks li {
+  display: flex;
+  flex: none;
+  min-width: 0;
+  border-right: 1.5px solid var(--sheet);
+  color: #fff;
+  animation: pull 260ms var(--ease);
+  transform-origin: left;
+}
+.blocks li > * {
+  flex: 1;
+  min-width: 0;
+  padding: 0 var(--s1);
+  overflow: hidden;
+  color: inherit;
+  font-size: var(--t-s);
+  font-weight: 500;
+  line-height: 2.75rem;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: none;
+  border: 0;
+}
+.blocks button:hover {
+  text-decoration: underline;
+}
+.blocks button:focus-visible {
+  outline-color: #fff;
+  outline-offset: -5px;
+}
+.blocks li[data-tone='check'] {
+  background: var(--reading);
+}
+.blocks li[data-tone='replace'] {
+  background: var(--ink);
+}
+.blocks li[data-tone='good'] {
+  background: var(--good);
+}
+/* Lost time is striped as well as orange, so it does not rely on color. */
+.blocks li[data-tone='lost'] {
+  background: repeating-linear-gradient(-45deg, #a83414 0 7px, #b93b19 7px 14px);
+}
+.blocks li[data-picked='true'] {
+  box-shadow: inset 0 -6px 0 var(--ink);
+}
+@keyframes pull {
+  from {
+    transform: scaleX(0);
+  }
+}
+.scale {
+  position: relative;
+  height: 1.5rem;
+  margin-top: calc(-1 * var(--s1));
+  overflow: hidden;
+  font-size: var(--t-s);
+  color: var(--ink-soft);
+}
+.scale span {
+  position: absolute;
+  padding-left: 0.25rem;
+  border-left: 1.5px solid var(--ink);
+  line-height: 1.5rem;
+}

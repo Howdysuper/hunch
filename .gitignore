@@ -8,3 +8,4 @@ playwright-report
 .claude
 *.log
 .DS_Store
+scripts/.*

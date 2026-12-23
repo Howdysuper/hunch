@@ -1,0 +1,9 @@
+/* file.module.css: the real file input is hidden, so its label shows the focus ring. */
+.picker {
+  position: relative;
+  cursor: pointer;
+}
+.picker:focus-within {
+  outline: 3px solid var(--reading);
+  outline-offset: 2px;
+}

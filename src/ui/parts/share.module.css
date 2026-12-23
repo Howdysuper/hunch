@@ -1,0 +1,8 @@
+/* share.module.css */
+.share {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--s5);
+  align-items: start;
+  max-width: 42rem;
+}
