@@ -1,0 +1,63 @@
+/** printer.ts: a 3D print that will not stick. Teaches starting with the common cause. */
+import type { Drawing } from '../builder/buildCase';
+
+export const printer: Drawing = {
+  title: 'The 3D print will not stick',
+  story: 'The first layer peels off the plate every time.',
+  deadPart: 'First layer',
+  wallPower: false,
+  source: 'Estimate',
+  parts: [
+    {
+      name: 'Filament',
+      fedBy: null,
+      howOften: 2,
+      swapMin: 6,
+      checkMin: 2,
+      check: 'Does filament feed by hand?',
+      good: 'Feeds smoothly',
+      bad: 'Stuck',
+      fix: 'Load new filament',
+    },
+    {
+      name: 'Nozzle',
+      fedBy: 'Filament',
+      howOften: 2,
+      swapMin: 18,
+      checkMin: 3,
+      check: 'Does it print a steady line in the air?',
+      good: 'Steady line',
+      bad: 'Drips and gaps',
+    },
+    {
+      name: 'Nozzle height',
+      fedBy: 'Nozzle',
+      howOften: 3,
+      swapMin: 8,
+      checkMin: 4,
+      check: 'Does paper just drag under the nozzle?',
+      good: 'Slight drag',
+      bad: 'No drag',
+      fix: 'Set the nozzle height',
+    },
+    {
+      name: 'Plate surface',
+      fedBy: 'Nozzle height',
+      howOften: 8,
+      swapMin: 2,
+      checkMin: 3,
+      check: 'Does water spread flat on the plate?',
+      good: 'Spreads flat',
+      bad: 'Beads up',
+      fix: 'Wash the plate',
+    },
+    {
+      name: 'First layer',
+      fedBy: 'Plate surface',
+      howOften: 2,
+      swapMin: 5,
+      checkMin: null,
+      fix: 'Slow the first layer',
+    },
+  ],
+};

@@ -22,7 +22,16 @@ export function randomCase(seed: number, n: number): Case {
     bad: 'Bad',
   }));
   const start = 2 ** n - 1;
-  return { id: 'random', title: 'Random', story: '', parts, tests, start, source: 'Test' };
+  return {
+    id: 'random',
+    title: 'Random',
+    story: '',
+    parts,
+    tests,
+    dead: n - 1,
+    start,
+    source: 'Test',
+  };
 }
 
 /**
