@@ -36,3 +36,18 @@ One entry per choice that shaped the code.
 
 - **Why:** each extra part doubles the number of suspect lists (12 parts is 4,095 lists).
 - **Turned down:** no limit. We would have to switch to an approximate method.
+
+## 8. The project name stays Hunch, and the web address does not use it
+
+- **Why:** other products are already called Hunch, including a prediction app. The address says what you do instead: find the fault. It also has no person, school or team in it.
+- **Turned down:** renaming now. The team can still pick a new name before slides are made. The name is shown in `index.html`, `vite.config.ts`, `src/App.tsx`, `src/ui/screens/How.tsx` and the docs.
+
+## 9. A class QR code holds a case's id, not the whole case, when it can
+
+- **Why:** the first version put all of the robot case into the QR code. It worked, but it was so dense that a phone would struggle to scan it.
+- **Turned down:** a short link service. It would need a server and the internet.
+
+## 10. Screens other than Play load when you open them
+
+- **Why:** the QR code tools are a third of the code, and a first-time player does not need them. The service worker still saves everything for offline use.
+- **Turned down:** one big file.

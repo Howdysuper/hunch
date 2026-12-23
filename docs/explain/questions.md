@@ -1,0 +1,45 @@
+# Thirty questions a judge could ask
+
+Try each one out loud, with the file open. There are no answers here on purpose. If you get stuck, read the page for that folder, then try again. Each person on the team should be able to answer any of them.
+
+## The engine
+
+1. `src/engine/solver.ts`: what does `const bad = S & t.failMask` do? Use three parts as an example.
+2. `src/engine/solver.ts`: what does the `~` change in `S & ~t.failMask`?
+3. `src/engine/solver.ts`: in `costOfTest`, why do we divide by `weight(S)`?
+4. `src/engine/solver.ts`: what happens if we delete the line `memo.set(S, lowest)`? Is the answer still right?
+5. `src/engine/solver.ts`: `V` calls `Q`, and `Q` calls `V`. Why does this ever stop?
+6. `src/engine/solver.ts`: why does `actions` leave out checks that can only read one way?
+7. `src/engine/solver.ts`: what is `TIE` for, and what could go wrong without it?
+8. `src/engine/solver.ts`: explain `rest &= rest - 1` in `count`. Try it with the number 6.
+9. `src/engine/grade.ts`: work out the minutes lost if your first move on the robot is to replace the battery.
+10. `src/engine/grade.ts`: someone guesses the right part on the first move. Why is their score not 100?
+11. `src/engine/grade.ts`: what is the difference between a "miss" and a "wasted" move?
+12. `src/engine/compare.ts`: what does "checking in order" mean here, and why do we compare with it?
+
+## The builder
+
+13. `src/builder/buildCase.ts`: follow `upstream` by hand for the coffee maker's heater. Which bits are on?
+14. `src/builder/buildCase.ts`: how does `upstream` notice a loop?
+15. `src/builder/buildCase.ts`: the clock light is not a suspect. Why is checking it the best first move?
+16. `src/builder/validate.ts`: why is the limit 12 parts, and not 30?
+17. `src/builder/validate.ts`: when can no check tell two parts apart? How does `lookAlikes` find them?
+18. `src/builder/parse.ts`: someone sends you a file with code in a part's name. What happens?
+19. `src/builder/share.ts`: a shared link holds the whole case. Does a website ever see it?
+
+## The game
+
+20. `src/game/rng.ts`: how do we make a part with weight 6 come up six times as often as a part with weight 1?
+21. `src/game/rng.ts`: prove to me that the app does not move the fault while I play.
+22. `src/game/round.ts`: why do we work out the suspects again each time, and not save them?
+23. `src/game/habits.ts`: how does the app decide what I should practice next?
+24. `src/cases/robot.ts`: where did the number 6 for the battery come from?
+
+## The rest
+
+25. `src/worker/client.ts`: why does every question get a number?
+26. `src/data/classCodes.ts`: what is stored about a student, and what stops them from changing their score?
+27. `src/data/db.ts`: where is my data, and how do I delete it?
+28. `src/ui/board/layout.ts`: how does the diagram know where to put each box?
+29. `src/ui/tokens.css`: how would a person who cannot see red and green play this?
+30. `tests/unit/engine.test.ts`: how do you know that the "best" move is really the best?

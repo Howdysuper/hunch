@@ -1,0 +1,83 @@
+# Hunch
+
+[![checks](https://github.com/Howdysuper/hunch/actions/workflows/ci.yml/badge.svg)](https://github.com/Howdysuper/hunch/actions/workflows/ci.yml)
+
+**Something is broken. Find it in the fewest minutes.**
+
+Draw any machine by saying what feeds what. Hunch hides a fault in it. You run checks or replace parts, and each one costs time. Then the review grades every move against perfect play, in minutes.
+
+**Play it: https://find-the-fault.pages.dev**
+
+## What makes it different
+
+Nobody writes the answers. You give the wiring, and Hunch works out what every check would tell you and what the best move is, for any machine with 3 to 12 parts. So a student, a teacher or a robotics team can make a fully graded case in about a minute.
+
+Practicing fault finding on a computer is not new. [Faultpath](https://faultpath.org), [Faultline101](https://faultline101.com) and [TEAMS-RDS](https://teamqsi.com) came first, and are made for technicians.
+
+## Run it
+
+You need [Node.js](https://nodejs.org) 22.12 or newer.
+
+```
+npm install
+npm run dev
+```
+
+Open the address it prints.
+
+## Test it
+
+```
+npm test           # the engine, cases, builder and review
+npm run cases      # perfect play against checking in order, for every case
+npm run build      # check the types and make the finished app in dist/
+npm run e2e        # play it in a real browser (needs Chrome, and the build above)
+```
+
+## How it works
+
+The list of suspects is one number, with one bit for each part. The solver tries every useful move from a list, works out the average minutes each would lead to, and keeps the cheapest. It saves each answer so that no list is solved twice. Your grade is the cost of your move minus the cost of the best move.
+
+Start with [docs/explain/solver.md](docs/explain/solver.md), which works out one move by hand.
+
+| Folder        | What is in it                           | Explained in                          |
+| ------------- | --------------------------------------- | ------------------------------------- |
+| `src/engine`  | The math                                | [engine.md](docs/explain/engine.md)   |
+| `src/builder` | Turns a drawing into a case             | [builder.md](docs/explain/builder.md) |
+| `src/cases`   | Eight cases and four lessons            | [cases.md](docs/explain/cases.md)     |
+| `src/game`    | The rules of a round, review and habits | [game.md](docs/explain/game.md)       |
+| `src/worker`  | Runs the math in the background         | [worker.md](docs/explain/worker.md)   |
+| `src/data`    | What is saved on this device            | [data.md](docs/explain/data.md)       |
+| `src/ui`      | The screens                             | [ui.md](docs/explain/ui.md)           |
+
+More: [requirements](docs/requirements.md), [decisions](docs/decisions.md), [AI log](docs/ai-log.md), [testing with people](docs/study.md), [judge questions](docs/explain/questions.md), [reflection draft](docs/reflection-draft.md).
+
+## How we know it is right
+
+- A second program that tries every sequence, with no shortcuts, agrees with the solver on 300 of 300 random cases.
+- Perfect play always scores 100, and a tie for best counts as best.
+- A browser plays full games with the mouse, with only the keyboard, and with no internet.
+
+## What it does not do
+
+- It assumes one broken part, checks that never lie, and repairs that always work.
+- The failure counts and minutes in the ready cases are **estimates**. We have not measured them.
+- **It has not been tested with people yet**, so we cannot say that it teaches anything.
+- It is practice, not a repair guide for real powered equipment.
+
+## Privacy
+
+No account and no server. Cases, scores and class results stay on your device, and "Delete everything" on the "How it works" screen erases them.
+
+## Put it online
+
+```
+npm run build
+npx wrangler pages deploy dist --project-name find-the-fault
+```
+
+The `dist` folder is a plain website, so any web host works.
+
+## License
+
+[MIT](LICENSE)

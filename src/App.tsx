@@ -38,7 +38,7 @@ export function App(): JSX.Element {
   const Screen = SCREENS[route];
   return (
     <>
-      <a className="hidden skip" href="#main" onClick={skipToMain}>
+      <a className="skip" href="#main" onClick={skipToMain}>
         Skip to the main part
       </a>
       <nav className={s.bar} aria-label="Main">

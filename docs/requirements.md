@@ -15,6 +15,17 @@ Hunch teaches people to find what is broken. You draw a machine, the app hides a
 
 "Done when" is about people, not code. A feature with working code is **built**, and becomes **done** only after the people test in [study.md](study.md).
 
+## Where each feature stands (December 22, 2026)
+
+| #   | Feature            | Built and tested by code | Tested by people |
+| --- | ------------------ | ------------------------ | ---------------- |
+| 1   | Play               | Yes                      | Not yet          |
+| 2   | Review             | Yes                      | Not yet          |
+| 3   | Case builder       | Yes                      | Not yet          |
+| 4   | Lessons and habits | Yes                      | Not yet          |
+| 5   | Eight ready cases  | Yes, all are estimates   | Not yet          |
+| 6   | Class mode         | Yes                      | Not yet          |
+
 ## Builder rules
 
 - 3 to 12 parts. Each part has one feeder or is the source.

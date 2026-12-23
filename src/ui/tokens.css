@@ -114,16 +114,18 @@ a {
   clip-path: inset(50%);
   white-space: nowrap;
 }
-.skip:focus {
+/* Waits just above the screen, and slides in when the keyboard reaches it. */
+.skip {
   position: fixed;
   z-index: 10;
   top: var(--s2);
   left: var(--s2);
-  width: auto;
-  height: auto;
   padding: var(--s2) var(--s4);
-  clip-path: none;
   background: var(--sheet);
+  transform: translateY(-300%);
+}
+.skip:focus {
+  transform: none;
 }
 @media (prefers-reduced-motion: reduce) {
   *,
