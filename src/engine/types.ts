@@ -43,6 +43,8 @@ export interface Case {
   safety?: string;
   parts: Part[];
   tests: Test[];
+  /** The part that is not working. This is the complaint. */
+  dead: number;
   /** The suspects at the start: every part that could cause the complaint. */
   start: number;
   /** Where the weights and minutes came from, or "Estimate". */

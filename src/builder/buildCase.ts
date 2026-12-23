@@ -84,6 +84,7 @@ export function buildCase(d: Drawing, id = 'custom'): Case {
           },
         ],
   );
+  const dead = at.get(d.deadPart) ?? 0;
   return {
     id,
     title: d.title,
@@ -91,7 +92,8 @@ export function buildCase(d: Drawing, id = 'custom'): Case {
     ...(d.wallPower ? { safety: SAFETY_LINE } : {}),
     parts,
     tests,
-    start: upstream(d, at, at.get(d.deadPart) ?? 0),
+    dead,
+    start: upstream(d, at, dead),
     source: d.source,
   };
 }
