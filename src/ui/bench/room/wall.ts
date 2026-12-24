@@ -76,7 +76,6 @@ export function addWall(g: T.Object3D, back: number): void {
   hang(wall, wrench, -12, 5, 1.3);
   hang(wall, hammer, -13.8, 5, 1.2);
 
-  // The shelf.
   // The shelf and its two brackets.
   const shelf = new T.Group();
   shelf.position.set(-0.4, 7.4, 0.9);

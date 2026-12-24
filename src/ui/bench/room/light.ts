@@ -11,7 +11,9 @@ import { windowLight } from '../paint';
  * and `size` is how wide the sun's disc is, as a share of the lit area.
  */
 const SUN = { color: 0xffe2bd, strength: 5.2, cone: 0.62, soft: 0.55, size: 0.085 };
+/** The sky is blue from above, and warm from below, where light bounces off the wood. */
 const SKY = { above: new T.Color(0xd4e4ff), below: new T.Color(0x9a6a42), strength: 1.25 };
+/** How much the reflected room lights up shiny things, at noon. */
 const REFLECT = 0.42;
 /** How bright the out-of-focus room behind everything is. */
 const BACKDROP = 0.55;

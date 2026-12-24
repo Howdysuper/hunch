@@ -1,7 +1,7 @@
 /**
  * quality.ts
  * What it does: finds out if this device can draw the bench, before anyone sees it.
- * Why it exists: almost every computer gets everything. While things move, scene.ts draws fewer
+ * Why it exists: almost every computer gets everything. While things move, scene/pace.ts draws fewer
  * pixels on a slow one, and at rest every computer gets the same long photo. Only a computer
  * with no graphics chip drops to "light", and the flat diagram is always there underneath.
  */

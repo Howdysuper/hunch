@@ -147,7 +147,8 @@ export function robot(g: T.Group): void {
     put(car, bar(0.16, 0.16), 'dark', 2.2, 1.2, z);
     glow(car, bar(0.12, 0.04), 0xfff0c8, HEADLAMP_GLOW).position.set(2.3, 1.2, z);
   }
-  // Drive out and back, shake a little like a real drivetrain, and wave the arm. Angles are in radians.
+  // Drive out and back, shake a little like a real drivetrain,
+  // and wave the arm. Angles are in radians.
   whenAlive(car, (time, on) => {
     const there = REACH * Math.sin(Math.min(time, 1e3) * PACE) * on;
     car.position.x = there;

@@ -182,7 +182,7 @@ export function screw(g: T.Object3D, x: number, y: number, z: number, r = 0.05):
 /** What a shape does when the machine works. `time` is in seconds, and `on` goes from 0 to 1. */
 export type Act = (time: number, on: number) => void;
 
-/** Remember what to do when the machine works. scene.ts finds these notes and runs them. */
+/** Remember what to do when the machine works. scene/moments.ts finds these notes and runs them. */
 export function whenAlive(g: T.Object3D, act: Act): void {
   g.userData.act = act;
 }
