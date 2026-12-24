@@ -28,7 +28,7 @@ export default function Class({ params }: { params: URLSearchParams }): JSX.Elem
   if (open) return <ClassPage key={open.code} room={open} />;
   return (
     <main id="main" className={`${ui.page} ${ui.narrow} ${ui.stack}`}>
-      <h1>Class</h1>
+      <h1>For teachers</h1>
       <p className={ui.lead}>
         Share one case with everyone. Students send their results back by QR code, link or file, and
         you see which habit the class needs.

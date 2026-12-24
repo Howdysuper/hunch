@@ -73,7 +73,7 @@ test('without 3D on the device, the flat board stays and nothing breaks', async 
   await page.waitForTimeout(2500);
   await expect(board(page)).toHaveAttribute('data-bench', 'false');
   await replace(page, 'Batteries');
-  await expect(page.getByRole('status').first()).not.toContainText('Something here is broken');
+  await expect(page.getByRole('status').first()).not.toContainText('One part is broken');
 });
 
 /** Moving pictures drawn so far. */

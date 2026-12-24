@@ -7,6 +7,10 @@ export const partBox = (page: Page, name: string): Locator =>
     name: new RegExp(`^${name} (not working )?(suspect|cleared|new part|fixed)`),
   });
 
+/** Close the welcome sheet, which opens by itself on the first visit. */
+export const meet = (page: Page, button = 'Just let me play'): Promise<void> =>
+  page.getByRole('button', { name: button }).click();
+
 /** Replace a part: press it, then confirm. */
 export async function replace(page: Page, name: string): Promise<void> {
   await partBox(page, name).click();

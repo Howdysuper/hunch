@@ -29,7 +29,7 @@ const SCREENS = {
 const LINKS: { route: Route; label: string }[] = [
   { route: 'cases', label: 'Cases' },
   { route: 'build', label: 'Build' },
-  { route: 'class', label: 'Class' },
+  { route: 'class', label: 'Teachers' },
   { route: 'how', label: 'How it works' },
 ];
 

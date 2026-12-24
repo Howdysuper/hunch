@@ -33,7 +33,7 @@ Use codes such as P1 and P2, never names. Ask your advisor what permission you n
 
 **Question:** can a new person use it with no help?
 
-Five new people. Open the first screen, hand over the laptop, and say nothing. Write down every place they stop. Then ask them to play the robot, and to build a machine they know with five parts. Time the build.
+Five new people. Use a private window, so that the welcome sheet opens. Hand over the laptop, and say nothing. Write down which button they press first, "Show me how" or "Just let me play". Write down every place they stop. Then ask them to play the robot, and to build a machine they know with five parts. Time the build.
 
 **Pass:** at least 4 of 5 finish the robot with no help. Nobody asks "what do I do now?" more than once. Builds take under 3 minutes.
 

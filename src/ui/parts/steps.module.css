@@ -1,0 +1,63 @@
+/* steps.module.css: how to play, as three pictures with words under them. */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s4) var(--s5);
+  list-style: none;
+}
+.steps li {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: var(--s1);
+}
+.steps h3 {
+  margin-top: var(--s2);
+}
+.steps p {
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+/* A piece of the repair mat, with a copy of a label on it. */
+.sample {
+  display: grid;
+  gap: 0.375rem;
+  align-content: center;
+  height: 9.25rem;
+  padding: var(--s3);
+  pointer-events: none;
+  background-color: var(--mat);
+  background-image:
+    linear-gradient(var(--mat-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--mat-line) 1px, transparent 1px);
+  background-size: 1.5rem 1.5rem;
+  border-radius: var(--round);
+}
+/* On a phone, each picture goes beside its words. */
+@media (max-width: 40em) {
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s4);
+  }
+  .steps li {
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: var(--s3);
+  }
+  .steps h3 {
+    margin-top: 0;
+  }
+  .sample {
+    grid-row: 1 / span 2;
+    align-self: start;
+    height: auto;
+    min-height: 5rem;
+    padding: var(--s2);
+  }
+  /* Smaller, so that the name of the part is not cut off. */
+  .sample > [data-state] {
+    padding-inline: var(--s2);
+  }
+  .sample > [data-state] > :first-child {
+    font-size: var(--t-m);
+  }
+}

@@ -361,6 +361,19 @@
 [data-pin='Your move'] {
   outline: 3px solid var(--signal);
 }
+/* The guide's pin. Yellow means "press this next". */
+[data-pin='Tap this'],
+[data-pin='Look here'] {
+  outline: 4px solid var(--signal);
+}
+[data-pin='Tap this'] {
+  animation: beckon 1.6s ease-in-out 4;
+}
+@keyframes beckon {
+  50% {
+    outline-offset: 8px;
+  }
+}
 [data-pin]::before {
   content: attr(data-pin);
   position: absolute;
@@ -375,6 +388,17 @@
   background: var(--good);
   border-radius: 2px;
 }
+[data-pin='Tap this']::before,
+[data-pin='Look here']::before {
+  top: -1.25rem;
+  font-weight: 600;
+}
+/* Between the marks and the minutes of the part above it, so it covers neither. */
+.check[data-pin='Tap this']::before {
+  left: 40%;
+}
+[data-pin='Tap this']::before,
+[data-pin='Look here']::before,
 [data-pin='Your move']::before {
   color: var(--ink);
   background: var(--signal);

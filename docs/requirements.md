@@ -26,6 +26,16 @@ Hunch teaches people to find what is broken. You draw a machine, the app hides a
 | 5   | Eight ready cases  | Yes, all are estimates   | Not yet          |
 | 6   | Class mode         | Yes                      | Not yet          |
 
+## The first visit (added December 23, 2026)
+
+| Rule                                                                             | Checked by                              |
+| -------------------------------------------------------------------------------- | --------------------------------------- |
+| The first screen says what Hunch is, what winning means, and what the labels are | A browser test                          |
+| A new player can win the round with help, with only the keyboard                 | A browser test                          |
+| The sheet opens by itself once, and never on top of a shared case                | A browser test                          |
+| The guide never says something that the hidden fault proves wrong                | A unit test on 320 random games         |
+| **A new person can start with no help from us**                                  | **Not done yet: Test 2, by January 17** |
+
 ## Builder rules
 
 - 3 to 12 parts. Each part has one feeder or is the source.

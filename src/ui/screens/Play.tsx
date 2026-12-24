@@ -1,13 +1,15 @@
 /**
  * Play.tsx
  * What it does: the screen where you look for the fault. This is the first thing anyone sees.
- * Why it exists: no welcome page and no sign-up. A new person can make a move in seconds.
+ * Why it exists: the first screen is a real case, with no sign-up. On the first visit a sheet lies
+ * on top of it, and says what the game is.
  */
 import { useEffect, useRef, useState, type JSX } from 'react';
 import { buildCase } from '../../builder/buildCase';
 import { db } from '../../data/db';
 import { count } from '../../engine/solver';
 import type { Action, Case } from '../../engine/types';
+import { guide, meaning, READING_STEPS, startGuided } from '../../game/guide';
 import { totalMinutes } from '../../game/review';
 import { describeLast, momentOf, type Round } from '../../game/round';
 import { startLesson, startReady } from '../../game/sources';
@@ -20,6 +22,7 @@ import { useGame } from '../store';
 import { playSound } from '../sound';
 import { useView } from '../view';
 import { Review } from './Review';
+import { Welcome } from './Welcome';
 import s from './play.module.css';
 
 /** The tape starts this long, and grows when more time is used. */
@@ -34,6 +37,7 @@ const blockFor = (c: Case, a: Action): Block => ({
 /** Start the round named in the address. */
 async function startFrom(params: URLSearchParams): Promise<void> {
   const { start } = useGame.getState();
+  if (params.has('guide')) return start(startGuided());
   const mine = params.get('mine');
   const saved = mine ? await db.cases.get(mine).catch(() => undefined) : undefined;
   if (saved) {
@@ -49,7 +53,8 @@ export function Play({ params }: { params: URLSearchParams }): JSX.Element | nul
   useEffect(() => void startFrom(params), [params]);
   if (!round) return null;
   if (showReview && review) return <Review round={round} review={review} />;
-  return <PlayRound key={`${round.c.id} ${round.number}`} round={round} />;
+  const firstScreen = params.size === 0;
+  return <PlayRound key={`${round.c.id} ${round.number}`} round={round} welcome={firstScreen} />;
 }
 
 /** Switch between the 3D bench and the flat board. It is always here. */
@@ -79,10 +84,29 @@ function SoundButton(): JSX.Element {
   );
 }
 
+interface PlayRoundProps {
+  round: Round;
+  /** Open the welcome sheet for someone who has not seen it. */
+  welcome?: boolean;
+}
+
 /** One round in progress. Class mode uses this too. */
-export function PlayRound({ round }: { round: Round }): JSX.Element {
+export function PlayRound({ round, welcome = false }: PlayRoundProps): JSX.Element {
   const { act, openReview, review } = useGame();
   const [asList, setAsList] = useState(false);
+  const { met, set } = useView();
+  const [helping, setHelping] = useState(welcome && !met);
+  const closeHelp = (): void => {
+    setHelping(false);
+    set({ met: true });
+  };
+  const [page, setPage] = useState(0);
+  const step = round.guided ? guide(round, page) : null;
+  const machine = useRef<HTMLElement>(null);
+  // "Next" is gone after the reading steps, so the keyboard moves on to the pinned check.
+  useEffect(() => {
+    if (page === READING_STEPS) machine.current?.querySelector<HTMLElement>('[data-pin]')?.focus();
+  }, [page]);
   const moment = momentOf(round);
   const used = totalMinutes(round.c, round.moves);
   const reviewButton = useRef<HTMLButtonElement>(null);
@@ -102,14 +126,26 @@ export function PlayRound({ round }: { round: Round }): JSX.Element {
   return (
     <main id="main" className={s.play}>
       <header className={s.head}>
-        <h1>{round.c.title}</h1>
-        <p>{round.c.story}</p>
-        {round.c.safety && <p className={ui.safety}>{round.c.safety}</p>}
+        <div>
+          <h1>{round.c.title}</h1>
+          <p>{round.c.story}</p>
+          {round.c.safety && <p className={ui.safety}>{round.c.safety}</p>}
+        </div>
+        <button
+          type="button"
+          className={`${ui.button} ${ui.plain}`}
+          onClick={() => setHelping(true)}
+        >
+          How to play
+        </button>
       </header>
 
       <div className={s.meter} data-fixed={moment.fixed}>
         <div className={s.screen}>
-          <p role="status">{describeLast(round)}</p>
+          <div className={s.says} role="status">
+            <p>{step?.say ?? describeLast(round)}</p>
+            <p>{step?.more ?? meaning(round)}</p>
+          </div>
           <dl>
             <div>
               <dt>Time used</dt>
@@ -125,6 +161,11 @@ export function PlayRound({ round }: { round: Round }): JSX.Element {
             </div>
           </dl>
         </div>
+        {step?.next && (
+          <button type="button" className={ui.button} onClick={() => setPage(page + 1)}>
+            Next
+          </button>
+        )}
         {moment.fixed && (
           <button
             ref={reviewButton}
@@ -138,8 +179,15 @@ export function PlayRound({ round }: { round: Round }): JSX.Element {
         )}
       </div>
 
-      <section className={s.bench} aria-label="Machine">
-        <View c={round.c} moment={moment} onAct={act} tall />
+      <section ref={machine} className={s.bench} aria-label="Machine">
+        <View
+          c={round.c}
+          moment={moment}
+          onAct={act}
+          tall
+          better={step?.point}
+          betterLabel={step?.pin}
+        />
       </section>
 
       <footer className={s.foot}>
@@ -160,12 +208,13 @@ export function PlayRound({ round }: { round: Round }): JSX.Element {
           <SoundButton />
         </div>
         <div className={s.legend}>
-          <p>More tally marks, more likely.</p>
+          <p>Marks count past failures.</p>
           <p title="The same round number always hides the same fault.">
             Round <span className="num">{round.number}</span>
           </p>
         </div>
       </footer>
+      {helping && <Welcome onClose={closeHelp} />}
     </main>
   );
 }

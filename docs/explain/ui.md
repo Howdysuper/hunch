@@ -11,7 +11,7 @@
 | `sound.ts`                           | Three small sounds made by code. Off at first.                         |
 | `board/`                             | The diagram, and the same thing as a list for screen readers.          |
 | `bench/`                             | The 3D picture under the diagram. See [bench.md](bench.md).            |
-| `screens/`                           | One file per screen.                                                   |
+| `screens/`                           | One file per screen. `Welcome.tsx` is the sheet on the first visit.    |
 | `build/`, `class/`, `how/`, `parts/` | Pieces those screens use.                                              |
 
 ## How the diagram draws itself

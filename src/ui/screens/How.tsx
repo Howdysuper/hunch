@@ -1,12 +1,14 @@
 /**
  * How.tsx
- * What it does: explains the engine, what it assumes, similar products, and your data.
+ * What it does: explains how to play, the engine, what it assumes, similar products, and your data.
  * Why it exists: we say the limits before anyone has to ask.
  */
 import { useState, type JSX } from 'react';
 import { deleteEverything } from '../../data/db';
 import { Switches } from '../how/Switches';
+import { Steps } from '../parts/Steps';
 import ui from '../parts/ui.module.css';
+import { linkTo } from '../router';
 import s from '../how/how.module.css';
 
 const SIMILAR = [
@@ -32,13 +34,26 @@ export default function How(): JSX.Element {
     <main id="main" className={`${ui.page} ${ui.narrow} ${s.text}`}>
       <section>
         <h1>How it works</h1>
+      </section>
+      <section>
+        <h2>How to play</h2>
+        <p>Every machine hides one broken part. Find it and fix it in the fewest minutes.</p>
+        <Steps />
+        <p>
+          <a className={`${ui.button} ${ui.main}`} href={linkTo('play', { guide: '1' })}>
+            Show me on the flashlight
+          </a>
+        </p>
+      </section>
+      <section>
+        <h2>How it grades you</h2>
         <p>
           Hunch never guesses what a good move is. It works it out: for every list of suspects, it
           tries every useful move and keeps the fastest one on average.
         </p>
       </section>
       <section>
-        <h2>1. Suspects are switches</h2>
+        <h3>1. Suspects are switches</h3>
         <p>
           Each part is a switch: on means suspected, off means cleared. A check splits the switches
           into two groups. Flip some and watch.
@@ -46,7 +61,7 @@ export default function How(): JSX.Element {
         <Switches />
       </section>
       <section>
-        <h2>2. Every list has a value</h2>
+        <h3>2. Every list has a value</h3>
         <p>
           The value is the average minutes left with perfect play. To find it, try every move and
           keep the cheapest:
@@ -65,7 +80,7 @@ a repair  = its minutes
         </p>
       </section>
       <section>
-        <h2>3. Your score is about choices</h2>
+        <h3>3. Your score is about choices</h3>
         <p>
           Minutes lost is the cost of your move minus the cost of the best move. A lucky guess still
           loses minutes. The score is 100 when nothing is lost.

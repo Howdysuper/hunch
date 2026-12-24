@@ -20,6 +20,8 @@ interface Setup {
   /** Lessons hide the same fault every time. */
   fault?: number;
   opening?: Action[];
+  /** Help a new player through this round. */
+  guided?: boolean;
 }
 
 interface GameState {
@@ -36,6 +38,8 @@ interface GameState {
 /** Work out the review in the background, then save the round on this device. */
 async function finish(round: Round): Promise<Review> {
   const review = await ask('review', round.c, round.fault, round.moves, round.opening);
+  // Help was given, so this must not count as a best score, or as a habit.
+  if (round.guided) return review;
   const saved = {
     at: Date.now(),
     caseId: round.c.id,
@@ -55,11 +59,11 @@ export const useGame = create<GameState>((set, get) => ({
   review: null,
   showReview: false,
 
-  start: ({ c, source, number = newRoundNumber(), fault, opening = [] }) => {
+  start: ({ c, source, number = newRoundNumber(), fault, opening = [], guided = false }) => {
     // The fault is fixed here, before the first move. Nothing later can change it.
     const hidden = fault ?? chooseFault(c, number);
     set({
-      round: { c, source, number, fault: hidden, opening, moves: [] },
+      round: { c, source, number, fault: hidden, opening, moves: [], guided },
       review: null,
       showReview: false,
     });

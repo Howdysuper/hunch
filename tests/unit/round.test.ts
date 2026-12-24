@@ -49,7 +49,7 @@ describe('momentOf', () => {
 
 describe('describeLast', () => {
   it('says what was read and what it changed', () => {
-    expect(describeLast(round([]))).toContain('Something here is broken');
+    expect(describeLast(round([]))).toContain('One part is broken');
     expect(describeLast(round([{ kind: 'test', i: 3 }]))).toBe('Light on. 7 suspects became 3.');
     expect(describeLast(round([{ kind: 'swap', i: 0 }]))).toBe(
       'Battery was not the fault. 7 suspects became 6.',

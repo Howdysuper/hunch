@@ -31,6 +31,10 @@ export default function Cases(): JSX.Element {
   return (
     <main id="main" className={ui.page}>
       <h1>Cases</h1>
+      <p className={ui.lead}>
+        Each case is a machine with one hidden fault. New here?{' '}
+        <a href={linkTo('play', { guide: '1' })}>Play the first one with help</a>, then go in order.
+      </p>
       <PracticeNext />
 
       <h2 className={s.title}>Ready to play</h2>
@@ -123,7 +127,7 @@ function Manual({ ready, best }: { ready: (typeof READY)[number]; best: number |
       <p className={s.under}>
         <Best score={best} />
         <a href={linkTo('build', { case: id })}>
-          Change it<span className="hidden">: {c.title}</span>
+          Edit a copy<span className="hidden">: {c.title}</span>
         </a>
       </p>
     </li>

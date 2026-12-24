@@ -1,0 +1,44 @@
+/* welcome.module.css: a job sheet, with a strip of yellow along the top. */
+.sheet {
+  width: min(60rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: var(--s5) var(--s6);
+  overflow-y: auto;
+  color: var(--ink);
+  background: var(--sheet);
+  border: 0;
+  border-top: 0.625rem solid var(--signal);
+  border-radius: var(--round);
+  box-shadow: 0 1.5rem 4rem rgb(6 20 26 / 0.6);
+}
+.sheet[open] {
+  display: grid;
+  gap: var(--s4);
+}
+.sheet::backdrop {
+  background: rgb(6 20 26 / 0.62);
+}
+.sheet h2 {
+  font-size: var(--t-2xl);
+}
+.lead {
+  max-width: 62ch;
+  margin-top: calc(-1 * var(--s2));
+  font-size: var(--t-l);
+  line-height: 1.4;
+}
+@media (max-width: 40em) {
+  .sheet {
+    padding: var(--s4);
+  }
+  .sheet[open] {
+    gap: var(--s3);
+  }
+  .sheet h2 {
+    font-size: 1.875rem;
+  }
+  .lead {
+    margin-top: 0;
+    font-size: var(--t-m);
+  }
+}

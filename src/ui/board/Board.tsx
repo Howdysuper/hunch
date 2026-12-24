@@ -44,11 +44,11 @@ export interface BoardProps {
   onAct?: (a: Action) => void;
   /** Use the height of the window. The play screen does this. */
   tall?: boolean;
-  /** Moves to point at in the review. */
+  /** Moves to point at, in the review and in the round with help. */
   played?: Action | undefined;
   better?: Action | undefined;
   /** What to call the better move. */
-  betterLabel?: string;
+  betterLabel?: string | undefined;
 }
 
 /** Narrower than this, the picture goes on top and the parts become a list below it. */

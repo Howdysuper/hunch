@@ -82,3 +82,23 @@ Every AI-assisted change, written the same day: the tool, what was asked, what i
 **Font added.** Barlow Condensed, Open Font License. List it in the resources document.
 
 **Checked by the team:** not yet.
+
+## 2026-12-23 · Claude (Claude Code): the first visit
+
+**Asked.** The app was confusing for someone new. Look at it the way we looked at the website, and fix it.
+
+**What it found by opening the app as a stranger.** Nothing said that this is a game, or that fewer minutes is better. The marks and "fix 9 min" were not explained. A check said "3 suspects became 1" but not why. With one suspect left, nothing said to fix it. The next step after the review was below the bottom of the screen. "How it works" explained the math, but not how to play.
+
+**What it made.** The welcome sheet, the round with help, the line that says why, a key above the review, and one yellow button for the next step. "Class" in the menu is now "Teachers".
+
+**What AI got wrong, and how it was caught.**
+
+| Mistake                                                                                                                                          | Caught by                                               |
+| ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------- |
+| When a move cleared nothing, the second line was empty and the meter shrank. The bench under it changed size and was drawn again from the start. | A slow browser test, then timing the old and new builds |
+| The new part of "How it works" skipped a heading level.                                                                                          | The accessibility scan                                  |
+| The "Tap this" pin covered the marks on the label above it.                                                                                      | Looking at a screenshot                                 |
+
+**What was not checked.** No new person has tried it. We think it is clearer. We have not measured that.
+
+**Checked by the team:** not yet.

@@ -17,7 +17,7 @@ import { Digits } from '../parts/Digits';
 import { MiniDiagram } from '../parts/MiniDiagram';
 import { Tape, type Block } from '../parts/Tape';
 import ui from '../parts/ui.module.css';
-import { AfterReview } from './AfterReview';
+import { AfterReview, NextStep } from './AfterReview';
 import s from './review.module.css';
 
 /** Kind words for each grade. "You already knew this" is said in the reason. */
@@ -72,6 +72,7 @@ export function Review({ round, review }: ReviewProps): JSX.Element {
           <p className={ui.lead}>
             {c.title}. The fault was: {c.parts[round.fault]?.name}.
           </p>
+          <NextStep round={round} />
         </div>
         <p className={s.score}>
           <strong>
@@ -81,6 +82,11 @@ export function Review({ round, review }: ReviewProps): JSX.Element {
         </p>
       </header>
 
+      <p className={s.key}>
+        Each block is one move, and its width is its minutes. Green was a good move. Orange stripes
+        lost time.
+        {round.guided && ' You had help this time, so this score is not saved.'}
+      </p>
       <Tape
         span={span}
         rows={[
@@ -102,7 +108,8 @@ export function Review({ round, review }: ReviewProps): JSX.Element {
       </label>
 
       <p className={s.perfect}>
-        Perfect play: {review.perfect.map((a) => moveName(c, a)).join(', then ')}.
+        Perfect play is the fastest move on average at every step, without knowing the answer. Here:{' '}
+        {review.perfect.map((a) => moveName(c, a)).join(', then ')}.
       </p>
 
       <div className={s.split}>

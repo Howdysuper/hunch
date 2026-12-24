@@ -18,13 +18,40 @@ import s from './review.module.css';
 // Only class mode needs QR codes, so everyone else skips that download.
 const SendResult = lazy(() => import('../class/SendResult'));
 
+/** The one thing to do next, at the top of the review where nobody can miss it. */
+export function NextStep({ round }: { round: Round }): JSX.Element | null {
+  const look = `${ui.button} ${ui.main} ${s.next}`;
+  if (round.guided)
+    return (
+      <a className={look} href={linkTo('play', { case: 'flashlight' })}>
+        Now find one on your own
+      </a>
+    );
+  if (round.source.kind === 'class')
+    return (
+      <button
+        type="button"
+        className={look}
+        onClick={() => document.getElementById('next')?.scrollIntoView()}
+      >
+        Send your result
+      </button>
+    );
+  const next = nextAfter(round.source);
+  if (!next) return null;
+  return (
+    <a className={look} href={linkTo('play', { ...next })}>
+      {'lesson' in next ? 'Next lesson' : 'Next case'}
+    </a>
+  );
+}
+
 export function AfterReview({ round, review }: { round: Round; review: Review }): JSX.Element {
   const again = useGame((g) => g.again);
   const { source } = round;
-  const next = nextAfter(source);
   const lesson = source.kind === 'lesson' ? lessonById(source.id) : undefined;
   return (
-    <section className={s.after} aria-label="What next">
+    <section id="next" className={s.after} aria-label="What next">
       {lesson && (
         <p className={ui.note}>
           <strong>The idea:</strong> {HABITS[lesson.habit].idea}
@@ -36,11 +63,6 @@ export function AfterReview({ round, review }: { round: Round; review: Review })
         </Suspense>
       )}
       <div className={ui.row}>
-        {next && (
-          <a className={`${ui.button} ${ui.main}`} href={linkTo('play', { ...next })}>
-            {'lesson' in next ? 'Next lesson' : 'Next case'}
-          </a>
-        )}
         {source.kind !== 'class' && (
           <button type="button" className={ui.button} onClick={again}>
             {source.kind === 'lesson' ? 'Try it again' : 'Same machine, new fault'}

@@ -1,4 +1,4 @@
-# Thirty-eight questions a judge could ask
+# Forty-six questions a judge could ask
 
 Try each one out loud, with the file open. There are no answers here on purpose. If you get stuck, read the page for that folder, then try again. Each person on the team should be able to answer any of them.
 
@@ -58,3 +58,10 @@ Try each one out loud, with the file open. There are no answers here on purpose.
 40. `src/ui/bench/rig.ts`: you turn the bench three times around. Why does it not spin three times on the way home?
 41. `src/ui/bench/scene.ts`: a computer is too slow. What does `pace()` change, and when does it stop trying?
 42. `src/ui/bench/BenchView.tsx`: how does it tell a press on a part from a drag?
+
+## The first visit
+
+43. `src/game/guide.ts`: the pin says "Tap this". Who chose that move, and what happens if I tap something else?
+44. `src/game/guide.ts`: how does `reason` know which parts to list after "Cleared"?
+45. `src/ui/store.ts`: why is the score of the round with help not saved?
+46. `src/ui/screens/play.module.css`: an empty line keeps its space. What went wrong before it did?

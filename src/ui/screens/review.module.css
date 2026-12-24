@@ -55,6 +55,13 @@
   gap: var(--s4);
   align-items: center;
 }
+.key {
+  margin-bottom: var(--s3);
+  font-size: var(--t-s);
+}
+.next {
+  margin-top: var(--s4);
+}
 .perfect {
   margin-top: var(--s2);
   font-size: var(--t-s);

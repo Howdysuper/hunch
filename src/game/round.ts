@@ -24,6 +24,8 @@ export interface Round {
   /** Moves already made for the learner. Free, and not graded. */
   opening: Action[];
   moves: Action[];
+  /** This round comes with help, so it is not saved as a score. */
+  guided?: boolean;
 }
 
 export type PartState = 'suspect' | 'cleared' | 'replaced' | 'fixed' | 'aside';
@@ -75,7 +77,7 @@ export function describeLast(r: Round): string {
     const [first] = r.opening;
     const left = plural(count(now.S), 'suspect');
     if (first) return `One check is already done for you. ${left} left. What next?`;
-    return 'Something here is broken. Tap a check to rule parts out. Tap a part to replace it.';
+    return 'One part is broken. Find it in the fewest minutes.';
   }
   const before = count(momentOf(r, r.moves.length - 1).S);
   const after = count(now.S);

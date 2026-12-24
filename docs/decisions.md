@@ -97,3 +97,18 @@ One entry per choice that shaped the code.
 - **Why:** the first look was cream paper with dark boxes, which could be any app. Now each thing on the screen is a thing in a workshop: a cutting mat, foam trays, job tags, a yellow test meter, a tape measure for time, and repair manuals for the cases.
 - **What it still has to do:** colors keep one meaning. Orange is a suspect, green is cleared, and blue is a check. Each one also has a word.
 - **Turned down:** screws, rust and brushed metal on the buttons. They would be decoration.
+
+## 19. A welcome sheet, and one round with help
+
+- **Before:** no welcome page, so that a new person could make a move in seconds.
+- **What changed:** the first screen never said that this is a game, what winning means, or what the marks and the minutes on a label are. With one suspect left, nothing said to fix it. We found this by opening the app as if we had never seen it.
+- **What we did:** a sheet opens once, on the first screen only. "Show me how" plays round 1000 of the flashlight with the next move pinned. "Just let me play" is one press away, so a move is still seconds away.
+- **What keeps it honest:** the pin is the solver's best move, not a script, so it still helps someone who does something else. The score of a round with help is not saved.
+- **Turned down:** a cartoon guide that talks. The yellow meter already tells you what happened, so it does the talking. We also turned down a video, which nobody can press.
+- **Still open:** no new person has tried it. Test 2 in [study.md](study.md) has to show that nobody asks "what do I do now?" more than once.
+
+## 20. Say why a check cleared a part
+
+- **Why:** "3 suspects became 1" is a result, not a reason. The reason is what Hunch teaches, so it is now under every reading: "Everything up to Switch works. Cleared: Batteries, Switch."
+- **What it does not say:** which move is best. Outside the round with help, you still choose, and the review still grades you.
+- **Turned down:** saying it only in the first round. Harder machines are where people need the reason most.

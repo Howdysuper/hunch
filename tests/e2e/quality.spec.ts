@@ -1,12 +1,13 @@
 /** quality.spec.ts: offline use, accessibility, zoom, and reduced motion. */
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { fixFlashlight, partBox } from './helpers';
+import { fixFlashlight, meet, partBox } from './helpers';
 
 const SCREENS = [
   'play',
   'play?case=greenhouse',
   'play?lesson=use-it',
+  'play?guide=1',
   'cases',
   'build',
   'build?case=coffee',
@@ -30,6 +31,7 @@ test('builds, plays and reviews a case with no network', async ({ page, context 
     .toBe(true);
   await context.setOffline(true);
   await page.reload();
+  await meet(page);
   await finishFlashlight(page);
   await page.getByRole('link', { name: 'Build your own machine' }).click();
   await page.getByLabel(/^Type the parts in order/).fill('Tank > Pump > Hose');
