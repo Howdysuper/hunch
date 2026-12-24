@@ -14,7 +14,19 @@ import '@fontsource/ibm-plex-mono/latin-500.css';
 import './ui/tokens.css';
 import { App } from './App';
 
-registerSW({ immediate: true });
+/**
+ * A new version swaps in only before the first tap or key. After that it waits for the next visit,
+ * so an update can never reload the page in the middle of a round.
+ */
+let touched = false;
+for (const kind of ['pointerdown', 'keydown'])
+  addEventListener(kind, () => (touched = true), { once: true });
+const update = registerSW({
+  immediate: true,
+  onNeedRefresh: () => {
+    if (!touched) void update();
+  },
+});
 
 const root = document.getElementById('root');
 if (root) {

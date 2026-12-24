@@ -186,3 +186,27 @@ Every AI-assisted change, written the same day: the tool, what was asked, what i
 **What was not checked.** Someone who repairs things should read all eight cases. We do not know if the checks in them are what a real technician would do.
 
 **Checked by the team:** not yet.
+
+## 2026-12-24 · Claude (Claude Code): a fourth cold review, and real repair data
+
+**Asked.** Score Hunch once more with an AI that had never seen it, next to two other public entries. Then find real numbers for at least one case.
+
+**What it did.** It gave 85 out of 100 for Hunch, 78 for Pulse and 54 for Narrow. These are an AI's opinions, not a judge's scores. Its lowest row for Hunch was the AI reflection, because the team has not written its answers yet.
+
+**What it made.** The vacuum case, its three new parts, the whole vacuum on the bench, the script that counts the records, and a test that compares the marks with the counts.
+
+**Data used.** DustUp, Open Repair Alliance, CC BY-SA 4.0. List it in the resources document.
+
+**What AI got wrong, and how it was caught.**
+
+| Mistake                                                                             | Caught by              |
+| ----------------------------------------------------------------------------------- | ---------------------- |
+| In its first vacuum, no check could tell the circuit board from the motor.          | A unit test            |
+| Safer updates broke the promise that the 3D bench works offline on the first visit. | A browser test         |
+| "Show me how" hid the last row of parts on a laptop.                                | The cold review        |
+| The meter said "none yet" after a move, while the coach was still working it out.   | The cold review        |
+| Creases on the dust bag stuck out past its corners.                                 | Looking at the picture |
+
+**What was not checked.** Nobody who repairs vacuums has read the case. The minutes in it are estimates.
+
+**Checked by the team:** not yet.

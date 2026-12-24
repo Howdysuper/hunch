@@ -106,13 +106,15 @@ function CoachButton(): JSX.Element {
 
 interface VerdictProps {
   about: Coaching | null;
+  /** True once a move is made. The coach can need a moment to work out how good it was. */
+  moved: boolean;
   open: boolean;
   onOpen: () => void;
 }
 
 /** How the last move did, in two words. It stays when Wren steps aside, and brings her back. */
-function Verdict({ about, open, onOpen }: VerdictProps): JSX.Element {
-  if (!about) return <span className={s.verdict}>none yet</span>;
+function Verdict({ about, moved, open, onOpen }: VerdictProps): JSX.Element {
+  if (!about) return <span className={s.verdict}>{moved ? 'checking' : 'none yet'}</span>;
   const best = about.better === null;
   return (
     <button type="button" className={s.verdict} data-best={best} disabled={open} onClick={onOpen}>
@@ -211,7 +213,12 @@ export function PlayRound({ round, welcome = false }: PlayRoundProps): JSX.Eleme
               <div className={s.last}>
                 <dt>Last move</dt>
                 <dd>
-                  <Verdict about={about} open={open} onOpen={reopen} />
+                  <Verdict
+                    moved={round.moves.length > 0}
+                    about={about}
+                    open={open}
+                    onOpen={reopen}
+                  />
                 </dd>
               </div>
             )}
@@ -261,7 +268,10 @@ export function PlayRound({ round, welcome = false }: PlayRoundProps): JSX.Eleme
           <SoundButton />
         </div>
         <div className={s.legend}>
-          <p>More marks: fails more often. These are estimates.</p>
+          <p>
+            More marks: fails more often.{' '}
+            {round.c.source === 'Estimate' ? 'These are estimates.' : round.c.source}
+          </p>
           <p title="The same round number always hides the same fault.">
             Round <span className="num">{round.number}</span>
           </p>

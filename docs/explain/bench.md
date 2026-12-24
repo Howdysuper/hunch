@@ -113,7 +113,7 @@ When every spring has arrived and the long photo is finished, the loop stops. Af
 
 ## Where the flat pictures come from
 
-`scripts/make-pictures.mjs` opens `design/pictures.html`, which photographs every part, its foam and the eight covers. If you change `kit/`, `machines/` or `tray.ts`, run `npm run dev -- --port 5180`, and then `npm run pictures`.
+`scripts/make-pictures.mjs` opens `design/pictures.html`, which photographs every part, its foam and the nine covers. If you change `kit/`, `machines/` or `tray.ts`, run `npm run dev -- --port 5180`, and then `npm run pictures`.
 
 ## Try it
 

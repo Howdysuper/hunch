@@ -1,4 +1,4 @@
-/** lookFor.test.ts: the right shape for forty names, and a real object for nonsense. */
+/** lookFor.test.ts: the right shape for more than forty names, and a real object for nonsense. */
 import { describe, expect, it } from 'vitest';
 import { buildCase } from '../../src/builder/buildCase';
 import { fromChain, EMPTY_DRAFT, changePart, toDrawing } from '../../src/builder/draft';
@@ -37,6 +37,9 @@ const NAMES: [string, Look][] = [
   ['Pipe from the tank', 'hose'],
   ['Sprinkler', 'nozzle'],
   ['Kitchen tap', 'nozzle'],
+  ['Air filter', 'filter'],
+  ['Dust bag', 'bag'],
+  ['Brush head', 'brush'],
   ['Soil sensor', 'sensor'],
   ['Thermostat', 'sensor'],
   ['Thermal fuse', 'fuse'],

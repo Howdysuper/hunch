@@ -56,12 +56,13 @@ Start with [docs/explain/solver.md](docs/explain/solver.md), which works out one
 | -------------- | --------------------------------------- | ------------------------------------- |
 | `src/engine`   | The math                                | [engine.md](docs/explain/engine.md)   |
 | `src/builder`  | Turns a drawing into a case             | [builder.md](docs/explain/builder.md) |
-| `src/cases`    | Eight cases and four lessons            | [cases.md](docs/explain/cases.md)     |
+| `src/cases`    | Nine cases and four lessons             | [cases.md](docs/explain/cases.md)     |
 | `src/game`     | The rules of a round, review and habits | [game.md](docs/explain/game.md)       |
 | `src/worker`   | Runs the math in the background         | [worker.md](docs/explain/worker.md)   |
 | `src/data`     | What is saved on this device            | [data.md](docs/explain/data.md)       |
 | `src/ui`       | The screens                             | [ui.md](docs/explain/ui.md)           |
 | `src/ui/bench` | The 3D bench                            | [bench.md](docs/explain/bench.md)     |
+| `data`         | Counts from 3,165 real vacuum repairs   | [data](data/README.md)                |
 | `design`       | Photographs the parts. Not in the app   | `npm run pictures`                    |
 
 More: [requirements](docs/requirements.md), [decisions](docs/decisions.md), [AI log](docs/ai-log.md), [testing with people](docs/study.md), [judge questions](docs/explain/questions.md), [reflection draft](docs/reflection-draft.md).
@@ -70,13 +71,13 @@ More: [requirements](docs/requirements.md), [decisions](docs/decisions.md), [AI 
 
 - A second program that tries every sequence, with no shortcuts, agrees with the solver on 300 of 300 random cases.
 - The best plan always scores 100, and a tie for best counts as best.
-- A browser plays full games with the mouse, with only the keyboard, and with no internet. It plays all eight cases on the 3D bench too.
+- A browser plays full games with the mouse, with only the keyboard, and with no internet. It plays all nine cases on the 3D bench too.
 - First visit on a slow phone connection (Chrome's "Slow 4G" numbers with a 4x slower processor, measured on 24 December 2026): ready to play in 7 to 10 seconds over three tries, with about 300 KB downloaded. The 3D bench adds about 180 KB after that. Later visits load from the device, even with no internet.
 
 ## What it does not do
 
 - It assumes one broken part, checks that never lie, and repairs that always work.
-- The marks (how often a part fails) and the minutes in the ready cases are **estimates**. We have not measured them.
+- The marks (how often a part fails) in the vacuum case come from [2,080 real repairs](data/README.md). In the other eight cases they are **estimates**, and so are the minutes in all nine.
 - **It has not been tested with people yet**, so we cannot say that it teaches anything.
 - It is practice, not a repair guide for real powered equipment.
 
@@ -85,6 +86,10 @@ More: [requirements](docs/requirements.md), [decisions](docs/decisions.md), [AI 
 Parts you suspect float above the bench. When a check clears one, it settles into its place. It is made with [Three.js](https://threejs.org) (MIT license), and every part is built by our code. Drag to turn the bench, and pinch or scroll to come closer. When you fix the fault, the camera goes to the whole machine and it runs. On a slow computer, or with "Flat view", you get pictures of the same parts, and nothing else changes.
 
 Titles use [Barlow Condensed](https://github.com/jpt/barlow) (Open Font License). The license is in `src/ui/fonts`.
+
+## Data
+
+The vacuum case uses [DustUp](https://github.com/openrepair/data/tree/master/quests/vacuums) by the Open Repair Alliance ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). We counted the records. `data/` has the counts and how to count them again.
 
 ## Privacy
 

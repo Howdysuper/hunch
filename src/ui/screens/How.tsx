@@ -101,8 +101,15 @@ a repair  = its minutes
           <li>Exactly one part is broken.</li>
           <li>Checks never lie, and a repair always works.</li>
           <li>
-            The marks and minutes in the ready cases are estimates for teaching. They were not
-            measured.
+            The marks in the vacuum case come from 2,080 real repairs, counted from the{' '}
+            <a
+              href="https://github.com/openrepair/data/tree/master/quests/vacuums"
+              rel="noreferrer"
+            >
+              DustUp data
+            </a>{' '}
+            of the Open Repair Alliance (CC BY-SA 4.0). One mark is about 50 repairs. All the other
+            marks, and all the minutes, are our estimates.
           </li>
           <li>Hunch is practice. It is not a repair guide for real powered equipment.</li>
         </ul>

@@ -1,6 +1,6 @@
 /**
  * kit/index.ts
- * What it does: makes any of the 23 parts that a machine can be made of, and passes on the few
+ * What it does: makes any of the 26 parts that a machine can be made of, and passes on the few
  * small builders that other folders use.
  * Why it exists: someone can type a machine nobody has modeled, and it still gets real parts.
  *
@@ -15,10 +15,18 @@ import { ELECTRONICS } from './electronics';
 import { MOTION } from './motion';
 import { FLUIDS } from './fluids';
 import { MAKING } from './making';
+import { CLEANING } from './cleaning';
 
 export { chip, knob, sticker } from './details';
 
-const KIT: Recipes<Look> = { ...ELECTRICS, ...ELECTRONICS, ...MOTION, ...FLUIDS, ...MAKING };
+const KIT: Recipes<Look> = {
+  ...ELECTRICS,
+  ...ELECTRONICS,
+  ...MOTION,
+  ...FLUIDS,
+  ...MAKING,
+  ...CLEANING,
+};
 
 export function makePart(look: Look): T.Group {
   const g = new T.Group();

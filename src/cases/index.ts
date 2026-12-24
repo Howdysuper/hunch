@@ -13,6 +13,7 @@ import { lights } from './lights';
 import { printer } from './printer';
 import { program } from './program';
 import { robot } from './robot';
+import { vacuum } from './vacuum';
 
 export interface ReadyCase {
   id: string;
@@ -65,6 +66,13 @@ export const READY_CASES: readonly ReadyCase[] = [
     drawing: printer,
     level: 'Medium',
     teaches: 'Sometimes the common cause is worth fixing first.',
+    practices: 'weak-split',
+  },
+  {
+    id: 'vacuum',
+    drawing: vacuum,
+    level: 'Medium',
+    teaches: 'Real repair records can set the odds.',
     practices: 'weak-split',
   },
   {

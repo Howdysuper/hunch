@@ -16,6 +16,7 @@ import { lights } from './lights';
 import { printer } from './printer';
 import { program } from './program';
 import { robot } from './robot';
+import { vacuum } from './vacuum';
 
 export interface Machine3D {
   build: (g: T.Group) => void;
@@ -34,6 +35,7 @@ export const MACHINES: Record<string, Machine3D> = {
   robot: { build: robot, dark: 0.2, high: 1.8, tall: 6 },
   printer: { build: printer, dark: 0.22, high: 3.1, tall: 8.2 },
   program: { build: program, dark: 0.45, high: 1.8, tall: 6 },
+  vacuum: { build: vacuum, dark: 0.15, high: 1.9, tall: 6 },
   greenhouse: { build: greenhouse, dark: 0.15, high: 1.9, tall: 6 },
 };
 

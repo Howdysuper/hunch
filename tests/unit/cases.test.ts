@@ -1,6 +1,7 @@
 /**
  * cases.test.ts: every ready case and lesson is sound. Run `npm run cases` to see the table.
  */
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { buildCase } from '../../src/builder/buildCase';
 import { parseDrawing } from '../../src/builder/parse';
@@ -11,6 +12,46 @@ import { headroom, inOrderMinutes } from '../../src/engine/compare';
 import { gradeMove, step } from '../../src/engine/grade';
 import { count, makeSolver } from '../../src/engine/solver';
 import { moveName } from '../../src/game/explain';
+
+/** Which kinds of fault in the repair data belong to each part of the vacuum. */
+const FAULTS: Record<string, string[]> = {
+  Cord: ['Cable/cord'],
+  Switch: ['Button/switch'],
+  'Circuit board': ['Internal damage'],
+  Motor: ['Motor'],
+  Filter: ['Filter'],
+  'Dust bag': ['Dustbag/canister'],
+  Hose: ['Hose/tube/pipe', 'Blockage'],
+  'Brush head': ['Brush'],
+};
+const REPAIRS_PER_MARK = 50;
+
+describe('the vacuum case', () => {
+  const repairs = new Map(
+    readFileSync('data/vacuum-repairs.csv', 'utf8')
+      .trim()
+      .split('\n')
+      .slice(1)
+      .map((row): [string, number] => {
+        const [fault = '', n] = row.trim().split(',');
+        return [fault, Number(n)];
+      }),
+  );
+  const seen = (part: string): number =>
+    (FAULTS[part] ?? []).reduce((sum, f) => sum + (repairs.get(f) ?? 0), 0);
+
+  it('gets every mark from the repair data', () => {
+    const vacuum = READY_CASES.find((r) => r.id === 'vacuum')?.drawing;
+    expect(vacuum?.parts.map((p) => [p.name, p.howOften])).toEqual(
+      Object.keys(FAULTS).map((p) => [p, Math.max(1, Math.round(seen(p) / REPAIRS_PER_MARK))]),
+    );
+  });
+
+  it('counts the 2,080 repairs that the app says it does', () => {
+    expect([...repairs.values()].reduce((a, b) => a + b, 0)).toBe(3165);
+    expect(Object.keys(FAULTS).reduce((sum, p) => sum + seen(p), 0)).toBe(2080);
+  });
+});
 
 describe('ready cases', () => {
   it.each(READY_CASES)('$id is valid, survives sharing, and is worth playing', (r) => {
@@ -42,7 +83,7 @@ describe('ready cases', () => {
     });
     // eslint-disable-next-line no-console -- printing the table is the point of this test
     console.table(rows);
-    expect(rows).toHaveLength(8);
+    expect(rows).toHaveLength(9);
   });
 
   it('teaches what it says it teaches', () => {

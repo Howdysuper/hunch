@@ -19,6 +19,7 @@ const SHOWS: Partial<Record<Look, Show>> = {
   wheel: 'turn',
   motor: 'turn',
   fan: 'turn',
+  brush: 'turn',
   pump: 'turn',
   plate: 'warm',
   screen: 'wake',

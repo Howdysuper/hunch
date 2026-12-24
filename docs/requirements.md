@@ -10,12 +10,12 @@ Hunch teaches people to find what is broken. You draw a machine, the app hides a
 | 2   | Review             | Every move shows minutes lost, a grade and a reason. You can step back through the game and see the suspects at each point. | January 17  |
 | 3   | Case builder       | A new person builds a five-part case in under 3 minutes, and it plays correctly.                                            | January 31  |
 | 4   | Lessons and habits | Four short playable lessons. The app picks the next case from your weakest habit.                                           | February 7  |
-| 5   | Eight ready cases  | Each has been played by three people and has a source or an "estimate" label for its weights.                               | February 7  |
+| 5   | Nine ready cases   | Each has been played by three people and has a source or an "estimate" label for its weights.                               | February 7  |
 | 6   | Class mode         | A teacher shares a case, imports results by file or QR code, and sees which habit the class needs. Nicknames or codes only. | February 14 |
 
 "Done when" is about people, not code. A feature with working code is **built**, and becomes **done** only after the people test in [study.md](study.md).
 
-## Where each feature stands (December 22, 2026)
+## Where each feature stands (December 24, 2026)
 
 | #   | Feature            | Built and tested by code | Tested by people |
 | --- | ------------------ | ------------------------ | ---------------- |
@@ -23,7 +23,7 @@ Hunch teaches people to find what is broken. You draw a machine, the app hides a
 | 2   | Review             | Yes                      | Not yet          |
 | 3   | Case builder       | Yes                      | Not yet          |
 | 4   | Lessons and habits | Yes                      | Not yet          |
-| 5   | Eight ready cases  | Yes, all are estimates   | Not yet          |
+| 5   | Nine ready cases   | Yes, one has real odds   | Not yet          |
 | 6   | Class mode         | Yes                      | Not yet          |
 
 ## The first visit (added December 23, 2026)
@@ -74,7 +74,7 @@ The first plan left out 3D. [Decision 11](decisions.md) says why we changed our 
 | Rule                                                                 | Checked by                             |
 | -------------------------------------------------------------------- | -------------------------------------- |
 | The flat board shows first, and always works by itself               | A browser test without 3D              |
-| All eight cases can be played on the bench                           | Browser tests, mouse and keys          |
+| All nine cases can be played on the bench                            | Browser tests, mouse and keys          |
 | Every suspect floats at the same height, so it gives no hints        | Reading `know()` in `scene/moments.ts` |
 | Labels and buttons never move, and are real page elements            | A browser test                         |
 | It works offline, and obeys "reduce motion"                          | Browser tests                          |

@@ -59,7 +59,7 @@ Facts you can use:
 
 - There is no AI in the app, so nobody who plays it depends on one. Every sentence that Wren says comes from code you can read.
 - No account and no names. Nothing that a student does leaves the device.
-- The failure counts are labeled as estimates in the app, because nobody measured them.
+- The marks in the vacuum case come from 2,080 real repairs, and the app names the source. All the other marks are labeled as estimates, because nobody measured them.
 - AI wrote most of the first version. This form says so, and so does the log.
 
 **Team:** the form asks how you made sure that the work shows **your own** ideas, understanding and creativity, and how you avoided relying on AI too much. Answer honestly, and with examples.
@@ -72,6 +72,7 @@ Facts you can use:
 - de Kleer, J., & Williams, B. C. (1987). Diagnosing multiple faults. _Artificial Intelligence, 32_(1), 97–130. https://doi.org/10.1016/0004-3702(87)90063-4
 - _Faultline101: Train troubleshooters, not parts-changers_. (2026). https://faultline101.com
 - _Faultpath: The answer only counts if you can show why_. (n.d.). Retrieved December 22, 2026, from https://faultpath.org
+- Open Repair Alliance. (2022). _DustUp: A quest for fault types_ [Data set]. CC BY-SA 4.0. Counted, not copied. https://github.com/openrepair/data/tree/master/quests/vacuums
 - Qualtech Systems. (2026). _TEAMS-RDS_. https://teamqsi.com
 - _Relay Response: CPR readiness for everyone_. (n.d.). Retrieved December 22, 2026, from https://relayresponse.com
 

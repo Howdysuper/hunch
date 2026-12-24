@@ -39,7 +39,10 @@ export default function Cases(): JSX.Element {
       <PracticeNext />
 
       <h2 className={s.title}>Ready to play</h2>
-      <p>The marks and minutes in these cases are estimates.</p>
+      <p>
+        The marks in the vacuum case come from 2,080 real repairs. The other marks, and all the
+        minutes, are estimates.
+      </p>
       <ul className={s.shelf}>
         {READY.map((r) => (
           <Manual key={r.id} ready={r} best={best.get(r.id)} />
@@ -106,6 +109,7 @@ const COVERS: Record<string, { cover: string; words: string }> = {
   laptop: { cover: '#bf3d17', words: '#fff' },
   robot: { cover: '#1c5c94', words: '#fff' },
   printer: { cover: '#7b2b3a', words: '#fff' },
+  vacuum: { cover: '#4a4f8c', words: '#fff' },
   program: { cover: '#14603f', words: '#fff' },
   greenhouse: { cover: '#a5cc86', words: '#10242c' },
 };

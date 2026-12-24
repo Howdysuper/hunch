@@ -72,7 +72,7 @@ One entry per choice that shaped the code.
 
 ## 14. The flat pictures are photos of the 3D parts
 
-- **Why:** one kit to change, and both views always agree. The foam, the parts and the eight covers are 57 pictures, and about 450 KB together. They load as they are needed.
+- **Why:** one kit to change, and both views always agree. The foam, the parts and the nine covers are 64 pictures, and about 500 KB together. They load as they are needed.
 - **Turned down:** drawing a second set of icons by hand.
 
 ## 15. Branches share a row
@@ -163,3 +163,16 @@ One entry per choice that shaped the code.
 - **What changed:** the coffee maker's best plan still starts with the clock light, but the meter tests after it are worth less. The builder asks "A good check clears: every part up to here, or only this part".
 - **Turned down:** working it out from the words of the check. A guess that is wrong would teach something false.
 - **Also changed:** the marks on a part were called "past failures" and "the repair log". Nobody kept a log. They are estimates, so now they say so.
+
+## 28. One case with real odds
+
+- **Before:** every mark in every case was our guess. The whole game is about using the odds, so a judge or a student can fairly ask where they come from.
+- **What we did:** the vacuum case. In 2022, volunteers sorted 3,165 vacuum repair notes from community repair events by the kind of fault. 2,080 of them fit a part in our case, and one mark is about 50 of those. The counts are in `data/`, with a script that counts them again.
+- **What is still a choice:** [data/README.md](../data/README.md) lists it. The biggest one is that blockages count with the hose. People who clear a clog at home are not in the data either.
+- **What the case taught us:** our first version had no check that could tell the circuit board from the motor. A test that looks for this stopped it. The power light is that check now.
+- **Turned down:** calling the minutes real too. The records do not say how long a repair took.
+
+## 29. An update never interrupts a round
+
+- **Before:** when a new version was ready, the page loaded again by itself, even in the middle of a round.
+- **What we did:** a new version swaps in only before the first tap or key. After that, it waits for the next visit.

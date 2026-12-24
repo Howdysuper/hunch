@@ -2,7 +2,7 @@
  * buildCase.ts
  * What it does: turns a drawing ("what feeds this part?") into a playable case.
  * Why it exists: nobody writes answers for Hunch. You say how a machine is connected, and
- * this file works out what each check would tell you. All eight ready cases use it too.
+ * this file works out what each check would tell you. All nine ready cases use it too.
  *
  * The one rule: a check on a part reads bad if that part, or anything feeding it, is broken.
  * Some checks see less. A meter that beeps on a cord says nothing about the outlet before it, so a
