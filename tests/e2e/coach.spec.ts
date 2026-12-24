@@ -77,3 +77,17 @@ for (const width of [1366, 390, 320]) {
     expect(violations.map((v) => `${v.id}: ${v.nodes[0]?.html}`)).toEqual([]);
   });
 }
+
+test('at laptop height, Wren never stands in front of a part', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 700 });
+  await page.goto('/#/play?demo=1');
+  const strip = page.getByRole('region', { name: 'Wren shows you how' });
+  await expect(strip).toContainText('Mhmm, let’s see');
+  await expect
+    .poll(async () => {
+      const edge = (await strip.boundingBox())?.y ?? 0;
+      const last = (await page.locator('[data-move]').last().boundingBox()) ?? { y: 0, height: 0 };
+      return last.y + last.height <= edge;
+    })
+    .toBe(true);
+});

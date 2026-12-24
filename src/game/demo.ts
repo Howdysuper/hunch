@@ -54,7 +54,7 @@ function resist(r: Round, S: number, solver: Solver): Beat[] {
   const only = prior / all < 0.5 ? 'only ' : '';
   return [
     {
-      say: `Ooh, ${name}: ${plural(prior, 'mark')}. More marks means it fails more often, and nothing here has more. My gut says: just fix it.`,
+      say: `Ooh, ${name}: ${plural(prior, 'mark')}. More marks mean it fails more often, and nothing here has more. My gut says: just fix it.`,
       mood: 'think',
       at: { kind: 'swap', i },
     },

@@ -63,8 +63,12 @@ export function Demo({ round, onShow, onAgain, onEnd }: DemoProps): JSX.Element 
   const beat = beats[at];
   const over = beats.length > 0 && at === beats.length - 1;
 
-  // On a small laptop her strip would hide the last row of parts.
-  useEffect(() => uncoverBench(strip.current), []);
+  // On a small laptop her strip would hide the last row of parts. Wait until she has something to
+  // say, because a new page first jumps to its top.
+  const ready = beats.length > 0;
+  useEffect(() => {
+    if (ready) uncoverBench(strip.current);
+  }, [ready]);
   useEffect(() => onShow(beat?.at), [beat, onShow]);
 
   // One thought: time to read it, then the press if there is one, then the next thought.
