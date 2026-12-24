@@ -181,7 +181,7 @@ function ResultsTable({ results }: { results: readonly ClassResult[] }): JSX.Ele
                 <th scope="row">{r.nickname}</th>
                 <td className="num">{r.score}</td>
                 <td className="num">
-                  {r.minutes} (perfect: {r.perfect})
+                  {r.minutes} (best plan: {r.perfect})
                 </td>
                 {r.habits.map((h, k) => (
                   <td key={HABIT_ORDER[k]} className="num">

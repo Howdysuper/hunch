@@ -6,7 +6,7 @@
  */
 import { useEffect, useState } from 'react';
 
-const ROUTES = ['play', 'cases', 'build', 'open', 'class', 'join', 'how'] as const;
+const ROUTES = ['play', 'cases', 'build', 'open', 'class', 'join', 'how', 'checkup'] as const;
 export type Route = (typeof ROUTES)[number];
 
 export interface Place {

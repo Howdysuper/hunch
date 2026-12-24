@@ -46,6 +46,8 @@ export interface BoardProps {
   onOpen?: () => void;
   /** Use the height of the window. The play screen does this. */
   tall?: boolean;
+  /** Always flat, for a machine that is on screen for a few seconds. */
+  flat?: boolean;
   /** Moves to point at in the review. */
   played?: Action | undefined;
   better?: Action | undefined;
@@ -92,7 +94,7 @@ function useIdle(): boolean {
 }
 
 export function Board(props: BoardProps): JSX.Element {
-  const { c, moment, onAct, onOpen, tall, played, better, shown, shownLabel = '' } = props;
+  const { c, moment, onAct, onOpen, tall, flat, played, better, shown, shownLabel = '' } = props;
   const [ref, size] = useSize<HTMLDivElement>();
   const slim = size.w < SLIM;
   const room = slim ? ROOM.slim : ROOM.wide;
@@ -125,7 +127,7 @@ export function Board(props: BoardProps): JSX.Element {
 
   const { wish, set } = useView();
   const idle = useIdle();
-  const wanted = idle && wish !== 'flat';
+  const wanted = idle && !flat && wish !== 'flat';
   const [ready, setReady] = useState(false);
   const bench = wanted && ready;
   const onReady = useCallback(

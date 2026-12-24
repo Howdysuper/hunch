@@ -171,7 +171,7 @@ test('the review can be dragged through time, up to the fixed machine', async ({
   const slider = page.getByRole('slider', { name: 'Drag to go back in time' });
   await slider.press('End');
   await expect(page.getByRole('heading', { name: 'Fixed', exact: true })).toBeVisible();
-  await expect(page.getByText('perfect play had already fixed it')).toBeVisible();
+  await expect(page.getByText('the best plan had already fixed it')).toBeVisible();
   await slider.press('Home');
   await expect(page.getByRole('heading', { name: /^Before move 1 of/ })).toBeVisible();
 });

@@ -141,6 +141,13 @@
   font-size: 0.9375rem;
   line-height: 1.4;
 }
+.words .rule {
+  color: #dbe6e8;
+}
+.rule strong {
+  color: var(--digit);
+  font-weight: 600;
+}
 .lanes {
   display: grid;
   gap: var(--s2);
@@ -226,6 +233,11 @@
   from {
     transform: scale(0);
   }
+}
+.then {
+  margin-left: auto;
+  color: #dbe6e8;
+  white-space: nowrap;
 }
 /* The finish: the shorter line is the faster way. */
 .finish {
@@ -313,6 +325,9 @@
   }
   .words p {
     font-size: var(--t-s);
+  }
+  .words .rule {
+    display: none; /* the machine matters more here, and the review says it again */
   }
   .lanes {
     grid-row: auto;

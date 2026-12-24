@@ -7,6 +7,7 @@
 import Dexie, { type EntityTable } from 'dexie';
 import type { Drawing } from '../builder/buildCase';
 import type { Habit } from '../engine/types';
+import type { Checkup } from '../game/checkup';
 import type { HabitMove } from '../game/habits';
 import type { ClassResult } from './classCodes';
 
@@ -41,6 +42,7 @@ class HunchDb extends Dexie {
   rounds!: EntityTable<SavedRound, 'id'>;
   classes!: EntityTable<SavedClass, 'code'>;
   results!: EntityTable<ClassResult, 'id'>;
+  checkups!: EntityTable<Checkup, 'id'>;
 
   constructor() {
     super('hunch');
@@ -50,6 +52,8 @@ class HunchDb extends Dexie {
       classes: 'code, madeAt',
       results: 'id, code, at',
     });
+    // Version 2 only adds a table, so everything saved by version 1 stays as it was.
+    this.version(2).stores({ checkups: 'id, at' });
   }
 }
 

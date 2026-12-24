@@ -66,8 +66,9 @@ export function biggest(habits: Record<Habit, number>): Habit | null {
 }
 
 /**
- * Your time against perfect play on this fault, split into choices and luck. The two add up to
- * the gap: the choices are the lost minutes, and luck is everything they do not explain.
+ * Your time against the best plan on this fault, split into choices and luck. The two add up to
+ * the gap: the choices are the lost minutes, and luck is everything they do not explain. The best
+ * plan is the fastest on average, so with luck you can beat it.
  */
 export function whereTimeWent(r: Review): string {
   const gap = r.yourMinutes - r.perfectMinutes;
@@ -76,14 +77,14 @@ export function whereTimeWent(r: Review): string {
   const luck = Math.round((gap - lost) * 10) / 10;
   const against =
     gap === 0
-      ? 'the same time as perfect play'
-      : `${minutes(Math.abs(gap))} ${gap > 0 ? 'more' : 'less'} than perfect play`;
-  if (lost === 0 && luck === 0) return 'You took the same time as perfect play.';
+      ? 'the same time as the best plan'
+      : `${minutes(Math.abs(gap))} ${gap > 0 ? 'more' : 'less'} than the best plan`;
+  if (lost === 0 && luck === 0) return 'You took the same time as the best plan.';
   if (lost === 0) return `You took ${against}, and that was all luck. Your choices lost nothing.`;
   if (luck === 0) return `You took ${against}, and all of it came from your choices.`;
   if (luck > 0)
-    return `You took ${against}. Your choices cost ${minutes(lost)} of that. The other ${minutes(luck)} was bad luck: where the fault happened to be.`;
-  return `You took ${against}. Your choices cost ${minutes(lost)}, but good luck gave ${minutes(-luck)} back.`;
+    return `You took ${against}. Your choices cost ${minutes(lost)} of that. The other ${minutes(luck)} was luck: with this fault, the best plan happened to get there sooner than it usually does.`;
+  return `You took ${against}, thanks to luck: the fault was in a good place for your moves. On most days, choices like yours cost ${minutes(lost)} more than the best plan.`;
 }
 
 /** Grade a whole round. `opening` moves were made for the learner and are not graded. */

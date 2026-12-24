@@ -88,6 +88,40 @@
 .screen dd > :first-child {
   font-size: 1.625rem;
 }
+/* The verdict on the last move. It is a button once there is something to explain. */
+.last {
+  min-width: 7.75rem; /* room for the longest verdict, so nothing beside it moves */
+}
+.screen .verdict {
+  padding: 0;
+  color: #a9bcc0;
+  font: inherit;
+  font-size: var(--t-m);
+  line-height: 1.625rem;
+  white-space: nowrap;
+  background: none;
+  border: 0;
+}
+.screen button.verdict {
+  color: #ffb199;
+  font-weight: 600;
+  cursor: pointer;
+}
+.screen button.verdict[data-best='true'] {
+  color: #8df0c0;
+}
+.screen button.verdict > :last-child {
+  font-weight: 400;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.screen button.verdict:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.screen button.verdict:disabled > :last-child {
+  visibility: hidden;
+}
 .meter[data-fixed='true'] .screen {
   background: #0b3a29;
 }
@@ -160,12 +194,11 @@
     font-size: var(--t-s);
   }
   .screen dl {
+    gap: var(--s3);
     justify-content: space-between;
   }
-  .screen dl > div {
-    display: flex;
-    gap: var(--s2);
-    align-items: center;
+  .last {
+    min-width: 0;
   }
   .screen dd > :first-child {
     font-size: 1.25rem;

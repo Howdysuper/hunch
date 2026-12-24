@@ -54,7 +54,18 @@ describe('buildCase', () => {
     expect(s.V(c.start)).toBeCloseTo(16.36, 2);
     const best = s.best(c.start);
     expect(best.kind).toBe('test');
-    expect(c.tests[best.i]?.name).toBe('Check Clock light');
+    expect(c.tests[best.i]?.name).toBe('Does it work as far as the clock light?');
+  });
+
+  it('leaves out a check that could only read one way', () => {
+    // The hot plate is what does not work, so checking it would cost time and say nothing.
+    const d = { ...coffee, parts: coffee.parts.map((p) => ({ ...p, checkMin: p.checkMin ?? 5 })) };
+    const c = buildCase(d);
+    expect(c.tests.map((t) => t.name).join()).not.toContain('hot plate');
+    for (const t of c.tests) {
+      expect(c.start & t.failMask).not.toBe(0);
+      expect(c.start & ~t.failMask).not.toBe(0);
+    }
   });
 
   it('adds the safety line for wall power', () => {

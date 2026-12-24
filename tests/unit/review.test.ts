@@ -58,18 +58,18 @@ describe('the example game in Section 6', () => {
   });
 });
 
-describe('your time against perfect play', () => {
+describe('your time against the best plan', () => {
   it('splits the gap into choices and luck, and the two add up', () => {
     const r = reviewRound(robot, 4, [swap(0), t(0), t(3), swap(5), t(4), swap(4)]);
     expect(whereTimeWent(r)).toBe(
-      'You took 22 min more than perfect play. Your choices cost 17.4 min of that. The other 4.6 min was bad luck: where the fault happened to be.',
+      'You took 22 min more than the best plan. Your choices cost 17.4 min of that. The other 4.6 min was luck: with this fault, the best plan happened to get there sooner than it usually does.',
     );
   });
 
   it('says when luck helped, and when there is nothing to explain', () => {
-    expect(whereTimeWent(reviewRound(robot, 0, [swap(0)]))).toContain('good luck gave');
+    expect(whereTimeWent(reviewRound(robot, 0, [swap(0)]))).toContain('thanks to luck');
     const perfect = reviewRound(robot, 4, reviewRound(robot, 4, [swap(4)]).perfect);
-    expect(whereTimeWent(perfect)).toBe('You took the same time as perfect play.');
+    expect(whereTimeWent(perfect)).toBe('You took the same time as the best plan.');
   });
 });
 

@@ -38,7 +38,7 @@ test('builds, plays and reviews a case with no network', async ({ page, context 
   await page.getByLabel(/^Type the parts in order/).fill('Tank > Pump > Hose');
   await page.getByRole('button', { name: 'Draw it' }).click();
   await page.getByRole('button', { name: 'Play it' }).click();
-  await page.getByRole('button', { name: /^Check Pump/ }).click();
+  await page.getByRole('button', { name: /as far as the pump/ }).click();
   await expect(page.getByRole('status').first()).toContainText('3 suspects became');
 });
 

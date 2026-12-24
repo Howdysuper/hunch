@@ -32,7 +32,7 @@ test('the example game from the brief, with the mouse', async ({ page }) => {
 
   await page.getByRole('button', { name: 'See how you did' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-    'Fixed in 29 min. Perfect play takes 7 min.',
+    'Fixed in 29 min. The best plan takes 7 min.',
   );
   await expect(page.getByText('39', { exact: true })).toBeVisible();
   // It opens on the most expensive move, and shows the better one on the diagram.
@@ -73,7 +73,7 @@ test('a perfect game with only the keyboard', async ({ page }) => {
   await expect(status(page)).toContainText('Fixed. It was: Motor cable.');
   await expect(page.getByRole('button', { name: 'See how you did' })).toBeFocused();
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Perfect play');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Every move was the best one');
 });
 
 test('the list view plays the same game', async ({ page }) => {

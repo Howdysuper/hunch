@@ -6,7 +6,7 @@ test('five typed parts become a playable, graded case', async ({ page, context }
   await page.getByLabel(/^Type the parts in order/).fill('Outlet > Cord > Switch > Motor > Blade');
   await page.getByRole('button', { name: 'Draw it' }).click();
   await expect(page.getByRole('group', { name: 'Diagram: Blade is not working' })).toBeVisible();
-  await expect(page.getByText(/5 suspects\. Perfect play is \d+% faster/)).toBeVisible();
+  await expect(page.getByText(/5 suspects\. The best plan is \d+% faster/)).toBeVisible();
   await page.getByRole('button', { name: 'Show the best first move' }).click();
   await expect(page.locator('[data-pin="Best first move"]')).toBeVisible();
 
@@ -21,7 +21,7 @@ test('five typed parts become a playable, graded case', async ({ page, context }
   await friend.goto(link);
   await expect(friend.getByRole('heading', { name: 'Blade is not working' })).toBeVisible();
   await friend.getByRole('button', { name: 'Play it' }).click();
-  await friend.getByRole('button', { name: /^Check Switch/ }).click();
+  await friend.getByRole('button', { name: /as far as the switch/ }).click();
   await expect(friend.getByRole('status').first()).toContainText('5 suspects became');
 });
 

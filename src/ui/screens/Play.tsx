@@ -9,11 +9,13 @@ import { buildCase } from '../../builder/buildCase';
 import { db } from '../../data/db';
 import { count } from '../../engine/solver';
 import type { Action, Case } from '../../engine/types';
+import type { Coaching } from '../../game/coach';
 import { startDemo } from '../../game/demo';
 import { meaning } from '../../game/meaning';
 import { totalMinutes } from '../../game/review';
 import { describeLast, momentOf, type Round } from '../../game/round';
 import { startLesson, startReady } from '../../game/sources';
+import { minutes } from '../../game/words';
 import { Board } from '../board/Board';
 import { ListView } from '../board/ListView';
 import { Digits } from '../parts/Digits';
@@ -102,6 +104,27 @@ function CoachButton(): JSX.Element {
   );
 }
 
+interface VerdictProps {
+  about: Coaching | null;
+  open: boolean;
+  onOpen: () => void;
+}
+
+/** How the last move did, in two words. It stays when Wren steps aside, and brings her back. */
+function Verdict({ about, open, onOpen }: VerdictProps): JSX.Element {
+  if (!about) return <span className={s.verdict}>none yet</span>;
+  const best = about.better === null;
+  return (
+    <button type="button" className={s.verdict} data-best={best} disabled={open} onClick={onOpen}>
+      {best ? 'Best' : `+${minutes(about.lost)}`}
+      <span className="hidden">
+        {best ? ' move there was.' : ' slower than the best move.'}
+      </span>{' '}
+      <span>Why?</span>
+    </button>
+  );
+}
+
 interface PlayRoundProps {
   round: Round;
   /** Open the welcome sheet for someone who has not seen it. */
@@ -119,7 +142,8 @@ export function PlayRound({ round, welcome = false }: PlayRoundProps): JSX.Eleme
   const [shown, setShown] = useState<Action>();
   const isClass = round.source.kind === 'class';
   // In class, everyone plays the same round for a result, so nobody gets help.
-  const [about, closeCoach] = useCoach(round, coach && !isClass && !round.demo);
+  const coached = coach && !isClass && !round.demo;
+  const { about, open, close: closeCoach, reopen } = useCoach(round, coached);
   /** After the demo: the same machine, with a new fault. */
   const yourTurn = useCallback(() => {
     if (params.has('demo')) go('play', { case: 'robot' });
@@ -162,7 +186,7 @@ export function PlayRound({ round, welcome = false }: PlayRoundProps): JSX.Eleme
         )}
       </header>
 
-      <div className={s.meter} data-fixed={moment.fixed}>
+      <div className={s.meter} data-meter data-fixed={moment.fixed}>
         <div className={s.screen}>
           <div className={s.says} role={round.demo ? undefined : 'status'}>
             <p>{watching ? 'Watch Wren find the fault.' : describeLast(round)}</p>
@@ -183,6 +207,14 @@ export function PlayRound({ round, welcome = false }: PlayRoundProps): JSX.Eleme
                 <Digits value={count(moment.S)} /> of {count(round.c.start)}
               </dd>
             </div>
+            {coached && (
+              <div className={s.last}>
+                <dt>Last move</dt>
+                <dd>
+                  <Verdict about={about} open={open} onOpen={reopen} />
+                </dd>
+              </div>
+            )}
           </dl>
         </div>
         {moment.fixed && !round.demo && (
@@ -205,7 +237,7 @@ export function PlayRound({ round, welcome = false }: PlayRoundProps): JSX.Eleme
           onAct={act}
           onOpen={closeCoach}
           tall
-          shown={round.demo ? shown : moment.fixed ? undefined : about?.better?.action}
+          shown={round.demo ? shown : open && !moment.fixed ? about?.better?.action : undefined}
           shownLabel={round.demo ? '' : 'This was faster'}
         />
       </section>
@@ -237,7 +269,7 @@ export function PlayRound({ round, welcome = false }: PlayRoundProps): JSX.Eleme
       </footer>
       {round.demo && <Demo round={round} onShow={setShown} onAgain={watch} onEnd={yourTurn} />}
       <div aria-live="polite">
-        {about && (
+        {about && open && (
           <Coach key={round.moves.length} about={about} fixed={moment.fixed} onClose={closeCoach} />
         )}
       </div>

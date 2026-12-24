@@ -32,7 +32,7 @@ test('"Show me how": Wren thinks out loud and presses the real buttons', async (
     '“Does the motor shaft spin?”',
     '“Shaft still.”',
     'That is an 80% chance.',
-    'So now I fix it.',
+    'so now I fix it.',
     'Yes! It was Motor cable. Fixed in 7 min.',
     '2 min of checking, and I only replaced one part.',
   ]) {

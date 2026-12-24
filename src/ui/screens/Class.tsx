@@ -34,6 +34,10 @@ export default function Class({ params }: { params: URLSearchParams }): JSX.Elem
         you see which habit the class needs.
       </p>
       <NewClass />
+      <p>
+        Want to know if it works? <a href={linkTo('checkup')}>The checkup</a> compares each student
+        before and after practice, on machines they have never seen.
+      </p>
       {classes && classes.length > 0 && (
         <>
           <h2>Your classes</h2>

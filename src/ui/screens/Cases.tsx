@@ -33,7 +33,8 @@ export default function Cases(): JSX.Element {
       <h1>Cases</h1>
       <p className={ui.lead}>
         Each case is a machine with one hidden fault. New here?{' '}
-        <a href={linkTo('play', { guide: '1' })}>Play the first one with help</a>, then go in order.
+        <a href={linkTo('play', { demo: '1' })}>Watch Wren solve one</a>, then go in order. To see
+        if practice helps you, <a href={linkTo('checkup')}>take the checkup</a> first.
       </p>
       <PracticeNext />
 

@@ -41,7 +41,7 @@ export function CaseCoach({ c, study, showBest, onShowBest }: CaseCoachProps): J
     <section className={s.coach} aria-label="How this case plays">
       <p>
         <strong>
-          {count(c.start)} suspects. Perfect play is {percent(study.headroom)} faster than checking
+          {count(c.start)} suspects. The best plan is {percent(study.headroom)} faster than checking
           in order
         </strong>{' '}
         (<span className="num">{minutes(study.value)}</span> on average, against{' '}

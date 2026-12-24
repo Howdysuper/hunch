@@ -28,8 +28,16 @@ const FACE: Record<Grade, Mood> = {
 /** Time to watch the parts being crossed off first. */
 const LET_THEM_LOOK = 900;
 
-/** What the coach says about the last move, or null while there is nothing to say. */
-export function useCoach(round: Round, on: boolean): [Coaching | null, () => void] {
+export interface CoachState {
+  /** What she says about the last move, or null while there is nothing to say. */
+  about: Coaching | null;
+  /** Is her strip open? If not, the verdict is still on the meter, and pressing it opens this. */
+  open: boolean;
+  close: () => void;
+  reopen: () => void;
+}
+
+export function useCoach(round: Round, on: boolean): CoachState {
   const [said, setSaid] = useState<{ round: Round; about: Coaching } | null>(null);
   /** The round in which the player waved her away. She may not even have spoken yet. */
   const [quiet, setQuiet] = useState<Round | null>(null);
@@ -51,7 +59,9 @@ export function useCoach(round: Round, on: boolean): [Coaching | null, () => voi
   }, [round, on]);
   // A new move makes a new round, so an old answer is never shown.
   const close = useCallback(() => setQuiet(round), [round]);
-  return [on && said?.round === round && quiet !== round ? said.about : null, close];
+  const reopen = useCallback(() => setQuiet(null), []);
+  const about = on && said?.round === round ? said.about : null;
+  return { about, open: about !== null && quiet !== round, close, reopen };
 }
 
 interface CoachProps {
@@ -61,7 +71,7 @@ interface CoachProps {
 }
 
 export function Coach({ about, fixed, onClose }: CoachProps): JSX.Element {
-  const { grade, title, why, yours, better, lost } = about;
+  const { grade, title, why, rule, yours, better, lost } = about;
   const wren = useRef<SVGSVGElement>(null);
   const strip = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -92,11 +102,16 @@ export function Coach({ about, fixed, onClose }: CoachProps): JSX.Element {
         <div className={s.words}>
           <h2>{title}</h2>
           <p>{why}</p>
+          {rule && (
+            <p className={s.rule}>
+              <strong>On any machine:</strong> {rule}
+            </p>
+          )}
         </div>
         <div className={s.lanes}>
           <p className={s.key}>
             How it could turn out. Each <i aria-hidden="true" /> <span className="hidden">dot</span>{' '}
-            is a suspect left.
+            is a suspect left, then the average minutes still to go.
           </p>
           <LaneRow lane={yours} label="Yours" slowest={yours.total} />
           {better && <LaneRow lane={better} label="Faster" slowest={yours.total} saves={lost} />}
@@ -147,7 +162,7 @@ function LaneRow({ lane, label, slowest, saves }: LaneRowProps): JSX.Element {
 
 /** "33%" and a check mark, or "67%" and one dot for each suspect that would be left. */
 function Leaves({ outcome, percent }: { outcome: Outcome; percent: number }): JSX.Element {
-  const { when, left } = outcome;
+  const { when, left, then } = outcome;
   const words =
     when === 'fixed'
       ? 'fixed'
@@ -157,7 +172,7 @@ function Leaves({ outcome, percent }: { outcome: Outcome; percent: number }): JS
   return (
     <>
       <span className="num">{percent}%</span>
-      <span className="hidden">chance: {words}</span>
+      <span className="hidden">chance: {words}</span>{' '}
       <span className={s.dots} aria-hidden="true">
         {when === 'fixed' ? (
           <b>fixed</b>
@@ -167,6 +182,7 @@ function Leaves({ outcome, percent }: { outcome: Outcome; percent: number }): JS
           ))
         )}
       </span>
+      {when !== 'fixed' && <span className={`${s.then} num`}>then {minutes(then)}</span>}
     </>
   );
 }

@@ -78,7 +78,7 @@ export default function Build({ params }: { params: URLSearchParams }): JSX.Elem
     <main id="main" className={ui.page}>
       <h1>Build a machine</h1>
       <p className={ui.lead}>
-        Say how it is connected. Hunch works out every check and perfect play by itself.
+        Say how it is connected. Hunch works out every answer and the best plan by itself.
       </p>
 
       <form

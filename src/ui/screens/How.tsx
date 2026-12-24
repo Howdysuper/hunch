@@ -40,8 +40,8 @@ export default function How(): JSX.Element {
         <p>Every machine hides one broken part. Find it and fix it in the fewest minutes.</p>
         <Steps />
         <p>
-          <a className={`${ui.button} ${ui.main}`} href={linkTo('play', { guide: '1' })}>
-            Show me on the flashlight
+          <a className={`${ui.button} ${ui.main}`} href={linkTo('play', { demo: '1' })}>
+            Watch Wren do one
           </a>
         </p>
       </section>
@@ -63,8 +63,8 @@ export default function How(): JSX.Element {
       <section>
         <h3>2. Every list has a value</h3>
         <p>
-          The value is the average minutes left with perfect play. To find it, try every move and
-          keep the cheapest:
+          The value is the average minutes left if every move is the best one. To find it, try every
+          move and keep the cheapest:
         </p>
         <pre tabIndex={0}>
           {`a check   = its minutes

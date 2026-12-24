@@ -1,0 +1,32 @@
+/* checkup.module.css */
+.plan {
+  display: grid;
+  gap: var(--s2);
+  padding-left: 1.5em;
+  font-size: var(--t-l);
+}
+.title:focus {
+  outline: none; /* the page moved the focus here; nobody tabbed to it */
+}
+.moves tbody th {
+  min-width: 14rem;
+  font-weight: 500;
+}
+.moves td {
+  min-width: 11rem;
+  white-space: normal;
+}
+.moves td > * {
+  display: block;
+}
+.moves td strong {
+  color: var(--suspect-ink);
+}
+.moves td[data-best='true'] strong {
+  color: var(--good);
+}
+.everyone {
+  padding-top: var(--s5);
+  margin-top: var(--s4);
+  border-top: 1.5px solid var(--ink);
+}

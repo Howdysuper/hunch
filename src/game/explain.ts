@@ -66,7 +66,7 @@ function whyBest(p: Position): string {
   const bad = count(S & (c.tests[action.i]?.failMask ?? 0));
   const good = count(S) - bad;
   const left = bad === good ? `${bad}` : `${Math.min(bad, good)} or ${Math.max(bad, good)}`;
-  return `Whatever it read, it would leave ${left} of ${count(S)} suspects. Nothing else here is faster on average.`;
+  return `Good or bad, it leaves only ${left} of the ${count(S)} suspects. Nothing else here is faster on average.`;
 }
 
 function whyAlreadyKnown({ c, S, action }: Position): string {

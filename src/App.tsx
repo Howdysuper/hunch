@@ -15,6 +15,7 @@ const Open = lazy(() => import('./ui/screens/Open'));
 const Class = lazy(() => import('./ui/screens/Class'));
 const Join = lazy(() => import('./ui/screens/Join'));
 const How = lazy(() => import('./ui/screens/How'));
+const Checkup = lazy(() => import('./ui/screens/Checkup'));
 
 const SCREENS = {
   play: Play,
@@ -24,6 +25,7 @@ const SCREENS = {
   class: Class,
   join: Join,
   how: How,
+  checkup: Checkup,
 };
 
 const LINKS: { route: Route; label: string }[] = [

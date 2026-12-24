@@ -127,7 +127,7 @@ function beforeRepair(r: Round, S: number, solver: Solver, at: Action): Beat[] {
       at,
     },
     {
-      say: `It takes ${minutes(timeOf(r.c, at))}, and no check here is faster than just trying it. So now I fix it.`,
+      say: `Replacing it takes ${minutes(timeOf(r.c, at))}. On average that beats checking first, so now I fix it.`,
       mood: 'idea',
       at,
       press: true,

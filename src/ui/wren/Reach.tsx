@@ -22,10 +22,19 @@ const TOP = 150;
 /** Air between a button and the edge of Wren's strip. */
 const AIR = 28;
 
-/** Slide the page just far enough to see something above Wren's strip. */
+/** The yellow meter sticks to the top of the window. Everything above it can slide away. */
+const meterTop = (): number =>
+  (document.querySelector('[data-meter]')?.getBoundingClientRect().top ?? 0) + scrollY;
+
+/**
+ * Slide the page just far enough to see something above Wren's strip. If the title has to go, it
+ * goes completely, because half a title looks like a mistake.
+ */
 function uncover(box: { top: number; bottom: number }, strip: HTMLElement): void {
   const under = box.bottom + AIR - (innerHeight - strip.offsetHeight);
-  const by = under > 0 ? under : Math.min(0, box.top - TOP);
+  let by = under > 0 ? under : Math.min(0, box.top - TOP);
+  const clear = meterTop() - scrollY;
+  if (by > 0 && by < clear && box.top - clear > TOP - meterTop()) by = clear;
   if (!by) return;
   // Near the end of the page there may be nothing left to scroll, so make some room.
   const page = document.documentElement;

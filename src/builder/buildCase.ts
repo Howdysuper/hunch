@@ -5,6 +5,8 @@
  * this file works out what each check would tell you. All eight ready cases use it too.
  *
  * The one rule: a check on a part reads bad if that part, or anything feeding it, is broken.
+ * So a check on the part that is not working could only read bad. It is left out, because nobody
+ * should pay minutes for an answer they already have.
  */
 import type { Case, Part, Test } from '../engine/types';
 import { lookFor, type Look } from './lookFor';
@@ -18,7 +20,7 @@ export interface DrawnPart {
   swapMin: number;
   /** Minutes to check it, or null if it cannot be checked. */
   checkMin: number | null;
-  /** Optional wording. Without it the check is called "Check <name>". */
+  /** Optional wording. Without it the check asks if the machine works as far as this part. */
   check?: string;
   good?: string;
   bad?: string;
@@ -68,6 +70,10 @@ function upstream(d: Drawing, at: Map<string, number>, i: number): number {
   return mask;
 }
 
+/** "Battery" reads better as "the battery" inside a question, but "USB cable" stays as it is. */
+const inSentence = (name: string): string =>
+  /^[A-Z][a-z]+(\s|$)/.test(name) ? name.charAt(0).toLowerCase() + name.slice(1) : name;
+
 /** Build the playable case. */
 export function buildCase(d: Drawing, id = 'custom'): Machine {
   const at = new Map(d.parts.map((p, i) => [p.name, i]));
@@ -78,30 +84,33 @@ export function buildCase(d: Drawing, id = 'custom'): Machine {
     fedBy: p.fedBy === null ? null : (at.get(p.fedBy) ?? null),
     ...(p.fix ? { fix: p.fix } : {}),
   }));
+  const dead = at.get(d.deadPart) ?? 0;
+  const start = upstream(d, at, dead);
   const tests: Test[] = d.parts.flatMap((p, i) =>
     p.checkMin === null
       ? []
       : [
           {
-            name: p.check ?? `Check ${p.name}`,
+            name: p.check ?? `Does it work as far as the ${inSentence(p.name)}?`,
             min: p.checkMin,
             failMask: upstream(d, at, i),
             at: i,
-            good: p.good ?? 'Working',
-            bad: p.bad ?? 'Not working',
+            good: p.good ?? 'Yes',
+            bad: p.bad ?? 'No',
           },
         ],
   );
-  const dead = at.get(d.deadPart) ?? 0;
+  const couldReadBothWays = (t: Test): boolean =>
+    (start & t.failMask) !== 0 && (start & ~t.failMask) !== 0;
   return {
     id,
     title: d.title,
     story: d.story,
     ...(d.wallPower ? { safety: SAFETY_LINE } : {}),
     parts,
-    tests,
+    tests: tests.filter(couldReadBothWays),
     dead,
-    start: upstream(d, at, dead),
+    start,
     source: d.source,
     looks: d.parts.map((p) => p.look ?? lookFor(p.name)),
   };

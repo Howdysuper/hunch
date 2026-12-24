@@ -1,6 +1,6 @@
 /**
  * Review.tsx
- * What it does: shows what each move cost, why, and what perfect play would have done.
+ * What it does: shows what each move cost, why, and what the best plan would have done.
  * Why it exists: this is where the learning happens. It opens on the most expensive move, and
  * the diagram goes back to that moment so you can see what you knew at the time.
  */
@@ -25,12 +25,12 @@ import ui from '../parts/ui.module.css';
 import { AfterReview, NextStep } from './AfterReview';
 import s from './review.module.css';
 
-/** Kind words for each grade. "You already knew this" is said in the reason. */
+/** Plain words for each grade. "You already knew this" is said in the reason. */
 const GRADE_WORDS: Record<Grade, string> = {
   best: 'Best',
   good: 'Good',
-  slip: 'Slip',
-  miss: 'Miss',
+  slip: 'Slower',
+  miss: 'Much slower',
   wasted: 'Wasted',
 };
 
@@ -89,7 +89,7 @@ export function Review({ round, review }: ReviewProps): JSX.Element {
           <strong>
             <Digits value={review.score} least={3} />
           </strong>
-          <span>decision score out of 100. It grades your choices, not your luck.</span>
+          <span>out of 100 for your choices. Luck does not count.</span>
         </p>
       </header>
 
@@ -101,7 +101,7 @@ export function Review({ round, review }: ReviewProps): JSX.Element {
         span={span}
         rows={[
           { label: 'You', blocks: yours },
-          { label: 'Perfect play for this fault', blocks: perfect },
+          { label: 'The best plan, same fault', blocks: perfect },
         ]}
       />
 
@@ -118,7 +118,8 @@ export function Review({ round, review }: ReviewProps): JSX.Element {
       </label>
 
       <p className={s.perfect}>
-        Perfect play is the fastest move on average at every step, without knowing the answer. Here:{' '}
+        The best plan makes the fastest move on average at every step. It does not know the answer,
+        so a lucky guess can beat it. Here:{' '}
         {review.perfect.map((a) => moveName(c, a)).join(', then ')}.
       </p>
 
@@ -190,8 +191,8 @@ function Ghost({ round, review, time, left }: GhostProps): JSX.Element {
     return momentOf({ ...round, moves: made }, made.length);
   }, [round, review, time]);
   const theirs = moment.fixed
-    ? 'perfect play had already fixed it'
-    : `perfect play was down to ${plural(count(moment.S), 'suspect')}`;
+    ? 'the best plan had already fixed it'
+    : `the best plan was down to ${plural(count(moment.S), 'suspect')}`;
   return (
     <figure className={s.ghost}>
       <MiniDiagram c={round.c} moment={moment} />
@@ -205,8 +206,11 @@ function Ghost({ round, review, time, left }: GhostProps): JSX.Element {
 
 /** Say what matters most first. */
 function headline(r: ReviewData): string {
-  if (r.totalLost < 1e-6) return 'Perfect play';
-  return `Fixed in ${minutes(r.yourMinutes)}. Perfect play takes ${minutes(r.perfectMinutes)}.`;
+  if (r.totalLost < 1e-6) return 'Every move was the best one';
+  const fixed = `Fixed in ${minutes(r.yourMinutes)}.`;
+  if (r.yourMinutes < r.perfectMinutes)
+    return `${fixed} Lucky: the best plan takes ${minutes(r.perfectMinutes)}.`;
+  return `${fixed} The best plan takes ${minutes(r.perfectMinutes)}.`;
 }
 
 interface MoveRowProps {
