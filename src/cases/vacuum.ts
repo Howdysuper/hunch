@@ -79,6 +79,7 @@ export const vacuum: Drawing = {
     },
     {
       name: 'Hose',
+      look: 'duct', // a wide hose for air, not a garden hose
       fedBy: 'Dust bag',
       howOften: 7,
       swapMin: 8,

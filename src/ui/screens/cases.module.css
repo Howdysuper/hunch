@@ -5,7 +5,7 @@
 }
 .shelf {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
   gap: var(--s6) var(--s5);
   margin-top: var(--s4);
   list-style: none;
@@ -59,8 +59,8 @@
   transform: perspective(60rem) rotateY(-4deg);
 }
 .book h3 {
-  font-size: 1.9375rem;
-  line-height: 0.98;
+  font-size: 1.5625rem;
+  line-height: 1;
 }
 .book img {
   align-self: center;

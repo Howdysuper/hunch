@@ -40,6 +40,7 @@ const NAMES: [string, Look][] = [
   ['Air filter', 'filter'],
   ['Dust bag', 'bag'],
   ['Brush head', 'brush'],
+  ['Air duct', 'duct'],
   ['Soil sensor', 'sensor'],
   ['Thermostat', 'sensor'],
   ['Thermal fuse', 'fuse'],

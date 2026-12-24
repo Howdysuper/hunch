@@ -26,6 +26,7 @@ export const LOOKS = [
   'filter',
   'bag',
   'brush',
+  'duct',
   'sensor',
   'fuse',
   'outlet',
@@ -58,6 +59,7 @@ const WORDS: Record<Look, string> = {
   filter: 'filter strainer sieve',
   bag: 'bag dustbag sack',
   brush: 'brush broom mop',
+  duct: 'duct vent snorkel', // a wide hose for air
   sensor: 'sensor probe meter thermostat detector antenna',
   fuse: 'fuse breaker',
   outlet: 'outlet socket plug wall',

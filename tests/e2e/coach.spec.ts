@@ -91,3 +91,18 @@ test('at laptop height, Wren never stands in front of a part', async ({ page }) 
     })
     .toBe(true);
 });
+
+for (const width of [1366, 1280, 1100])
+  test(`on a screen ${width} wide, the words in the coach's bars never overlap`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 700 });
+    // Eight suspects, split 3 and 5: the most dots that a ready case can put in one bar.
+    await page.goto('/#/play?case=vacuum&round=1008');
+    await check(page, 'Is the power light on?').click();
+    await expect(coach(page)).toContainText('on average');
+    const spills = await coach(page)
+      .locator('ul')
+      .evaluateAll((bars) => bars.filter((b) => b.scrollWidth > b.clientWidth + 1).length);
+    expect(spills).toBe(0);
+  });

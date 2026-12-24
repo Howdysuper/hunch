@@ -1,6 +1,7 @@
 /**
  * kit/cleaning.ts
- * What it does: builds the parts of a vacuum cleaner: air filter, dust bag and brush head.
+ * What it does: builds the parts of a vacuum cleaner: air filter, dust bag, brush head and
+ * the wide hose for air.
  * Why it exists: the vacuum case has the only marks that come from real repairs, so its parts
  * should look like the ones people really took apart.
  *
@@ -8,15 +9,18 @@
  * wide, stands on y = 0, and has its middle at x = 0, z = 0. To change a part, change its numbers
  * and look at it.
  */
-import { bar, box, loop, put, rod, rounded, sheet, spinner, times } from '../shapes';
+import * as T from 'three';
+import { bar, box, loop, put, ring, rod, rounded, sheet, spinner, times } from '../shapes';
 import { HALF, type Recipes } from './details';
 
 /** Folds of paper in the filter. More folds would only look like a flat sheet from above. */
 const FOLDS = 18;
 /** Tufts of bristle along the roller. */
 const TUFTS = 14;
+/** Rings along the hose. They make it look like it can bend. */
+const HOSE_RINGS = 26;
 
-export const CLEANING: Recipes<'filter' | 'bag' | 'brush'> = {
+export const CLEANING: Recipes<'filter' | 'bag' | 'brush' | 'duct'> = {
   filter(g) {
     // The frame: two long sides, two short sides and a floor.
     for (const z of [-0.5, 0.5]) put(g, box(1.5, 0.34, 0.1, 0.03), 'blue', 0, 0.17, z);
@@ -44,6 +48,28 @@ export const CLEANING: Recipes<'filter' | 'bag' | 'brush'> = {
     put(g, sheet(rounded(0.78, 0.66, 0.06), 0.05).rotateX(-HALF), 'walnut', 0, 0.63);
     put(g, loop(0.2, 0.04), 'rubber', 0, 0.665);
     put(g, rod(0.18, 0.02), 'black', 0, 0.655);
+  },
+  duct(g) {
+    // The hose lies in an S, with a ring every few steps and a hard collar at each end.
+    const path = new T.CatmullRomCurve3(
+      [
+        [-0.72, 0.17, 0.4],
+        [-0.3, 0.17, 0.46],
+        [-0.12, 0.17, 0],
+        [0.12, 0.17, 0],
+        [0.3, 0.17, -0.46],
+        [0.72, 0.17, -0.4],
+      ].map((p) => new T.Vector3(...p)),
+    );
+    put(g, new T.TubeGeometry(path, 70, 0.14, 14), 'dark');
+    times(HOSE_RINGS, (k) => {
+      const at = (k + 0.5) / HOSE_RINGS;
+      const r = put(g, ring(0.145, 0.024), 'iron');
+      r.position.copy(path.getPointAt(at));
+      r.quaternion.setFromUnitVectors(new T.Vector3(0, 0, 1), path.getTangentAt(at));
+    });
+    put(g, bar(0.175, 0.2), 'red', -0.74, 0.17, 0.4);
+    put(g, bar(0.175, 0.2), 'red', 0.74, 0.17, -0.4);
   },
   brush(g) {
     // The wide flat head, a red bumper, and the neck that the wand clicks into.

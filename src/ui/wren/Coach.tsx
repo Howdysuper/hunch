@@ -182,7 +182,12 @@ function Leaves({ outcome, percent }: { outcome: Outcome; percent: number }): JS
           ))
         )}
       </span>
-      {when !== 'fixed' && <span className={`${s.then} num`}>then {minutes(then)}</span>}
+      {when !== 'fixed' && (
+        <span className={`${s.then} num`}>
+          <span className="hidden">then </span>
+          {minutes(then)}
+        </span>
+      )}
     </>
   );
 }

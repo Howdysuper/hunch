@@ -72,7 +72,7 @@ One entry per choice that shaped the code.
 
 ## 14. The flat pictures are photos of the 3D parts
 
-- **Why:** one kit to change, and both views always agree. The foam, the parts and the nine covers are 64 pictures, and about 500 KB together. They load as they are needed.
+- **Why:** one kit to change, and both views always agree. The foam, the parts and the nine covers are 66 pictures, and about 510 KB together. They load as they are needed.
 - **Turned down:** drawing a second set of icons by hand.
 
 ## 15. Branches share a row

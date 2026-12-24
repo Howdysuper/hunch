@@ -216,13 +216,13 @@
 }
 .dots {
   display: flex;
-  gap: 3px;
+  gap: 2px;
 }
 .dots i,
 .key i {
   display: inline-block;
-  width: 0.625rem;
-  height: 0.625rem;
+  width: 0.5625rem;
+  height: 0.5625rem;
   background: #ff7d52;
   border-radius: 50%;
 }
@@ -265,6 +265,11 @@
   font-weight: 600;
 }
 
+@media (max-width: 75em) {
+  .then {
+    display: none; /* no room, and the finish line beside the bar already gives the average */
+  }
+}
 @media (max-width: 64em) {
   .coach {
     grid-template-columns: 6rem minmax(0, 1fr) auto;
@@ -334,8 +339,5 @@
   }
   .lane {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .then {
-    display: none; /* the finish line under the bar already gives the average */
   }
 }

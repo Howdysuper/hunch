@@ -1,6 +1,6 @@
 /**
  * kit/index.ts
- * What it does: makes any of the 26 parts that a machine can be made of, and passes on the few
+ * What it does: makes any of the 27 parts that a machine can be made of, and passes on the few
  * small builders that other folders use.
  * Why it exists: someone can type a machine nobody has modeled, and it still gets real parts.
  *

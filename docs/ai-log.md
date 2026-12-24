@@ -193,7 +193,7 @@ Every AI-assisted change, written the same day: the tool, what was asked, what i
 
 **What it did.** It gave 85 out of 100 for Hunch, 78 for Pulse and 54 for Narrow. These are an AI's opinions, not a judge's scores. Its lowest row for Hunch was the AI reflection, because the team has not written its answers yet.
 
-**What it made.** The vacuum case, its three new parts, the whole vacuum on the bench, the script that counts the records, and a test that compares the marks with the counts.
+**What it made.** The vacuum case, its four new parts, the whole vacuum on the bench, the script that counts the records, and a test that compares the marks with the counts.
 
 **Data used.** DustUp, Open Repair Alliance, CC BY-SA 4.0. List it in the resources document.
 
