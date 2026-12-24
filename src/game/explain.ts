@@ -9,7 +9,7 @@
  */
 import type { Action, Case, Habit } from '../engine/types';
 import { count, has, type Solver } from '../engine/solver';
-import { minutes, percent } from './words';
+import { chanceOf, minutes, plural } from './words';
 
 export interface Explained {
   text: string;
@@ -17,7 +17,7 @@ export interface Explained {
   recommends: Action | null;
 }
 
-interface Position {
+export interface Position {
   c: Case;
   solver: Solver;
   S: number;
@@ -36,16 +36,16 @@ export function moveName(c: Case, a: Action): string {
   return part?.fix ?? `Replace ${part?.name ?? ''}`;
 }
 
-const timeOf = (c: Case, a: Action): number =>
+export const timeOf = (c: Case, a: Action): number =>
   (a.kind === 'test' ? c.tests[a.i]?.min : c.parts[a.i]?.swapMin) ?? 0;
 
-const chanceOf = ({ c, solver, S }: Position, i: number): number =>
+export const oddsFor = ({ c, solver, S }: Position, i: number): number =>
   has(S, i) ? (c.parts[i]?.prior ?? 0) / solver.weight(S) : 0;
 
-/** "33% chance (6 of the 18 marks left)": the number, and where it comes from. */
+/** "a 33% chance (6 of the 18 marks left)": the number, and where it comes from. */
 function oddsOf(p: Position, i: number): string {
   const marks = has(p.S, i) ? (p.c.parts[i]?.prior ?? 0) : 0;
-  return `${percent(chanceOf(p, i))} chance (${marks} of the ${p.solver.weight(p.S)} marks left)`;
+  return `${chanceOf(oddsFor(p, i))} (${marks} of the ${p.solver.weight(p.S)} marks left)`;
 }
 
 /** Do two checks sort these suspects into the same two groups? */
@@ -60,7 +60,7 @@ function whyBest(p: Position): string {
   const { c, S, action } = p;
   if (action.kind === 'swap') {
     if (count(S) === 1) return 'It was the only suspect left.';
-    const quick = `At ${minutes(timeOf(c, action))} and a ${oddsOf(p, action.i)}, fixing it beat any check here.`;
+    const quick = `At ${minutes(timeOf(c, action))} and ${oddsOf(p, action.i)}, fixing it beat any check here.`;
     return p.fixed ? quick : `${quick} It was not the fault this time, but it was the right call.`;
   }
   const bad = count(S & (c.tests[action.i]?.failMask ?? 0));
@@ -77,42 +77,72 @@ function whyAlreadyKnown({ c, S, action }: Position): string {
     : `You already knew this. Everything it covers was cleared, so ${time} told you nothing new.`;
 }
 
-/** The best move, its cost, and how much sooner it ends the job. */
-function better(p: Position): string {
-  const { c, best, lost } = p;
+/** The fewest suspects this check clears, whichever way it reads. */
+const surelyClears = ({ c, S }: Position, i: number): number => {
+  const bad = count(S & (c.tests[i]?.failMask ?? 0));
+  return Math.min(bad, count(S) - bad);
+};
+
+/** What the better move offers, in one sentence. */
+function offer(p: Position): string {
+  const { c, best } = p;
   const time = minutes(timeOf(c, best));
-  const sooner = `you finish ${minutes(lost)} sooner on average, counting the time it takes`;
-  if (best.kind === 'test') return `Start with ${moveName(c, best)} (${time}) and ${sooner}.`;
-  return `“${moveName(c, best)}” takes ${time} and has a ${oddsOf(p, best.i)}. Do it first and ${sooner}.`;
+  if (best.kind === 'swap')
+    return `“${moveName(c, best)}” takes ${time} and has ${oddsOf(p, best.i)}.`;
+  const sure = plural(surelyClears(p, best.i), 'part');
+  return `${moveName(c, best)} takes ${time} and clears at least ${sure}, good or bad.`;
 }
 
-function whyWeak(p: Position): string {
+/** Two checks: the difference is how many suspects can be left, or the minutes, or both. */
+function checkAgainstCheck({ c, S, action, best }: Position): string {
+  const most = (a: Action): number => {
+    const bad = count(S & (c.tests[a.i]?.failMask ?? 0));
+    return Math.max(bad, count(S) - bad);
+  };
+  const [yours, theirs] = [most(action), most(best)];
+  const [slow, quick] = [timeOf(c, action), timeOf(c, best)];
+  const name = moveName(c, best);
+  if (theirs < yours)
+    return `Yours could leave ${yours} suspects. ${name} never leaves more than ${theirs}, and it takes ${minutes(quick)}.`;
+  if (quick < slow)
+    return theirs === yours
+      ? `Both could leave ${yours} suspects, but yours takes ${minutes(slow)} and ${name} takes ${minutes(quick)}.`
+      : `Yours splits the suspects more evenly, but it takes ${minutes(slow)}. ${name} takes ${minutes(quick)}, and here speed wins.`;
+  return `${name} takes ${minutes(quick)} and leaves suspects that are quicker to sort out, once you count their marks and minutes.`;
+}
+
+/** Why your move was not as good as the best one. It names the better move and its minutes. */
+export function whyNot(p: Position): string {
   const { c, S, action, best } = p;
+  const time = minutes(timeOf(c, action));
   if (sameSplit(c, S, action, best))
-    return `It tells you the same thing as ${moveName(c, best)}, but takes ${minutes(timeOf(c, action))} instead of ${minutes(timeOf(c, best))}.`;
-  if (action.kind === 'test') return better(p);
+    return `It tells you the same thing as ${moveName(c, best)}, but takes ${time} instead of ${minutes(timeOf(c, best))}.`;
+  if (p.tag === 'already-knew') return `${whyAlreadyKnown(p)} ${offer(p)}`;
   const name = c.parts[action.i]?.name ?? '';
+  if (p.tag === 'ruled-out-part')
+    return `${name} was already cleared, so ${time} went to a part that works. ${offer(p)}`;
+  if (action.kind === 'test')
+    return best.kind === 'test'
+      ? checkAgainstCheck(p)
+      : `${offer(p)} At that price, trying it beats one more check.`;
   const odds = oddsOf(p, action.i);
-  // Better than even is a fair bet, not luck. It was still slower than checking first.
-  const right =
-    chanceOf(p, action.i) < 0.5
-      ? `Lucky! ${name} was the fault, but it had only a ${odds}.`
-      : `Right, and it had a ${odds}. It still was not the fastest move on average.`;
-  const start = p.fixed ? right : `${name} had a ${odds}.`;
-  return `${start} ${better(p)}`;
+  if (!p.fixed) return `${name} had ${odds}. A wrong guess clears 1 part for ${time}. ${offer(p)}`;
+  // Better than even is a fair bet, not luck. It was still slower on average.
+  const start =
+    oddsFor(p, action.i) < 0.5
+      ? `Lucky! ${name} was the fault, but it had only ${odds}.`
+      : `Right, and it had ${odds}. It still was not the fastest move on average.`;
+  return `${start} ${offer(p)}`;
 }
 
 /** The reason for one move. */
 export function explain(p: Position): Explained {
   if (p.tag === 'none') return { text: whyBest(p), recommends: null };
-  if (p.tag === 'already-knew') return { text: whyAlreadyKnown(p), recommends: null };
-  if (p.tag === 'ruled-out-part') {
-    const name = p.c.parts[p.action.i]?.name ?? '';
-    const time = minutes(timeOf(p.c, p.action));
-    return {
-      text: `${name} was already cleared, so ${time} went to a part that was working.`,
-      recommends: null,
-    };
-  }
-  return { text: whyWeak(p), recommends: p.best };
+  // Two checks that tell you the same thing: the minutes are already in the sentence.
+  const same = sameSplit(p.c, p.S, p.action, p.best);
+  const sooner = same ? '' : ` That way you finish ${minutes(p.lost)} sooner on average.`;
+  return {
+    text: `${whyNot(p)}${sooner}`,
+    recommends: p.best,
+  };
 }

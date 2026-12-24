@@ -22,7 +22,7 @@ We used Claude (Opus 5.6, in Claude Code). It wrote most of the first version of
 3. **Its first flashlight case taught nothing.** Checking in order was already perfect play. A test that compares the two showed this, and the numbers were changed.
 4. **It covered up a button.** A small style change put a check on top of the "Replace" button, so nobody could replace a part. The browser tests caught it.
 5. **Its first class QR code was too dense to scan easily.** It now sends the name of a ready case, not the whole case.
-6. **It forgot the newcomer.** The app worked, but its first screen never said that it was a game or how to win. One of us asked if a newcomer would understand it, and the answer was no. AI then added a welcome sheet and a first round with help.
+6. **It forgot the newcomer.** The app worked, but its first screen never said that it was a game or how to win. One of us asked if a newcomer would understand it, and the answer was no. AI then added a welcome sheet and a first round with a pin on the next button. One of us tried that and said it did not help, because it showed what to press but not how to think. So AI built Wren, who thinks out loud.
 
 **Team:** which of these surprised you? What will you do differently next time?
 

@@ -4,7 +4,7 @@
 
 **Something is broken. Find it in the fewest minutes.**
 
-Draw any machine by saying what feeds what. Hunch hides a fault in it. You run checks or replace parts, and each one costs time. Then the review grades every move against perfect play, in minutes.
+Draw any machine by saying what feeds what. Hunch hides a fault in it. You run checks or replace parts, and each one costs time. After every move, Wren the repair tech shows you if there was a faster one, and why. Then the review grades the whole round against perfect play, in minutes.
 
 **Play it: https://find-the-fault.pages.dev**
 

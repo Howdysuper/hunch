@@ -123,6 +123,9 @@ test('you can look around, press a part there, and come back', async ({ page }) 
   await partBox(page, 'Motor').click();
   await expect(page.getByRole('group', { name: 'Replace Motor?' })).toBeVisible();
   await page.keyboard.press('Escape');
+  // Only a move turns the bench back. Other buttons on the page leave it as it is.
+  await page.getByRole('button', { name: 'Turn coach off' }).click();
+  await rests(page);
   await page.getByRole('button', { name: 'Back to the bench' }).click();
   await rests(page);
   await page.mouse.move(2, 2);

@@ -4,7 +4,7 @@
  * Why it exists: this is where the learning happens. It opens on the most expensive move, and
  * the diagram goes back to that moment so you can see what you knew at the time.
  */
-import { useMemo, useState, type CSSProperties, type JSX } from 'react';
+import { useEffect, useMemo, useState, type CSSProperties, type JSX } from 'react';
 import { count } from '../../engine/solver';
 import type { Action, Case, Grade } from '../../engine/types';
 import { moveName } from '../../game/explain';
@@ -46,6 +46,11 @@ interface ReviewProps {
 
 export function Review({ round, review }: ReviewProps): JSX.Element {
   const { c } = round;
+  // The bench may have left the page scrolled down. The braces matter: new browsers return a
+  // promise from scrollTo, and React would take it for a cleanup function and stop the app.
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
   // The review is a place on your own tape: a minute. The move follows from it.
   const starts = [0];
   for (const m of review.moves) starts.push((starts.at(-1) ?? 0) + m.minutes);
@@ -91,7 +96,6 @@ export function Review({ round, review }: ReviewProps): JSX.Element {
       <p className={s.key}>
         Each block is one move, and its width is its minutes. Green was a good move. Orange stripes
         lost time.
-        {round.guided && ' You had help this time, so this score is not saved.'}
       </p>
       <Tape
         span={span}

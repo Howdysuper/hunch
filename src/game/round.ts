@@ -24,8 +24,8 @@ export interface Round {
   /** Moves already made for the learner. Free, and not graded. */
   opening: Action[];
   moves: Action[];
-  /** This round comes with help, so it is not saved as a score. */
-  guided?: boolean;
+  /** Wren plays this round, so it is not saved as a score. */
+  demo?: boolean;
 }
 
 export type PartState = 'suspect' | 'cleared' | 'replaced' | 'fixed' | 'aside';

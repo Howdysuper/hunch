@@ -42,13 +42,16 @@ export interface BoardProps {
   moment: Moment;
   /** Leave this out to show the machine without letting anyone play on it. */
   onAct?: (a: Action) => void;
+  /** Called when a part is opened, so that nothing else covers its "Replace" button. */
+  onOpen?: () => void;
   /** Use the height of the window. The play screen does this. */
   tall?: boolean;
-  /** Moves to point at, in the review and in the round with help. */
+  /** Moves to point at in the review. */
   played?: Action | undefined;
   better?: Action | undefined;
-  /** What to call the better move. */
-  betterLabel?: string | undefined;
+  /** The move that Wren's hand is on. It lights up as if you pointed at it. */
+  shown?: Action | undefined;
+  shownLabel?: string | undefined;
 }
 
 /** Narrower than this, the picture goes on top and the parts become a list below it. */
@@ -89,7 +92,7 @@ function useIdle(): boolean {
 }
 
 export function Board(props: BoardProps): JSX.Element {
-  const { c, moment, onAct, tall, played, better, betterLabel = 'Better move' } = props;
+  const { c, moment, onAct, onOpen, tall, played, better, shown, shownLabel = '' } = props;
   const [ref, size] = useSize<HTMLDivElement>();
   const slim = size.w < SLIM;
   const room = slim ? ROOM.slim : ROOM.wide;
@@ -116,7 +119,9 @@ export function Board(props: BoardProps): JSX.Element {
   const [asking, setAsking] = useState<number | null>(null);
   /** The part being pointed at, on its label or on the bench. */
   const [pointed, setPointed] = useState<number | null>(null);
-  const covers = aimed === null || moment.fixed ? 0 : (c.tests[aimed]?.failMask ?? 0);
+  const aim = aimed ?? (shown?.kind === 'test' ? shown.i : null);
+  const covers = aim === null || moment.fixed ? 0 : (c.tests[aim]?.failMask ?? 0);
+  const under = pointed ?? (shown?.kind === 'swap' ? shown.i : null);
 
   const { wish, set } = useView();
   const idle = useIdle();
@@ -144,10 +149,15 @@ export function Board(props: BoardProps): JSX.Element {
   const origin = moment.lastAt === null ? 0 : (plan?.spots[moment.lastAt]?.depth ?? 0);
   const stepsAway = (i: number): number => Math.abs((plan?.spots[i]?.depth ?? 0) - origin);
 
-  /** The label to pin on a move in the review, if it has one. */
+  /** The label to pin on a move, if it has one. An empty label is only a ring. */
   const pin = (kind: Action['kind'], i: number): string | undefined => {
-    if (same(better, kind, i)) return betterLabel;
+    if (same(shown, kind, i)) return shownLabel;
+    if (same(better, kind, i)) return 'Better move';
     return same(played, kind, i) ? 'Your move' : undefined;
+  };
+  const ask = (part: number | null): void => {
+    setAsking(part);
+    if (part !== null) onOpen?.();
   };
   const act = (a: Action): void => {
     setAsking(null);
@@ -178,10 +188,11 @@ export function Board(props: BoardProps): JSX.Element {
               <Suspense fallback={null}>
                 <div className={s.bench} data-ready={ready}>
                   <BenchView
-                    {...{ c, plan, moment, covers, pointed, frame, labels, onReady }}
+                    {...{ c, plan, moment, covers, frame, labels, onReady }}
+                    pointed={under}
                     celebrate={tall ?? false}
                     onPoint={setPointed}
-                    onPick={(i) => canAct && setAsking(asking === i ? null : i)}
+                    onPick={(i) => canAct && ask(asking === i ? null : i)}
                   />
                 </div>
               </Suspense>
@@ -205,22 +216,24 @@ export function Board(props: BoardProps): JSX.Element {
               className={s.spot}
               style={{ ...place, '--step': stepsAway(spot.i) } as CSSProperties}
               data-asking={asking === spot.i}
-              data-pointed={pointed === spot.i}
+              data-pointed={under === spot.i}
               onPointerEnter={() => setPointed(spot.i)}
               onPointerLeave={() => setPointed(null)}
             >
               <PartBox
+                move={`swap-${spot.i}`}
                 part={c.parts[spot.i]}
                 state={moment.parts[spot.i] ?? 'aside'}
                 dead={spot.i === c.dead}
                 aimed={has(covers, spot.i)}
                 pin={pin('swap', spot.i)}
                 asking={asking === spot.i}
-                onAsk={canAct ? (on) => setAsking(on ? spot.i : null) : undefined}
+                onAsk={canAct ? (on) => ask(on ? spot.i : null) : undefined}
                 onReplace={() => act({ kind: 'swap', i: spot.i })}
               />
               {test >= 0 && (
                 <CheckTag
+                  move={`test-${test}`}
                   test={c.tests[test]}
                   reading={moment.readings[test] ?? null}
                   flipped={spot.flipped && !slim}

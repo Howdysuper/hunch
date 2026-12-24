@@ -1,13 +1,13 @@
 /** quality.spec.ts: offline use, accessibility, zoom, and reduced motion. */
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { fixFlashlight, meet, partBox } from './helpers';
+import { fixFlashlight, flat, meet, partBox } from './helpers';
 
 const SCREENS = [
   'play',
   'play?case=greenhouse',
   'play?lesson=use-it',
-  'play?guide=1',
+  'play?demo=1',
   'cases',
   'build',
   'build?case=coffee',
@@ -23,6 +23,7 @@ async function finishFlashlight(page: Page): Promise<void> {
 }
 
 test('builds, plays and reviews a case with no network', async ({ page, context }) => {
+  await flat(page);
   await page.goto('/');
   await page.evaluate(() => navigator.serviceWorker.ready);
   await page.reload();
@@ -67,6 +68,7 @@ test('the review passes an accessibility scan', async ({ page }) => {
 // 1366 pixels at 200% zoom is 683. 320 is the narrowest phone, and 1280 at 400% zoom.
 for (const width of [683, 390, 320]) {
   test(`fits ${width} pixels without sideways scrolling`, async ({ page }) => {
+    await flat(page);
     await page.setViewportSize({ width, height: 700 });
     const wide = (): Promise<number> =>
       page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);

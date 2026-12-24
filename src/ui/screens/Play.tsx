@@ -4,12 +4,13 @@
  * Why it exists: the first screen is a real case, with no sign-up. On the first visit a sheet lies
  * on top of it, and says what the game is.
  */
-import { useEffect, useRef, useState, type JSX } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type JSX } from 'react';
 import { buildCase } from '../../builder/buildCase';
 import { db } from '../../data/db';
 import { count } from '../../engine/solver';
 import type { Action, Case } from '../../engine/types';
-import { guide, meaning, READING_STEPS, startGuided } from '../../game/guide';
+import { startDemo } from '../../game/demo';
+import { meaning } from '../../game/meaning';
 import { totalMinutes } from '../../game/review';
 import { describeLast, momentOf, type Round } from '../../game/round';
 import { startLesson, startReady } from '../../game/sources';
@@ -18,9 +19,12 @@ import { ListView } from '../board/ListView';
 import { Digits } from '../parts/Digits';
 import { Tape, type Block } from '../parts/Tape';
 import ui from '../parts/ui.module.css';
+import { go, usePlace } from '../router';
 import { useGame } from '../store';
 import { playSound } from '../sound';
 import { useView } from '../view';
+import { Coach, useCoach } from '../wren/Coach';
+import { Demo } from '../wren/Demo';
 import { Review } from './Review';
 import { Welcome } from './Welcome';
 import s from './play.module.css';
@@ -37,7 +41,7 @@ const blockFor = (c: Case, a: Action): Block => ({
 /** Start the round named in the address. */
 async function startFrom(params: URLSearchParams): Promise<void> {
   const { start } = useGame.getState();
-  if (params.has('guide')) return start(startGuided());
+  if (params.has('demo')) return start(startDemo());
   const mine = params.get('mine');
   const saved = mine ? await db.cases.get(mine).catch(() => undefined) : undefined;
   if (saved) {
@@ -54,7 +58,8 @@ export function Play({ params }: { params: URLSearchParams }): JSX.Element | nul
   if (!round) return null;
   if (showReview && review) return <Review round={round} review={review} />;
   const firstScreen = params.size === 0;
-  return <PlayRound key={`${round.c.id} ${round.number}`} round={round} welcome={firstScreen} />;
+  const key = `${round.c.id} ${round.number} ${round.demo ? 'demo' : ''}`;
+  return <PlayRound key={key} round={round} welcome={firstScreen} />;
 }
 
 /** Switch between the 3D bench and the flat board. It is always here. */
@@ -84,6 +89,19 @@ function SoundButton(): JSX.Element {
   );
 }
 
+function CoachButton(): JSX.Element {
+  const { coach, set } = useView();
+  return (
+    <button
+      type="button"
+      className={`${ui.button} ${ui.plain}`}
+      onClick={() => set({ coach: !coach })}
+    >
+      {coach ? 'Turn coach off' : 'Turn coach on'}
+    </button>
+  );
+}
+
 interface PlayRoundProps {
   round: Round;
   /** Open the welcome sheet for someone who has not seen it. */
@@ -92,22 +110,23 @@ interface PlayRoundProps {
 
 /** One round in progress. Class mode uses this too. */
 export function PlayRound({ round, welcome = false }: PlayRoundProps): JSX.Element {
-  const { act, openReview, review } = useGame();
+  const { act, again, watch, openReview, review } = useGame();
+  const { params } = usePlace();
   const [asList, setAsList] = useState(false);
-  const { met, set } = useView();
+  const { met, coach } = useView();
   const [helping, setHelping] = useState(welcome && !met);
-  const closeHelp = (): void => {
-    setHelping(false);
-    set({ met: true });
-  };
-  const [page, setPage] = useState(0);
-  const step = round.guided ? guide(round, page) : null;
-  const machine = useRef<HTMLElement>(null);
-  // "Next" is gone after the reading steps, so the keyboard moves on to the pinned check.
-  useEffect(() => {
-    if (page === READING_STEPS) machine.current?.querySelector<HTMLElement>('[data-pin]')?.focus();
-  }, [page]);
-  const moment = momentOf(round);
+  /** The move Wren is thinking about in "Show me how". */
+  const [shown, setShown] = useState<Action>();
+  const isClass = round.source.kind === 'class';
+  // In class, everyone plays the same round for a result, so nobody gets help.
+  const [about, closeCoach] = useCoach(round, coach && !isClass && !round.demo);
+  /** After the demo: the same machine, with a new fault. */
+  const yourTurn = useCallback(() => {
+    if (params.has('demo')) go('play', { case: 'robot' });
+    else again();
+  }, [params, again]);
+  // Made again only after a move. The bench takes a new one as a new move, and turns back to face you.
+  const moment = useMemo(() => momentOf(round), [round]);
   const used = totalMinutes(round.c, round.moves);
   const reviewButton = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -122,6 +141,7 @@ export function PlayRound({ round, welcome = false }: PlayRoundProps): JSX.Eleme
     if (useView.getState().sound) playSound(now, count(before.S) - count(now.S));
   }, [round]);
   const View = asList ? ListView : Board;
+  const watching = round.demo && round.moves.length === 0;
 
   return (
     <main id="main" className={s.play}>
@@ -131,20 +151,24 @@ export function PlayRound({ round, welcome = false }: PlayRoundProps): JSX.Eleme
           <p>{round.c.story}</p>
           {round.c.safety && <p className={ui.safety}>{round.c.safety}</p>}
         </div>
-        <button
-          type="button"
-          className={`${ui.button} ${ui.plain}`}
-          onClick={() => setHelping(true)}
-        >
-          How to play
-        </button>
+        {!round.demo && (
+          <button
+            type="button"
+            className={`${ui.button} ${ui.plain}`}
+            onClick={() => setHelping(true)}
+          >
+            How to play
+          </button>
+        )}
       </header>
 
       <div className={s.meter} data-fixed={moment.fixed}>
         <div className={s.screen}>
-          <div className={s.says} role="status">
-            <p>{step?.say ?? describeLast(round)}</p>
-            <p>{step?.more ?? meaning(round)}</p>
+          <div className={s.says} role={round.demo ? undefined : 'status'}>
+            <p>{watching ? 'Watch Wren find the fault.' : describeLast(round)}</p>
+            <p>
+              {watching ? 'Every button she presses is one that you can press.' : meaning(round)}
+            </p>
           </div>
           <dl>
             <div>
@@ -161,12 +185,7 @@ export function PlayRound({ round, welcome = false }: PlayRoundProps): JSX.Eleme
             </div>
           </dl>
         </div>
-        {step?.next && (
-          <button type="button" className={ui.button} onClick={() => setPage(page + 1)}>
-            Next
-          </button>
-        )}
-        {moment.fixed && (
+        {moment.fixed && !round.demo && (
           <button
             ref={reviewButton}
             type="button"
@@ -179,18 +198,19 @@ export function PlayRound({ round, welcome = false }: PlayRoundProps): JSX.Eleme
         )}
       </div>
 
-      <section ref={machine} className={s.bench} aria-label="Machine">
+      <section className={s.bench} aria-label="Machine" inert={round.demo}>
         <View
           c={round.c}
           moment={moment}
           onAct={act}
+          onOpen={closeCoach}
           tall
-          better={step?.point}
-          betterLabel={step?.pin}
+          shown={round.demo ? shown : moment.fixed ? undefined : about?.better?.action}
+          shownLabel={round.demo ? '' : 'This was faster'}
         />
       </section>
 
-      <footer className={s.foot}>
+      <footer className={s.foot} inert={round.demo}>
         <Tape
           span={Math.max(SHORTEST_TAPE, used * 1.1)}
           slim
@@ -205,6 +225,7 @@ export function PlayRound({ round, welcome = false }: PlayRoundProps): JSX.Eleme
           >
             {asList ? 'Show the diagram' : 'Show as a list'}
           </button>
+          {!isClass && <CoachButton />}
           <SoundButton />
         </div>
         <div className={s.legend}>
@@ -214,7 +235,13 @@ export function PlayRound({ round, welcome = false }: PlayRoundProps): JSX.Eleme
           </p>
         </div>
       </footer>
-      {helping && <Welcome onClose={closeHelp} />}
+      {round.demo && <Demo round={round} onShow={setShown} onAgain={watch} onEnd={yourTurn} />}
+      <div aria-live="polite">
+        {about && (
+          <Coach key={round.moves.length} about={about} fixed={moment.fixed} onClose={closeCoach} />
+        )}
+      </div>
+      {helping && <Welcome onClose={() => setHelping(false)} />}
     </main>
   );
 }

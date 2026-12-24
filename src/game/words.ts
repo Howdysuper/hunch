@@ -14,5 +14,9 @@ export function minutes(n: number): string {
 /** 0.333 → "33%". */
 export const percent = (x: number): string => `${Math.round(x * 100)}%`;
 
+/** 0.33 → "a 33% chance", 0.8 → "an 80% chance". */
+export const chanceOf = (x: number): string =>
+  `${/^(8|11%|18%)/.test(percent(x)) ? 'an' : 'a'} ${percent(x)} chance`;
+
 /** (1, "suspect") → "1 suspect", (4, "suspect") → "4 suspects". */
 export const plural = (n: number, word: string): string => `${n} ${word}${n === 1 ? '' : 's'}`;

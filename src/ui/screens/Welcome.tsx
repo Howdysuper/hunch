@@ -5,42 +5,52 @@
  * winning means, and what the labels are. It opens by itself once, and only on the first screen.
  */
 import { useEffect, useRef, type JSX } from 'react';
-import { startGuided } from '../../game/guide';
 import { Steps } from '../parts/Steps';
 import ui from '../parts/ui.module.css';
-import { go, linkTo } from '../router';
-import { useGame } from '../store';
+import { go } from '../router';
+import { useView } from '../view';
+import { Wren } from '../wren/Wren';
 import s from './welcome.module.css';
-
-const GUIDED = { guide: '1' };
-
-/** Start the round with help, even if the address already asks for it. */
-function showMeHow(): void {
-  if (window.location.hash === linkTo('play', GUIDED)) useGame.getState().start(startGuided());
-  else go('play', GUIDED);
-}
 
 export function Welcome({ onClose }: { onClose: () => void }): JSX.Element {
   const sheet = useRef<HTMLDialogElement>(null);
   // The browser keeps the keyboard inside, closes on Escape, and puts the focus back after.
   useEffect(() => sheet.current?.showModal(), []);
-  const close = (): void => sheet.current?.close();
+  // Saved right away. The close event comes a little later, and on a slow computer someone can
+  // reload the page before it.
+  const seen = (): void => useView.getState().set({ met: true });
+  const close = (): void => {
+    seen();
+    sheet.current?.close();
+  };
   return (
-    <dialog ref={sheet} className={s.sheet} aria-labelledby="welcome" onClose={onClose}>
+    <dialog
+      ref={sheet}
+      className={s.sheet}
+      aria-labelledby="welcome"
+      onCancel={seen}
+      onClose={onClose}
+    >
       <h2 id="welcome">Something is broken. Find it fast.</h2>
       <p className={s.lead}>
         Hunch is a game about finding faults. Every machine here hides one broken part. Find it and
         fix it in the fewest minutes.
       </p>
       <Steps />
-      <p>After each round, Hunch shows what every move cost you, next to the best way to do it.</p>
-      <div className={ui.row}>
+      <div className={s.wren}>
+        <Wren mood="happy" className={s.figure} />
+        <p>
+          This is Wren. She fixes things for a living. After every move you make, she shows you if
+          there was a faster one, and why.
+        </p>
+      </div>
+      <div className={`${ui.row} ${s.start}`}>
         <button
           type="button"
           className={`${ui.button} ${ui.main}`}
           onClick={() => {
             close();
-            showMeHow();
+            go('play', { demo: '1' });
           }}
         >
           Show me how

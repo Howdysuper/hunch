@@ -114,3 +114,26 @@ Every AI-assisted change, written the same day: the tool, what was asked, what i
 **What it found and could not change.** Nobody has tested the app. The reflection has empty lines for the team.
 
 **Checked by the team:** not yet.
+
+## 2026-12-24 · Claude (Claude Code): Wren and the coach
+
+**Asked.** After every move, show the better move and why ours was not good enough. "Show me how" should be a person who thinks out loud and presses the buttons.
+
+**What it made.** Wren, drawn in code, with six moods. `demo.ts` writes her thoughts from the solver. `coach.ts` compares every move with the best one. Her hand points at the real button on the bench. The old round with a pin is gone.
+
+**What AI got wrong, and how it was caught.**
+
+| Mistake                                                                                                                              | Caught by                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------- |
+| When a guess fixed the robot, the coach said "Ouch" while the robot drove away.                                                      | Looking at a screenshot                                                      |
+| On a short laptop screen, the strip covered the lower row of buttons, and once the very button she was pointing at.                  | Looking at a screenshot                                                      |
+| Two chances added up to 101%, because each was rounded alone.                                                                        | Looking at a screenshot                                                      |
+| Pressing "Next" at the wrong moment could make her press the same button twice.                                                      | Reading the code again. A browser test now presses "Next" as fast as it can. |
+| The app stopped working when you left the review. A line that scrolls to the top gave React a promise, and React tried to run it.    | Five browser tests failed                                                    |
+| On a slow computer, the welcome sheet could come back after you closed it and reloaded the page.                                     | A browser test failed on a laptop running on battery                         |
+| If you had turned the 3D bench, opening a part turned it back. Every time the page was drawn again, the bench took it as a new move. | A browser test for looking around failed                                     |
+| Its earlier decision to have no character was wrong for this app.                                                                    | One of us tried it                                                           |
+
+**What was not checked.** No new person has tried it. We do not know if people read what she says.
+
+**Checked by the team:** not yet.

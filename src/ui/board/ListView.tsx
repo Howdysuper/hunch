@@ -51,6 +51,7 @@ export function ListView({ c, moment, onAct }: BoardProps): JSX.Element {
                   <button
                     type="button"
                     className={ui.button}
+                    data-move={`test-${k}`}
                     onClick={() => onAct({ kind: 'test', i: k })}
                   >
                     Check <span className="hidden">{test.name}</span> {minutes(test.min)}
@@ -59,6 +60,7 @@ export function ListView({ c, moment, onAct }: BoardProps): JSX.Element {
                 <button
                   type="button"
                   className={ui.button}
+                  data-move={`swap-${i}`}
                   onClick={() => onAct({ kind: 'swap', i })}
                 >
                   {p.fix ?? 'Replace'} {!p.fix && <span className="hidden">{p.name}</span>}{' '}

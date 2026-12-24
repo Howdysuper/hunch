@@ -361,18 +361,10 @@
 [data-pin='Your move'] {
   outline: 3px solid var(--signal);
 }
-/* The guide's pin. Yellow means "press this next". */
-[data-pin='Tap this'],
-[data-pin='Look here'] {
+/* Wren's hand is on this one. Yellow means "look here". */
+[data-pin=''],
+[data-pin='This was faster'] {
   outline: 4px solid var(--signal);
-}
-[data-pin='Tap this'] {
-  animation: beckon 1.6s ease-in-out 4;
-}
-@keyframes beckon {
-  50% {
-    outline-offset: 8px;
-  }
 }
 [data-pin]::before {
   content: attr(data-pin);
@@ -388,17 +380,22 @@
   background: var(--good);
   border-radius: 2px;
 }
-[data-pin='Tap this']::before,
-[data-pin='Look here']::before {
+[data-pin='']::before {
+  display: none;
+}
+[data-pin='This was faster']::before {
   top: -1.25rem;
   font-weight: 600;
 }
-/* Between the marks and the minutes of the part above it, so it covers neither. */
-.check[data-pin='Tap this']::before {
-  left: 40%;
+/* The pin is under the check, because above it are the marks of its part. */
+.labels:has([data-pin='This was faster']) {
+  z-index: 3; /* over the buttons for looking around */
 }
-[data-pin='Tap this']::before,
-[data-pin='Look here']::before,
+.check[data-pin='This was faster']::before {
+  top: auto;
+  bottom: -1.375rem;
+}
+[data-pin='This was faster']::before,
 [data-pin='Your move']::before {
   color: var(--ink);
   background: var(--signal);

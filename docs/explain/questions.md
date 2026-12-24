@@ -61,7 +61,15 @@ Try each one out loud, with the file open. There are no answers here on purpose.
 
 ## The first visit
 
-43. `src/game/guide.ts`: the pin says "Tap this". Who chose that move, and what happens if I tap something else?
-44. `src/game/guide.ts`: how does `reason` know which parts to list after "Cleared"?
-45. `src/ui/store.ts`: why is the score of the round with help not saved?
+43. `src/game/demo.ts`: who chose Wren's moves, and who wrote "a 33% chance"? What would she say about a machine that nobody has seen before?
+44. `src/game/meaning.ts`: how does `proof` know which parts to list after "Cleared"?
+45. `src/ui/store.ts`: why is the score of a round that Wren plays not saved?
 46. `src/ui/screens/play.module.css`: an empty line keeps its space. What went wrong before it did?
+
+## Wren and the coach
+
+47. `src/game/coach.ts`: you replaced the battery and the coach says 33%. Work that out from the marks on the board.
+48. `src/game/coach.ts`: my repair fixed the machine, and the coach still says that another move was better. How can that be right?
+49. `src/ui/wren/Demo.tsx`: what does `made` stop from happening when someone presses "Next" very fast?
+50. `src/ui/wren/Reach.tsx`: why does the hand ask where the button is in every frame, and not only once?
+51. `src/ui/screens/Play.tsx`: why is there no coach in a class round?

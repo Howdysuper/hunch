@@ -42,3 +42,55 @@
     font-size: var(--t-m);
   }
 }
+
+/* On a small screen the sheet scrolls, but the two buttons are always in view. */
+.start {
+  position: sticky;
+  z-index: 1;
+  bottom: calc(-1 * var(--s5));
+  margin: 0 calc(-1 * var(--s2)) calc(-1 * var(--s5));
+  padding: var(--s2) var(--s2) var(--s5);
+  background: var(--sheet);
+}
+/* Wren stands on the bottom edge of a blue card. */
+.wren {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: var(--s5);
+  align-items: center;
+  margin-top: var(--s5);
+  padding: 0 var(--s5);
+  color: var(--white);
+  font-size: var(--t-l);
+  line-height: 1.4;
+  background: linear-gradient(100deg, var(--mat), var(--ink-2));
+  border-radius: var(--round);
+}
+.figure {
+  align-self: end;
+  width: 7.5rem;
+  margin-top: -1.5rem;
+}
+@media (max-width: 40em) {
+  .wren {
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    gap: var(--s4);
+    padding: 0 var(--s4) 0 var(--s2);
+    font-size: 0.9375rem;
+  }
+  .wren p {
+    padding: var(--s2) 0;
+  }
+  .figure {
+    width: 5rem;
+  }
+  .start {
+    bottom: calc(-1 * var(--s4));
+    margin-bottom: calc(-1 * var(--s4));
+    padding-bottom: var(--s4);
+  }
+  .start > * {
+    flex: 1;
+    padding-inline: var(--s2);
+  }
+}

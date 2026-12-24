@@ -31,9 +31,12 @@ Hunch teaches people to find what is broken. You draw a machine, the app hides a
 | Rule                                                                             | Checked by                              |
 | -------------------------------------------------------------------------------- | --------------------------------------- |
 | The first screen says what Hunch is, what winning means, and what the labels are | A browser test                          |
-| A new player can win the round with help, with only the keyboard                 | A browser test                          |
+| "Show me how" shows a person thinking, and works with only the keyboard          | A browser test                          |
 | The sheet opens by itself once, and never on top of a shared case                | A browser test                          |
-| The guide never says something that the hidden fault proves wrong                | A unit test on 320 random games         |
+| The app never says something that the hidden fault proves wrong                  | A unit test on 320 random games         |
+| Every move is put next to the best one right away, with the reason               | Unit tests on random games              |
+| Every number that Wren says matches the solver                                   | A unit test on 240 rounds               |
+| Nobody gets advice in a class round                                              | A browser test                          |
 | **A new person can start with no help from us**                                  | **Not done yet: Test 2, by January 17** |
 
 ## Builder rules

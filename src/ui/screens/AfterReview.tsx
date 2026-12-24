@@ -19,14 +19,9 @@ import s from './review.module.css';
 const SendResult = lazy(() => import('../class/SendResult'));
 
 /** The one thing to do next, at the top of the review where nobody can miss it. */
-export function NextStep({ round }: { round: Round }): JSX.Element | null {
+export function NextStep({ round }: { round: Round }): JSX.Element {
+  const watch = useGame((g) => g.watch);
   const look = `${ui.button} ${ui.main} ${s.next}`;
-  if (round.guided)
-    return (
-      <a className={look} href={linkTo('play', { case: 'flashlight' })}>
-        Now find one on your own
-      </a>
-    );
   if (round.source.kind === 'class')
     return (
       <button
@@ -38,11 +33,17 @@ export function NextStep({ round }: { round: Round }): JSX.Element | null {
       </button>
     );
   const next = nextAfter(round.source);
-  if (!next) return null;
   return (
-    <a className={look} href={linkTo('play', { ...next })}>
-      {'lesson' in next ? 'Next lesson' : 'Next case'}
-    </a>
+    <div className={ui.row}>
+      {next && (
+        <a className={look} href={linkTo('play', { ...next })}>
+          {'lesson' in next ? 'Next lesson' : 'Next case'}
+        </a>
+      )}
+      <button type="button" className={`${ui.button} ${s.next}`} onClick={watch}>
+        Watch Wren fix this one
+      </button>
+    </div>
   );
 }
 

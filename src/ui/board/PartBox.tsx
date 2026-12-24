@@ -20,12 +20,14 @@ export const STATE_WORDS: Record<PartState, string> = {
 };
 
 interface PartBoxProps {
+  /** The name Wren's hand uses to find this button. */
+  move: string;
   part: Part | undefined;
   state: PartState;
   /** This is the part that is not working. */
   dead: boolean;
   aimed: boolean;
-  /** A label for the review, such as "Your move". */
+  /** A label to pin on it, such as "Your move". */
   pin: string | undefined;
   asking: boolean;
   onAsk: ((on: boolean) => void) | undefined;
@@ -33,7 +35,7 @@ interface PartBoxProps {
 }
 
 export function PartBox(props: PartBoxProps): JSX.Element | null {
-  const { part, state, dead, aimed, pin, asking, onAsk, onReplace } = props;
+  const { move, part, state, dead, aimed, pin, asking, onAsk, onReplace } = props;
   const box = useRef<HTMLButtonElement>(null);
   const confirm = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -56,6 +58,7 @@ export function PartBox(props: PartBoxProps): JSX.Element | null {
         ref={box}
         type="button"
         className={s.part}
+        data-move={move}
         data-state={state}
         data-aimed={aimed}
         data-pin={pin}
@@ -77,7 +80,13 @@ export function PartBox(props: PartBoxProps): JSX.Element | null {
           aria-label={`Replace ${part.name}?`}
           onKeyDown={(e) => e.key === 'Escape' && close()}
         >
-          <button ref={confirm} type="button" className={s.replace} onClick={replace}>
+          <button
+            ref={confirm}
+            type="button"
+            className={s.replace}
+            data-move="confirm"
+            onClick={replace}
+          >
             {part.fix ?? `Replace ${part.name}`}
             <span className="num">{part.swapMin} min</span>
           </button>

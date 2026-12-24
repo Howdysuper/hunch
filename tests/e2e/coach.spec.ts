@@ -1,0 +1,79 @@
+/** coach.spec.ts: after every move, Wren puts it next to the best one. */
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test, type Page } from '@playwright/test';
+import { flat, partBox, replace } from './helpers';
+
+const ROBOT = '/#/play?case=robot&round=1008';
+const coach = (page: Page) => page.getByRole('region', { name: 'Coach' });
+const check = (page: Page, name: string) => page.getByRole('button', { name });
+
+test('a slow move is put next to the faster one, on the strip and on the bench', async ({
+  page,
+}) => {
+  await page.goto(ROBOT);
+  await replace(page, 'Battery');
+  await expect(coach(page)).toContainText('there was a faster move');
+  await expect(coach(page)).toContainText('Battery had a 33% chance (6 of the 18 marks left).');
+  await expect(coach(page)).toContainText('1 min sooner');
+  await expect(page.locator('[data-pin="This was faster"]')).toContainText('Is the hub light on?');
+  // It never stands in the way: the next move takes one press, and the old advice goes at once.
+  await check(page, 'Is the hub light on?').click();
+  await expect(page.locator('[data-pin]')).toHaveCount(0);
+  await expect(coach(page)).toContainText('Best move!');
+  await expect(coach(page)).not.toContainText('sooner');
+  await page.keyboard.press('Escape');
+  await expect(coach(page)).toHaveCount(0);
+});
+
+test('she steps aside when you open a part, so nothing covers "Replace"', async ({ page }) => {
+  await flat(page);
+  await page.goto(ROBOT);
+  await replace(page, 'Battery');
+  await expect(coach(page)).toBeVisible();
+  // The lowest part on the screen, right above her strip.
+  await partBox(page, 'Motor').click();
+  await expect(coach(page)).toHaveCount(0);
+  await check(page, 'Replace Motor').click();
+  await expect(coach(page)).toContainText('Motor had');
+});
+
+test('a lucky repair is praised for nothing', async ({ page }) => {
+  await flat(page);
+  await page.goto(ROBOT);
+  await replace(page, 'Motor cable');
+  await expect(coach(page)).toContainText('It worked, but it was a gamble.');
+  await page.getByRole('button', { name: 'See how you did' }).click();
+  await expect(coach(page)).toHaveCount(0);
+});
+
+test('the coach can be turned off, and stays off', async ({ page }) => {
+  await flat(page);
+  await page.goto(ROBOT);
+  await check(page, 'Turn coach off').click();
+  await page.reload();
+  await replace(page, 'Battery');
+  await expect(page.getByRole('status').first()).toContainText('Battery was not the fault.');
+  await page.waitForTimeout(1500);
+  await expect(coach(page)).toHaveCount(0);
+});
+
+for (const width of [1366, 390, 320]) {
+  test(`the coach fits ${width} pixels, and passes an accessibility scan`, async ({ page }) => {
+    await flat(page);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width, height: 700 });
+    await page.goto(ROBOT);
+    await replace(page, 'Battery');
+    await expect(coach(page)).toBeVisible();
+    await expect(check(page, 'Got it')).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('[data-pin="This was faster"]')).toBeInViewport({ ratio: 1 });
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth - innerWidth),
+    ).toBeLessThanOrEqual(0);
+    const wide = await coach(page).evaluate((el) => el.scrollWidth - el.clientWidth);
+    expect(wide).toBeLessThanOrEqual(0);
+    await page.waitForTimeout(250);
+    const { violations } = await new AxeBuilder({ page }).analyze();
+    expect(violations.map((v) => `${v.id}: ${v.nodes[0]?.html}`)).toEqual([]);
+  });
+}

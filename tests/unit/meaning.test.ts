@@ -1,4 +1,4 @@
-/** guide.test.ts: the guide never says something that the hidden fault proves wrong. */
+/** meaning.test.ts: the line under the reading never says something the hidden fault proves wrong. */
 import { describe, expect, it } from 'vitest';
 import { buildCase } from '../../src/builder/buildCase';
 import { playable, READY_CASES } from '../../src/cases';
@@ -6,8 +6,7 @@ import { coffee } from '../../src/cases/coffee';
 import { robot } from '../../src/cases/robot';
 import { makeSolver } from '../../src/engine/solver';
 import type { Action } from '../../src/engine/types';
-import { guide, meaning, READING_STEPS, startGuided } from '../../src/game/guide';
-import { reviewRound } from '../../src/game/review';
+import { meaning } from '../../src/game/meaning';
 import { chooseFault, randomFrom } from '../../src/game/rng';
 import { momentOf, type Round } from '../../src/game/round';
 
@@ -19,11 +18,6 @@ const round = (moves: Action[], drawing = robot, fault = 4): Round => ({
   opening: [],
   moves,
 });
-
-const guided = (moves: Action[] = []): Round => {
-  const { c, source, number } = startGuided();
-  return { c, source, number, fault: chooseFault(c, number), opening: [], moves, guided: true };
-};
 
 describe('meaning', () => {
   it('says why a check cleared parts', () => {
@@ -72,32 +66,5 @@ describe('meaning', () => {
           );
         }
       }
-  });
-});
-
-describe('the round with help', () => {
-  it('hides the fault in the bulb, so that one check clears the other two parts', () => {
-    expect(guided().c.parts[guided().fault]?.name).toBe('Bulb');
-    const first = guide(guided(), READING_STEPS).point;
-    expect(first?.kind).toBe('test');
-    expect(momentOf(guided(first ? [first] : [])).parts).toEqual(['cleared', 'cleared', 'suspect']);
-  });
-
-  it('is perfect play for someone who follows every pin', () => {
-    const r = guided();
-    while (!momentOf(r).fixed) {
-      const { point } = guide(r, READING_STEPS);
-      if (!point) throw new Error('The guide did not point at anything.');
-      r.moves.push(point);
-    }
-    expect(r.moves).toHaveLength(2);
-    expect(reviewRound(r.c, r.fault, r.moves).score).toBe(100);
-  });
-
-  it('still helps someone who ignores the pin', () => {
-    const lost = guided([{ kind: 'swap', i: 1 }]);
-    const step = guide(lost, 0);
-    expect(step.next).toBeFalsy();
-    expect(step.point).toEqual(makeSolver(lost.c).best(momentOf(lost).S));
   });
 });

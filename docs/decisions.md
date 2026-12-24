@@ -104,13 +104,13 @@ One entry per choice that shaped the code.
 - **What changed:** the first screen never said that this is a game, what winning means, or what the marks and the minutes on a label are. With one suspect left, nothing said to fix it. We found this by opening the app as if we had never seen it.
 - **What we did:** a sheet opens once, on the first screen only. "Show me how" plays round 1000 of the flashlight with the next move pinned. "Just let me play" is one press away, so a move is still seconds away.
 - **What keeps it honest:** the pin is the solver's best move, not a script, so it still helps someone who does something else. The score of a round with help is not saved.
-- **Turned down:** a cartoon guide that talks. The yellow meter already tells you what happened, so it does the talking. We also turned down a video, which nobody can press.
+- **Turned down:** a cartoon guide that talks. The yellow meter already tells you what happened, so it does the talking. (We changed our minds. See decision 22.) We also turned down a video, which nobody can press.
 - **Still open:** no new person has tried it. Test 2 in [study.md](study.md) has to show that nobody asks "what do I do now?" more than once.
 
 ## 20. Say why a check cleared a part
 
 - **Why:** "3 suspects became 1" is a result, not a reason. The reason is what Hunch teaches, so it is now under every reading: "Everything up to Switch works. Cleared: Batteries, Switch."
-- **What it does not say:** which move is best. Outside the round with help, you still choose, and the review still grades you.
+- **What it does not say:** which move is best. (Since decision 22, the coach says that, but only after you have moved.)
 - **Turned down:** saying it only in the first round. Harder machines are where people need the reason most.
 
 ## 21. Choices and luck, side by side
@@ -119,3 +119,14 @@ One entry per choice that shaped the code.
 - **Why both are right:** 4.3 is what the choices cost on average. The rest is where the fault happened to be. A good plan can still have a slow day.
 - **What we did:** one sentence splits the gap into choices and luck, and the two add up. `whereTimeWent` in `src/game/review.ts` writes it, and a test checks the sum. A chance now shows its marks: "33% chance (6 of the 18 marks left)".
 - **Turned down:** showing only the minutes on the clock. That would grade luck, and this app grades choices.
+
+## 22. Wren, and advice after every move
+
+- **Before:** "Show me how" opened a round with a yellow pin on the next button. It told you what to press, but not how to think. And the reasons for a slow move came at the end of the round, too late to use.
+- **What changed our minds:** one of us tried it and said that it "just takes the user to the test case". In [decision 19](#19-a-welcome-sheet-and-one-round-with-help) we turned down a character who talks. That was wrong, because thinking is the thing we teach, and you cannot see a yellow pin think.
+- **What we did:** Wren, a repair tech, plays a robot round while you watch. She wants to guess, works out the odds, and checks first. Her hand presses the same buttons that you press. After every move you make, she puts it next to the best one and points at it on the bench.
+- **What keeps it honest:** she is not a chatbot and not a recording. Every move, chance and minute she says comes from the solver that grades you, and tests compare them. When you get lucky, she says that it was a gamble.
+- **When she is quiet:** in class rounds, because everyone plays the same round for a result. Anyone can turn the coach off, and it stays off.
+- **What it costs:** the coach points at a move you could still make next, so a round with the coach is easier than one without it. A best score with the coach on is a practice score. That is why class results have no coach.
+- **Turned down:** taking the move back so that you can try again. In a real repair, the minutes are gone.
+- **Still open:** we do not know if people read it or press "Got it" without reading. Test 2 in [study.md](study.md) asks.

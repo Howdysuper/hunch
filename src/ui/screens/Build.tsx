@@ -107,8 +107,8 @@ export default function Build({ params }: { params: URLSearchParams }): JSX.Elem
           <Board
             c={shown}
             moment={moment}
-            better={showBest && c ? study?.bestFirst : undefined}
-            betterLabel="Best first move"
+            shown={showBest && c ? study?.bestFirst : undefined}
+            shownLabel="Best first move"
           />
         </section>
       )}

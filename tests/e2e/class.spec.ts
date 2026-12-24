@@ -1,7 +1,7 @@
 /** class.spec.ts: a teacher and a student on two devices, with no server between them. */
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
-import { fixFlashlight } from './helpers';
+import { fixFlashlight, flat } from './helpers';
 
 test('a result travels from student to teacher as a file', async ({ browser }) => {
   const teacher = await (await browser.newContext()).newPage();
@@ -17,11 +17,15 @@ test('a result travels from student to teacher as a file', async ({ browser }) =
   const link = await teacher.evaluate(() => navigator.clipboard.readText());
 
   const student = await (await browser.newContext()).newPage();
+  await flat(student);
   await student.goto(link);
   await student.getByRole('button', { name: 'Start' }).click();
   await expect(student.getByRole('alert')).toContainText('Type a nickname');
   await student.getByLabel(/^Nickname/).fill('blue fox');
   await student.getByRole('button', { name: 'Start' }).click();
+  // Everyone in class plays the same round for a result, so there is no coach here.
+  await expect(student.getByRole('button', { name: 'How to play' })).toBeVisible();
+  await expect(student.getByRole('button', { name: 'Turn coach off' })).toHaveCount(0);
   await fixFlashlight(student);
   await student.getByRole('button', { name: 'See how you did' }).click();
   const saving = student.waitForEvent('download');
