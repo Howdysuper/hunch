@@ -46,12 +46,12 @@ Try each one out loud, with the file open. There are no answers here on purpose.
 
 ## The bench
 
-31. `src/ui/bench/scene.ts`: why does every suspect float at the same height?
+31. `src/ui/bench/scene/moments.ts`: why does every suspect float at the same height?
 32. `src/ui/bench/spring.ts`: work out two steps by hand, with `w` = 10 and a step of 0.02 seconds.
 33. `src/ui/bench/spring.ts`: what does the `2` in `2 * this.w * this.v` do? What happens with a smaller number?
 34. `src/ui/bench/quality.ts`: why do we take the middle time of a few frames, and not the average?
 35. `src/builder/lookFor.ts`: why is a "motor cable" a cable? What does the code do with "cable to the motor"?
-36. `src/ui/bench/scene.ts`: how does a part end up exactly above its label?
+36. `src/ui/bench/scene/camera.ts`: how does a part end up exactly above its label?
 37. Turn off 3D. What can a player no longer do?
 38. Your first plan said "no 3D". Why did you change your minds, and how will you know if you were right?
 39. `src/ui/bench/photo.ts`: a pixel is lit in 18 of 72 pictures. How bright is it at the end, and what does that look like?
