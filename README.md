@@ -4,7 +4,7 @@
 
 **Something is broken. Find it in the fewest minutes.**
 
-Draw any machine by saying what feeds what. Hunch hides a fault in it. You run checks or replace parts, and each one costs time. After every move, Wren the repair tech shows you if there was a faster one, and why. Then the review grades the whole round against perfect play, in minutes.
+Draw any machine by saying what feeds what. Hunch hides a fault in it. You run checks or replace parts, and each one costs time. After every move, Wren the repair tech shows you if there was a faster one, and why. Then the review grades the whole round against the best plan, in minutes.
 
 **Play it: https://find-the-fault.pages.dev**
 
@@ -12,7 +12,19 @@ Draw any machine by saying what feeds what. Hunch hides a fault in it. You run c
 
 Nobody writes the answers. You give the wiring, and Hunch works out what every check would tell you and what the best move is, for any machine with 3 to 12 parts. So a student, a teacher or a robotics team can make a fully graded case in about a minute.
 
-Practicing fault finding on a computer is not new. [Faultpath](https://faultpath.org), [Faultline101](https://faultline101.com) and [TEAMS-RDS](https://teamqsi.com) came first, and are made for technicians.
+It also checks itself. The checkup (add `#/checkup` to the address) gives a player six new machines before practice and six matched ones after, and counts the minutes. "Call it" makes you cross off the parts yourself before Hunch does.
+
+## Similar products
+
+Practicing fault finding on a computer is not new. These came first:
+
+| Product                                                                      | What it does well                                               | What Hunch does that it does not                                                   |
+| ---------------------------------------------------------------------------- | --------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| [Fault-finding trainer](https://geekychris.github.io/tools/fault-finder/)    | Simulates real circuits, and shows what an expert would measure | Works on any machine you draw, not only circuits, and grades every move in minutes |
+| [Faultpath](https://faultpath.org), [Faultline101](https://faultline101.com) | Factory scenarios for technicians                               | Anyone can make a graded case, with no answers to write                            |
+| [TEAMS-RDS](https://teamqsi.com)                                             | Compares a trainee with its own best choice                     | Free, offline, no account, and made for students                                   |
+
+We compared what their public pages show. We have not used the paid ones.
 
 ## Run it
 
@@ -29,7 +41,7 @@ Open the address it prints.
 
 ```
 npm test           # the engine, cases, builder and review
-npm run cases      # perfect play against checking in order, for every case
+npm run cases      # the best plan against checking in order, for every case
 npm run build      # check the types and make the finished app in dist/
 npm run e2e        # play it in a real browser (needs Chrome, and the build above)
 ```
@@ -57,7 +69,7 @@ More: [requirements](docs/requirements.md), [decisions](docs/decisions.md), [AI 
 ## How we know it is right
 
 - A second program that tries every sequence, with no shortcuts, agrees with the solver on 300 of 300 random cases.
-- Perfect play always scores 100, and a tie for best counts as best.
+- The best plan always scores 100, and a tie for best counts as best.
 - A browser plays full games with the mouse, with only the keyboard, and with no internet. It plays all eight cases on the 3D bench too.
 - First visit on a slow phone connection (Chrome's "Slow 4G" setting with a 4x slower processor): ready to play in 5 to 8 seconds over three tries, with about 230 KB downloaded. We measured this before the 3D bench and the new look, so it has to be measured again. The bench is about 178 KB more, compressed, and loads after the first screen. After that it is saved on the device.
 

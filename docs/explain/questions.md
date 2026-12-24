@@ -1,4 +1,4 @@
-# Forty-six questions a judge could ask
+# Fifty-seven questions a judge could ask
 
 Try each one out loud, with the file open. There are no answers here on purpose. If you get stuck, read the page for that folder, then try again. Each person on the team should be able to answer any of them.
 
@@ -73,3 +73,12 @@ Try each one out loud, with the file open. There are no answers here on purpose.
 49. `src/ui/wren/Demo.tsx`: what does `made` stop from happening when someone presses "Next" very fast?
 50. `src/ui/wren/Reach.tsx`: why does the hand ask where the button is in every frame, and not only once?
 51. `src/ui/screens/Play.tsx`: why is there no coach in a class round?
+
+## Practice that checks you
+
+52. `src/cases/checkup.ts`: how do you know that the second half is not easier than the first?
+53. `src/ui/screens/Checkup.tsx`: why do you hide the answers after part 1?
+54. Someone gets 2 of 6 before and 5 of 6 after. Does that prove that Hunch teaches? What else could explain it?
+55. `src/game/call.ts`: what one question is behind every reason that `missed` gives?
+56. `src/builder/buildCase.ts`: what does `couldReadBothWays` leave out, and what went wrong before it did?
+57. A lucky player finishes before "the best plan". How can that be, and why is it still the best?

@@ -46,7 +46,11 @@ export default function Cases(): JSX.Element {
         ))}
       </ul>
 
-      <h2 className={s.title}>Four short lessons</h2>
+      <h2 className={s.title}>Four short lessons, and a drill</h2>
+      <p>
+        <a href={linkTo('call')}>Call it</a>: see what a check read, and cross off the parts
+        yourself. Five machines, about two minutes.
+      </p>
       <ul className={s.list}>
         {TAUGHT.map((l) => (
           <CaseRow

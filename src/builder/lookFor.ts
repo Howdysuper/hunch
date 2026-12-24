@@ -37,8 +37,8 @@ export const LOOKS = [
 
 export type Look = (typeof LOOKS)[number];
 
-/** The words that mean each shape. Anything else gets a plain box. */
-const WORDS: Record<Exclude<Look, 'box'>, string> = {
+/** The words that mean each shape. Anything else gets a plain box too. */
+const WORDS: Record<Look, string> = {
   battery: 'battery batteries cell supply powerbank',
   switch: 'switch button lever valve relay key trigger',
   cable: 'cable wire cord lead harness link belt chain rope',
@@ -54,12 +54,13 @@ const WORDS: Record<Exclude<Look, 'box'>, string> = {
   nozzle: 'nozzle tap faucet spout sprinkler injector extruder',
   sensor: 'sensor probe meter thermostat detector antenna',
   fuse: 'fuse breaker',
-  outlet: 'outlet socket plug wall charger',
+  outlet: 'outlet socket plug wall',
   plate: 'plate heater burner element stove',
   print: 'print printer bed layer surface',
   screen: 'screen display monitor browser phone laptop tablet tv app',
   spool: 'spool filament reel coil thread',
   speaker: 'speaker cone horn bell alarm buzzer headphones',
+  box: 'charger adapter brick transformer', // a wall charger is a box, not the wall
   card: 'file step code program function loop list row price total tax coupon cent',
 };
 

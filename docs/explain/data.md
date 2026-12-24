@@ -17,6 +17,10 @@ Everything stays in this browser, on this device. There is no account and no ser
 
 A result holds a nickname, a score, minutes and four habit totals. Nothing else. Each result has a random id, so adding the same one twice counts once.
 
+## What the checkup saves
+
+A player number, twelve first moves, the minutes each one cost, and how many cases were played between the two halves. No name. It goes into its own table, added in version 2 of the database, so nothing saved before it was lost. "Save as a spreadsheet" makes a file for a class or a study.
+
 ## Two dangers we handle
 
 - **Bad data.** `parseResult` checks every field and range before saving.

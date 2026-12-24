@@ -1,6 +1,6 @@
 # Requirements
 
-Hunch teaches people to find what is broken. You draw a machine, the app hides a fault in it, and every check you make is graded against perfect play.
+Hunch teaches people to find what is broken. You draw a machine, the app hides a fault in it, and every check you make is graded against the best plan.
 
 **Who it is for:** students, robotics teams, and teachers. **Theme:** people practice a skill, learn from the review, and teach by building cases for others.
 
@@ -39,12 +39,23 @@ Hunch teaches people to find what is broken. You draw a machine, the app hides a
 | Nobody gets advice in a class round                                              | A browser test                          |
 | **A new person can start with no help from us**                                  | **Not done yet: Test 2, by January 17** |
 
+## Practice that checks you (added December 24, 2026)
+
+| Rule                                                                              | Checked by                            |
+| --------------------------------------------------------------------------------- | ------------------------------------- |
+| The two halves of the checkup have the same wiring, marks and minutes             | A unit test                           |
+| The answers stay hidden until both halves are done                                | A browser test                        |
+| Every question in "Call it" rules out at least one part, and never the broken one | A unit test on 1,000 questions        |
+| Every reason it gives is true                                                     | A unit test on 1,000 questions        |
+| The builder never offers a check that can only read one way                       | A unit test                           |
+| **People get better on machines they have not seen**                              | **Not done yet: Test 3, in February** |
+
 ## Builder rules
 
 - 3 to 12 parts. Each part has one feeder or is the source.
 - If the drawing loops back on itself, name the part where it happens.
 - Warn if no check can separate two suspects.
-- Show how much better perfect play is than checking parts in order.
+- Show how much better the best plan is than checking parts in order.
 - Share a case as a file or a QR code. No account and no server.
 - Any case with wall power starts with "Unplug it first. Do not open powered equipment."
 

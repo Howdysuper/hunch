@@ -2,7 +2,7 @@
   "name": "hunch",
   "private": true,
   "version": "0.1.0",
-  "description": "Hunch: draw a machine, find the hidden fault, and see every check graded against perfect play.",
+  "description": "Hunch: draw a machine, find the hidden fault, and see every check graded against the best plan.",
   "license": "MIT",
   "type": "module",
   "scripts": {

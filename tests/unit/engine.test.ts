@@ -88,7 +88,7 @@ describe('the solver', () => {
     expect(gradeMove(c, s, 3, swap(1))).toEqual({ lost: 0, grade: 'best', tag: 'none' });
   });
 
-  it('always scores perfect play 100', () => {
+  it('always scores the best plan 100', () => {
     for (let seed = 1; seed <= 100; seed++) {
       const c = randomCase(seed, 8);
       const s = makeSolver(c);

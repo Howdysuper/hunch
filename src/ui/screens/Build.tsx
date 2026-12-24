@@ -2,7 +2,7 @@
  * Build.tsx
  * What it does: draw a machine by typing what feeds what, and turn it into a graded case.
  * Why it exists: this is what makes Hunch different. Nobody writes any answers: the engine
- * works out perfect play from the drawing.
+ * works out the best plan from the drawing.
  */
 import { useEffect, useMemo, useState, type JSX } from 'react';
 import { buildCase, type Machine } from '../../builder/buildCase';

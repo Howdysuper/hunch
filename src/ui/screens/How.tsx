@@ -13,6 +13,11 @@ import s from '../how/how.module.css';
 
 const SIMILAR = [
   {
+    name: 'Fault-finding trainer',
+    url: 'https://geekychris.github.io/tools/fault-finder/',
+    what: 'real circuits with a hidden fault, and a “Teach me” mode that shows what an expert measures.',
+  },
+  {
     name: 'Faultpath',
     url: 'https://faultpath.org',
     what: 'practice for factory maintenance, where every check costs time.',

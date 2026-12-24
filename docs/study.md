@@ -68,17 +68,19 @@ Six people. Three start in 3D, and three start with "Flat view". Each person pla
 
 1. At least 20 students. Give each a code.
 2. Flip a coin for each student. Heads: three 15-minute sessions with Hunch. Tails: wait, and use it afterward.
-3. Before and after, everyone plays two cases they have never seen, without looking at the review. Half get set A first, and half get set B first.
-4. Write down the score, the minutes, and the number of wasted moves.
+3. Before and after, everyone takes the checkup (`#/checkup`). It has twelve machines they have never seen, and it swaps the order for every second player. The group that waits takes both halves too, with nothing in between.
+4. Press "Save as a spreadsheet" on each device. It has the player number, the best moves and the extra minutes, before and after. Write down which player number belongs to which code, and which group.
 5. If you can, add one real broken thing, such as a flashlight or a robot with a loose cable, and time both groups.
 
 Do not change the rules of the game during the study.
 
 **Report:** show every person as a dot, with the averages. Report it even if the change is small. Twenty people is a pilot, not proof.
 
-| Code | Group | Before: score, minutes, wasted | After: score, minutes, wasted |
-| ---- | ----- | ------------------------------ | ----------------------------- |
-|      |       |                                |                               |
+| Code | Group | Before: best moves of 6, extra minutes | After: best moves of 6, extra minutes |
+| ---- | ----- | -------------------------------------- | ------------------------------------- |
+|      |       |                                        |                                       |
+
+**A small version you can do in January:** 8 to 12 people, one device, no group that waits. Each person does part 1, plays three cases, and does part 2. That is about 15 minutes each. It is weaker, because doing anything twice can help. Say that when you report it.
 
 ## Also needed
 

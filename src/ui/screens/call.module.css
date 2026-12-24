@@ -1,0 +1,43 @@
+/* call.module.css */
+.title:focus,
+.answer h2:focus {
+  outline: none; /* the page moved the focus here; nobody tabbed to it */
+}
+/* The reading, on the same dark screen as the meter in a round. */
+.ask {
+  display: grid;
+  gap: var(--s3);
+  padding: var(--s4) var(--s5);
+  color: var(--white);
+  background: var(--screen);
+  border-top: 6px solid var(--signal);
+  border-radius: var(--round);
+}
+.reading {
+  font-size: var(--t-l);
+}
+.reading strong {
+  display: inline-block;
+  margin-left: var(--s2);
+  color: #8df0c0;
+}
+.ask[data-bad='true'] .reading strong {
+  color: #ffb199;
+}
+.answer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3) var(--s5);
+  align-items: center;
+  justify-content: space-between;
+}
+.answer h2 {
+  font-size: var(--t-xl);
+}
+.answer ul {
+  flex-basis: 100%;
+  order: 1;
+  display: grid;
+  gap: var(--s1);
+  list-style: none;
+}

@@ -5,7 +5,7 @@ No screens and no saved data here, only numbers in and numbers out. That makes i
 | File         | What it does                                                                                  |
 | ------------ | --------------------------------------------------------------------------------------------- |
 | `types.ts`   | The words used everywhere: `Part`, `Test`, `Case`, `Action`, `Grade`, `Habit`, `Move`.        |
-| `solver.ts`  | Works out perfect play. It has its own page: [solver.md](solver.md).                          |
+| `solver.ts`  | Works out the best plan. It has its own page: [solver.md](solver.md).                         |
 | `grade.ts`   | Grades one move, applies one move, and works out the score.                                   |
 | `info.ts`    | Measures how much a check tells you, in bits. Used for reasons in the review, not for grades. |
 | `compare.ts` | Works out the time if you just check everything in order. The gap shows how good a case is.   |

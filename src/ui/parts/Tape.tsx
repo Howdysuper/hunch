@@ -2,7 +2,7 @@
  * Tape.tsx
  * What it does: shows minutes as lengths on a measuring tape, one block for each move.
  * Why it exists: "29 minutes against 7" is a number. Two tapes side by side show where the
- * time went. During play there is one tape; in the review, yours lies above perfect play's.
+ * time went. During play there is one tape; in the review, yours lies above the best plan's.
  */
 import type { JSX } from 'react';
 import { minutes } from '../../game/words';

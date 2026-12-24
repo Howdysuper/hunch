@@ -1,6 +1,6 @@
 /**
  * solver.ts
- * What it does: works out perfect play for a case with exactly one broken part.
+ * What it does: works out the best plan for a case with exactly one broken part.
  * Why it exists: every grade, score and hint in Hunch comes from the numbers made here.
  *
  * The question it answers for any list of suspects: "On average, how many more minutes will
@@ -15,7 +15,7 @@ import type { Action, Case } from './types';
 
 /** The answers the rest of the app asks for. */
 export interface Solver {
-  /** Average minutes left from this suspect list with perfect play. */
+  /** Average minutes left from this suspect list with the best plan. */
   V: (S: number) => number;
   /** Average minutes left if you make this move now and play perfectly afterward. */
   Q: (S: number, a: Action) => number;
@@ -29,7 +29,7 @@ export interface Solver {
   states: () => number;
 }
 
-/** The two parts of a case that perfect play depends on. */
+/** The two parts of a case that the best plan depends on. */
 export type Solvable = Pick<Case, 'parts' | 'tests'>;
 
 /** Is part i switched on in this list? Slide its bit to the end and look at it. */

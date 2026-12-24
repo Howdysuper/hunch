@@ -42,6 +42,8 @@ export interface BoardProps {
   moment: Moment;
   /** Leave this out to show the machine without letting anyone play on it. */
   onAct?: (a: Action) => void;
+  /** In "Call it", pressing a part crosses it off, and nothing gets replaced. */
+  onCross?: ((part: number) => void) | undefined;
   /** Called when a part is opened, so that nothing else covers its "Replace" button. */
   onOpen?: () => void;
   /** Use the height of the window. The play screen does this. */
@@ -51,6 +53,7 @@ export interface BoardProps {
   /** Moves to point at in the review. */
   played?: Action | undefined;
   better?: Action | undefined;
+  playedLabel?: string;
   /** The move that Wren's hand is on. It lights up as if you pointed at it. */
   shown?: Action | undefined;
   shownLabel?: string | undefined;
@@ -94,7 +97,8 @@ function useIdle(): boolean {
 }
 
 export function Board(props: BoardProps): JSX.Element {
-  const { c, moment, onAct, onOpen, tall, flat, played, better, shown, shownLabel = '' } = props;
+  const { c, moment, onAct, onCross, onOpen, tall, flat } = props;
+  const { played, better, shown, shownLabel = '', playedLabel = 'Your move' } = props;
   const [ref, size] = useSize<HTMLDivElement>();
   const slim = size.w < SLIM;
   const room = slim ? ROOM.slim : ROOM.wide;
@@ -155,7 +159,7 @@ export function Board(props: BoardProps): JSX.Element {
   const pin = (kind: Action['kind'], i: number): string | undefined => {
     if (same(shown, kind, i)) return shownLabel;
     if (same(better, kind, i)) return 'Better move';
-    return same(played, kind, i) ? 'Your move' : undefined;
+    return same(played, kind, i) ? playedLabel : undefined;
   };
   const ask = (part: number | null): void => {
     setAsking(part);
@@ -230,7 +234,14 @@ export function Board(props: BoardProps): JSX.Element {
                 aimed={has(covers, spot.i)}
                 pin={pin('swap', spot.i)}
                 asking={asking === spot.i}
-                onAsk={canAct ? (on) => ask(on ? spot.i : null) : undefined}
+                crossed={onCross ? moment.parts[spot.i] === 'cleared' : undefined}
+                onAsk={
+                  onCross
+                    ? () => onCross(spot.i)
+                    : canAct
+                      ? (on) => ask(on ? spot.i : null)
+                      : undefined
+                }
                 onReplace={() => act({ kind: 'swap', i: spot.i })}
               />
               {test >= 0 && (

@@ -335,4 +335,7 @@
   .lane {
     grid-template-columns: minmax(0, 1fr);
   }
+  .then {
+    display: none; /* the finish line under the bar already gives the average */
+  }
 }

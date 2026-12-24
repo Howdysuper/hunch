@@ -11,6 +11,8 @@
 | `meaning.ts` | Says why a check cleared a part.                                                     |
 | `coach.ts`   | Puts one move next to the best move: what each could leave, and the average minutes. |
 | `demo.ts`    | Writes what Wren thinks while she finds a fault in "Show me how".                    |
+| `checkup.ts` | Grades one first move, and adds up the two halves of the checkup.                    |
+| `call.ts`    | Makes the questions for "Call it", and says why a part was wrong.                    |
 | `words.ts`   | Small helpers, such as "1 suspect" and "2 suspects".                                 |
 
 ## Can the app cheat?
@@ -34,6 +36,12 @@ After every move, `coach` asks the solver two questions about the suspects you h
 The bars show every way a move can turn out. For a check: the marks of the suspects it would read bad for, divided by all the marks left, is the chance that it reads bad. For a repair: the marks of that part, divided by all the marks left, is the chance that it works.
 
 Work one out. Seven suspects have 18 marks. The battery has 6. So replacing it has a 6 in 18 chance, 33%, and a 67% chance of leaving 6 suspects. "Is the hub light on?" leaves 3 or 4, and costs 1 minute, not 3.
+
+## One question that works on any machine
+
+"Call it" gives a reason for each part you got wrong. There is one question behind all of them: **if this part were broken, what would the check read?** If that is what it read, the part is still a suspect. If not, it is cleared. In the code, that is one bit of `failMask`. `missed` in `call.ts` looks it up and writes the sentence.
+
+Try it on the robot. "Is the hub light on?" reads good. If the battery were broken, the light would be off. It is on, so the battery is cleared. If the motor were broken, the light would still be on. So the motor is still a suspect.
 
 ## How Wren thinks
 

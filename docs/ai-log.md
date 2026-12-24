@@ -137,3 +137,29 @@ Every AI-assisted change, written the same day: the tool, what was asked, what i
 **What was not checked.** No new person has tried it. We do not know if people read what she says.
 
 **Checked by the team:** not yet.
+
+## 2026-12-24 · Claude (Claude Code): a second cold review, and what other teams made
+
+**Asked.** Compare Hunch with other entries this year and with similar products. Find our weak points, and fix them.
+
+**What it did.** Two AIs that had never seen Hunch worked on their own. One scored it with the official form: 75 out of 100 for the project part. One read about other teams' public projects and about products like ours. These are an AI's opinions, not a judge's scores.
+
+**What it found.** One similar product that we did not list: a circuit trainer that also hides a fault and compares you with an expert. It is listed now.
+
+**What it made.** The checkup, "Call it", the verdict that stays on the meter, the rule that Wren adds after a slower move, and smaller files for the 3D bench (37 files in place of 4). The builder no longer offers checks that cannot tell you anything.
+
+**What AI got wrong, and how it was caught.**
+
+| Mistake                                                                                                                       | Caught by                                    |
+| ----------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| The builder sold a check on the broken machine itself, which could only read bad.                                             | The second AI, playing its own machine       |
+| Its own words "perfect play" made a lucky round look like a mistake.                                                          | The second AI                                |
+| The demo said "no check is faster than trying it" next to a 3-minute check, because it meant "on average" and did not say so. | The second AI                                |
+| If you opened a part within a second of your move, the coach never came back.                                                 | The second AI said that the coach was silent |
+| It drew a laptop charger as a wall outlet.                                                                                    | The second AI                                |
+| The new verdict made the meter wider than a phone.                                                                            | Two browser tests                            |
+| A new line in the coach's bars did not fit on the narrowest phone.                                                            | A browser test                               |
+
+**What was not checked.** No person has used the checkup or "Call it". The checkup's two halves have the same numbers, but we do not know if people find them equally hard.
+
+**Checked by the team:** not yet.

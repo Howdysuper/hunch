@@ -13,6 +13,8 @@ const SCREENS = [
   'build?case=coffee',
   'class',
   'how',
+  'checkup',
+  'call?round=1234',
   'open?c=bad',
 ];
 

@@ -130,3 +130,28 @@ One entry per choice that shaped the code.
 - **What it costs:** the coach points at a move you could still make next, so a round with the coach is easier than one without it. A best score with the coach on is a practice score. That is why class results have no coach.
 - **Turned down:** taking the move back so that you can try again. In a real repair, the minutes are gone.
 - **Still open:** we do not know if people read it or press "Got it" without reading. Test 2 in [study.md](study.md) asks.
+
+## 23. "The best plan", not "perfect play"
+
+- **Before:** a lucky round said "Fixed in 12 min. Perfect play takes 14 min." Nobody can beat perfect, so it looked like a mistake.
+- **What we did:** we call it "the best plan" everywhere, and the review says what it is: the fastest move on average at every step. It does not know the answer, so luck can beat it.
+- **Turned down:** hiding lucky rounds. Luck is part of what the review explains.
+
+## 24. The builder only offers checks that can tell you something
+
+- **Before:** the builder gave every part a check. If you built "Wall plug > Charger > Battery" and the battery did not work, it still sold you "Check Battery" for 2 minutes. You already knew the answer.
+- **What we did:** `couldReadBothWays` in `src/builder/buildCase.ts` leaves out a check that reads the same whichever suspect is broken. A check also asks a real question now: "Does it work as far as the charger?"
+- **Turned down:** showing it with a warning. A choice that is never right only teaches people to read warnings.
+
+## 25. The checkup
+
+- **Why:** we cannot say that Hunch teaches anything until we measure it. A test on paper is slow, and copying numbers by hand makes mistakes.
+- **What we did:** six ideas, and two machines for each. The two have the same wiring, marks and minutes, but another story and other names, so the math of the two halves is equally hard. You make only the first move, because that is where the choice is. Answers stay hidden until both halves are done. Every second player starts with the other half.
+- **What it cannot do:** it does not show **why** someone got better. Playing twice can help by itself. That is why [study.md](study.md) still needs a group that waits.
+- **Turned down:** asking "did you learn something?" People say yes to be kind.
+
+## 26. "Call it": you cross the parts off
+
+- **Why:** in a round, Hunch crosses parts off for you. You can play well and never do that step in your head. In a real garage nobody does it for you.
+- **What we did:** a drill of five machines. You see what a check read, and you tap the parts it rules out. When you are wrong, the reason is always the same question: "If this part were broken, what would the check read?"
+- **Turned down:** asking this inside every round. It would slow down the game, and the coach already talks after each move.

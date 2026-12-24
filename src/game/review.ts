@@ -1,7 +1,7 @@
 /**
  * review.ts
  * What it does: takes a finished round and grades every move in it.
- * Why it exists: the review is the lesson. It compares each decision with perfect play.
+ * Why it exists: the review is the lesson. It compares each decision with the best plan.
  */
 import type { Action, Case, Habit, Move } from '../engine/types';
 import { decisionScore, gradeMove, step } from '../engine/grade';
@@ -17,10 +17,10 @@ export interface ReviewedMove extends Move, Explained {
 export interface Review {
   moves: ReviewedMove[];
   yourMinutes: number;
-  /** What perfect play would have done with this same fault, and how long it takes. */
+  /** What the best plan would have done with this same fault, and how long it takes. */
   perfect: Action[];
   perfectMinutes: number;
-  /** Average minutes for perfect play before anyone knows the fault. */
+  /** Average minutes for the best plan before anyone knows the fault. */
   startValue: number;
   totalLost: number;
   score: number;
@@ -41,7 +41,7 @@ const minutesOf = (c: Case, a: Action): number =>
 export const totalMinutes = (c: Case, moves: readonly Action[]): number =>
   moves.reduce((sum, a) => sum + minutesOf(c, a), 0);
 
-/** The moves perfect play makes when part `fault` is the broken one. */
+/** The moves the best plan makes when part `fault` is the broken one. */
 export function perfectPlay(c: Case, solver: Solver, start: number, fault: number): Action[] {
   const out: Action[] = [];
   for (let S = start; S;) {

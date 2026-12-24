@@ -17,7 +17,7 @@ import { reviewRound, type Review } from '../game/review';
 export interface Study {
   value: number;
   inOrder: number;
-  /** Share of time perfect play saves over checking in order. */
+  /** Share of time the best plan saves over checking in order. */
   headroom: number;
   bestFirst: Action;
   bestFirstName: string;

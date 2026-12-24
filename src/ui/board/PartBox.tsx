@@ -30,12 +30,14 @@ interface PartBoxProps {
   /** A label to pin on it, such as "Your move". */
   pin: string | undefined;
   asking: boolean;
+  /** In "Call it": has the player crossed it off? Pressing it switches that. */
+  crossed?: boolean | undefined;
   onAsk: ((on: boolean) => void) | undefined;
   onReplace: () => void;
 }
 
 export function PartBox(props: PartBoxProps): JSX.Element | null {
-  const { move, part, state, dead, aimed, pin, asking, onAsk, onReplace } = props;
+  const { move, part, state, dead, aimed, pin, asking, crossed, onAsk, onReplace } = props;
   const box = useRef<HTMLButtonElement>(null);
   const confirm = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -62,8 +64,9 @@ export function PartBox(props: PartBoxProps): JSX.Element | null {
         data-state={state}
         data-aimed={aimed}
         data-pin={pin}
-        aria-expanded={onAsk ? asking : undefined}
-        disabled={!onAsk}
+        aria-expanded={onAsk && crossed === undefined ? asking : undefined}
+        aria-pressed={crossed}
+        disabled={!onAsk || (crossed !== undefined && state === 'aside')}
         onClick={() => onAsk?.(!asking)}
       >
         <span className={s.name}>{part.name}</span>

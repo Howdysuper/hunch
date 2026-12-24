@@ -1,7 +1,7 @@
 /**
  * compare.ts
  * What it does: works out how long a case takes when you just check everything in order.
- * Why it exists: the gap between that and perfect play is the case's difficulty. A case where
+ * Why it exists: the gap between that and the best plan is the case's difficulty. A case where
  * checking in order is nearly perfect does not teach much.
  */
 import type { Case } from './types';
@@ -26,7 +26,7 @@ export function inOrderMinutes(c: Pick<Case, 'parts' | 'tests' | 'start'>): numb
   return from(c.start);
 }
 
-/** Share of time perfect play saves over checking in order: 0.3 means 30% faster. */
+/** Share of time the best plan saves over checking in order: 0.3 means 30% faster. */
 export function headroom(c: Pick<Case, 'parts' | 'tests' | 'start'>): number {
   return 1 - makeSolver(c).V(c.start) / inOrderMinutes(c);
 }

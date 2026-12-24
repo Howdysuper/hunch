@@ -94,4 +94,6 @@ A second program (`bruteForce` in `tests/unit/helpers.ts`) tries every sequence 
 
 ## What it assumes
 
-One broken part, checks that never lie, and repairs that always work. If any of those is false, "perfect play" is not perfect any more.
+One broken part, checks that never lie, and repairs that always work. If any of those is false, "the best plan" is not the best any more.
+
+It also does not know the answer. It is the fastest **on average**, so a lucky guess can finish sooner in one round.

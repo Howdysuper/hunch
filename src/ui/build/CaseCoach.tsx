@@ -12,7 +12,7 @@ import type { Study } from '../../worker/jobs';
 import ui from '../parts/ui.module.css';
 import s from './build.module.css';
 
-/** Below this, checking in order is nearly as good as perfect play. */
+/** Below this, checking in order is nearly as good as the best plan. */
 const TEACHES_LITTLE = 0.1;
 
 interface CaseCoachProps {
