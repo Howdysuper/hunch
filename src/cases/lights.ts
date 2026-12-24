@@ -1,10 +1,10 @@
-/** lights.ts: a string of lights with one dark section. Splitting in half beats going one by one. */
+/** lights.ts: a dark string of old lights. Splitting in half beats going one by one. */
 import type { Drawing } from '../builder/buildCase';
 
 export const lights: Drawing = {
-  title: 'Half the string of lights is dark',
+  title: 'The string of lights is dark',
   story:
-    'One section is dark. In this kind of string, one dead bulb stops every bulb after it. The string runs on batteries.',
+    'All eight bulbs share one wire, so one dead bulb turns off the whole string. A tester shows how far the power gets. It runs on batteries.',
   deadPart: 'Bulb 8',
   wallPower: false,
   source: 'Estimate',

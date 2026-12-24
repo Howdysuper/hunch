@@ -68,6 +68,20 @@ describe('buildCase', () => {
     }
   });
 
+  it('lets a check prove less than the whole path', () => {
+    const only = (name: string, alsoProves?: string[]): string[] => {
+      const parts = coffee.parts.map((p) => (p.name === name ? { ...p, alsoProves } : p));
+      const c = buildCase({ ...coffee, parts });
+      const t = c.tests.find((x) => c.parts[x.at]?.name === name);
+      return c.parts.filter((_, i) => ((t?.failMask ?? 0) >> i) & 1).map((p) => p.name);
+    };
+    expect(only('Power switch')).toEqual(['Outlet', 'Cord', 'Power switch']);
+    expect(only('Power switch', [])).toEqual(['Power switch']);
+    expect(only('Power switch', ['Cord'])).toEqual(['Cord', 'Power switch']);
+    // It cannot prove a part that does not feed it, or one that does not exist.
+    expect(only('Power switch', ['Clock light', 'Ghost'])).toEqual(['Power switch']);
+  });
+
   it('adds the safety line for wall power', () => {
     expect(buildCase({ ...coffee, wallPower: true }).safety).toContain('Unplug it first');
     expect(buildCase(coffee).safety).toBeUndefined();

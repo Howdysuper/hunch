@@ -167,6 +167,24 @@ function PartRow({ part, problems }: { part: DraftPart; problems: Problem[] }): 
         onChange={(checkMin) => set({ checkMin })}
         {...linked('checkMin')}
       />
+      {part.checkMin !== null && part.fedBy !== null && (
+        <label className={ui.field}>
+          <span>A good check clears</span>
+          <select
+            className={ui.input}
+            value={part.alsoProves ? part.alsoProves.length : 'path'}
+            onChange={(e) => set({ alsoProves: e.target.value === '0' ? [] : undefined })}
+          >
+            <option value="path">Every part up to here</option>
+            <option value="0">Only this part</option>
+            {!!part.alsoProves?.length && (
+              <option value={part.alsoProves.length}>
+                This part and {part.alsoProves.length} more
+              </option>
+            )}
+          </select>
+        </label>
+      )}
       <Minutes
         label="Fix, min"
         value={part.swapMin}

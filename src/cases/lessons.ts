@@ -50,7 +50,7 @@ const car: Drawing = {
 
 const speaker: Drawing = {
   title: 'The speaker is silent',
-  story: 'A friend already checked the Bluetooth link: it is connected.',
+  story: 'A friend already checked the Bluetooth link: its light moves with the music.',
   deadPart: 'Speaker cone',
   wallPower: false,
   source: 'Estimate',
@@ -72,9 +72,9 @@ const speaker: Drawing = {
       howOften: 5,
       swapMin: 4,
       checkMin: 1,
-      check: 'Does the speaker say connected?',
-      good: 'Connected',
-      bad: 'Searching',
+      check: 'Does its light move with the music?',
+      good: 'It moves',
+      bad: 'It is still',
       fix: 'Pair it again',
     },
     {

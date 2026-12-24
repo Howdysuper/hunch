@@ -32,6 +32,7 @@ export const printer: Drawing = {
     {
       name: 'Nozzle height',
       fedBy: 'Nozzle',
+      alsoProves: [],
       howOften: 3,
       swapMin: 8,
       checkMin: 4,
@@ -43,6 +44,7 @@ export const printer: Drawing = {
     {
       name: 'Plate surface',
       fedBy: 'Nozzle height',
+      alsoProves: [],
       howOften: 8,
       swapMin: 2,
       checkMin: 3,

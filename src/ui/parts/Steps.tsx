@@ -48,8 +48,8 @@ export function Steps(): JSX.Element {
         </div>
         <h3>2. Follow the suspects</h3>
         <p>
-          Orange parts could be broken. Green parts are cleared. The marks count past failures: more
-          marks, more likely.
+          Orange parts could be broken. Green parts are cleared. More marks mean that a part fails
+          more often.
         </p>
       </li>
       <li>

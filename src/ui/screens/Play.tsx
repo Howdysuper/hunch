@@ -261,7 +261,7 @@ export function PlayRound({ round, welcome = false }: PlayRoundProps): JSX.Eleme
           <SoundButton />
         </div>
         <div className={s.legend}>
-          <p>Marks count past failures.</p>
+          <p>More marks: fails more often. These are estimates.</p>
           <p title="The same round number always hides the same fault.">
             Round <span className="num">{round.number}</span>
           </p>

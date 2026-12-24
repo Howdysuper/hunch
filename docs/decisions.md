@@ -155,3 +155,11 @@ One entry per choice that shaped the code.
 - **Why:** in a round, Hunch crosses parts off for you. You can play well and never do that step in your head. In a real garage nobody does it for you.
 - **What we did:** a drill of five machines. You see what a check read, and you tap the parts it rules out. When you are wrong, the reason is always the same question: "If this part were broken, what would the check read?"
 - **Turned down:** asking this inside every round. It would slow down the game, and the coach already talks after each move.
+
+## 27. A check proves only what it can see
+
+- **Before:** every check on a part cleared all the parts before it. For the coffee maker, a meter that beeped on the thermal fuse also "cleared" the outlet. A real repair person would say that is wrong, and they would be right: that test is done with the plug out of the wall.
+- **What we did:** a check can say what it proves (`alsoProves`). Voltage checks still prove the whole path. Meter tests on one part prove only that part. The Wi-Fi case is the clearest one: "connected" proves the laptop's Wi-Fi, but not the internet.
+- **What changed:** the coffee maker's best plan still starts with the clock light, but the meter tests after it are worth less. The builder asks "A good check clears: every part up to here, or only this part".
+- **Turned down:** working it out from the words of the check. A guess that is wrong would teach something false.
+- **Also changed:** the marks on a part were called "past failures" and "the repair log". Nobody kept a log. They are estimates, so now they say so.

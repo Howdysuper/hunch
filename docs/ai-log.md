@@ -163,3 +163,26 @@ Every AI-assisted change, written the same day: the tool, what was asked, what i
 **What was not checked.** No person has used the checkup or "Call it". The checkup's two halves have the same numbers, but we do not know if people find them equally hard.
 
 **Checked by the team:** not yet.
+
+## 2026-12-24 · Claude (Claude Code): a third cold review
+
+**Asked.** Have an AI that had never seen Hunch score it next to two other public entries, and fix what it finds.
+
+**What it did.** It gave 79 out of 100 for Hunch, 78 for Pulse and 60 for Neuronaut, with the official form. These are an AI's opinions, not a judge's scores.
+
+**What it made.** `alsoProves`, the question about it in the builder, and new words for eight checks.
+
+**What AI got wrong, and how it was caught.**
+
+| Mistake                                                                                              | Caught by                              |
+| ---------------------------------------------------------------------------------------------------- | -------------------------------------- |
+| Meter tests with the plug out "cleared" the outlet. The first version had this wrong in three cases. | The new AI, playing the cases          |
+| "The laptop says connected" was used as proof that the internet works.                               | The new AI                             |
+| The lights case said half the string was dark, and then treated all eight bulbs as suspects.         | The new AI                             |
+| It called made-up counts "the repair log".                                                           | The new AI                             |
+| The review blamed luck, but did not say whose luck.                                                  | The new AI                             |
+| Four browser tests at once were too slow on a laptop, and three failed for no real reason.           | Running the three again, two at a time |
+
+**What was not checked.** Someone who repairs things should read all eight cases. We do not know if the checks in them are what a real technician would do.
+
+**Checked by the team:** not yet.

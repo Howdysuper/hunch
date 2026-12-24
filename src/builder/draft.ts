@@ -7,10 +7,12 @@
 import type { Drawing, DrawnPart } from './buildCase';
 import { newPart, quickChain } from './quickChain';
 
-export interface DraftPart extends Omit<DrawnPart, 'fedBy'> {
+export interface DraftPart extends Omit<DrawnPart, 'fedBy' | 'alsoProves'> {
   key: number;
   /** Key of the part that feeds this one, or null for the source. */
   fedBy: number | null;
+  /** Keys of the other parts that its check proves. See DrawnPart. */
+  alsoProves?: number[] | undefined;
 }
 
 export interface Draft {
@@ -38,10 +40,11 @@ const nextKey = (parts: readonly DraftPart[]): number =>
 /** Give each part a key, and connect by key. */
 function withKeys(parts: readonly DrawnPart[]): DraftPart[] {
   const keyOf = new Map(parts.map((p, key) => [p.name, key]));
-  return parts.map((p, key) => ({
+  return parts.map(({ alsoProves, ...p }, key) => ({
     ...p,
     key,
     fedBy: p.fedBy === null ? null : (keyOf.get(p.fedBy) ?? null),
+    ...(alsoProves && { alsoProves: alsoProves.flatMap((n) => keyOf.get(n) ?? []) }),
   }));
 }
 
@@ -69,10 +72,11 @@ export function toDrawing(d: Draft): Drawing {
     deadPart,
     wallPower: d.wallPower,
     source: d.source,
-    parts: d.parts.map(({ key: _, ...p }) => ({
+    parts: d.parts.map(({ key: _, alsoProves, ...p }) => ({
       ...p,
       name: p.name.trim(),
       fedBy: nameOf(p.fedBy),
+      ...(alsoProves && { alsoProves: alsoProves.flatMap((k) => nameOf(k) || []) }),
     })),
   };
 }
@@ -80,7 +84,12 @@ export function toDrawing(d: Draft): Drawing {
 /** Add an empty part, fed by the last one. */
 export function addPart(d: Draft): Draft {
   const key = nextKey(d.parts);
-  const part: DraftPart = { ...newPart('', null), key, fedBy: d.parts.at(-1)?.key ?? null };
+  const part: DraftPart = {
+    ...newPart('', null),
+    alsoProves: undefined,
+    key,
+    fedBy: d.parts.at(-1)?.key ?? null,
+  };
   return { ...d, parts: [...d.parts, part], dead: d.dead ?? key };
 }
 
@@ -93,6 +102,7 @@ export function removePart(d: Draft, key: number): Draft {
   const gone = d.parts.find((p) => p.key === key);
   const parts = d.parts
     .filter((p) => p.key !== key)
-    .map((p) => (p.fedBy === key ? { ...p, fedBy: gone?.fedBy ?? null } : p));
+    .map((p) => (p.fedBy === key ? { ...p, fedBy: gone?.fedBy ?? null } : p))
+    .map((p) => (p.alsoProves ? { ...p, alsoProves: p.alsoProves.filter((k) => k !== key) } : p));
   return { ...d, parts, dead: d.dead === key ? (parts.at(-1)?.key ?? null) : d.dead };
 }

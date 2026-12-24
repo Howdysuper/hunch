@@ -46,6 +46,9 @@ function parsePart(x: unknown): DrawnPart | null {
     ...extra('good'),
     ...extra('bad'),
     ...extra('fix'),
+    ...(Array.isArray(x.alsoProves)
+      ? { alsoProves: x.alsoProves.slice(0, MAX_PARTS).map((n) => cleanText(n, MAX_NAME)) }
+      : {}),
     ...(isLook(x.look) ? { look: x.look } : {}), // cases from before 3D have no shape
   };
 }

@@ -12,7 +12,7 @@ import type { Machine } from '../builder/buildCase';
 import { count, has, makeSolver, type Solver } from '../engine/solver';
 import type { Action } from '../engine/types';
 import { timeOf } from './explain';
-import { namesIn, proof } from './meaning';
+import { either, namesIn, proof } from './meaning';
 import { totalMinutes } from './review';
 import { momentOf, type Round } from './round';
 import { startReady, type Start } from './sources';
@@ -40,10 +40,6 @@ export const startDemo = (): Start & { number: number; demo: boolean } => ({
   demo: true,
 });
 
-/** ["A", "B", "C"] → "A, B or C". */
-const either = (names: string[]): string =>
-  names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} or ${names.at(-1) ?? ''}`;
-
 /** The suspect with the most marks: what most people would replace first. */
 function temptation(c: Machine, S: number): number {
   const suspects = c.parts.map((_, i) => i).filter((i) => has(S, i));
@@ -58,7 +54,7 @@ function resist(r: Round, S: number, solver: Solver): Beat[] {
   const only = prior / all < 0.5 ? 'only ' : '';
   return [
     {
-      say: `Ooh, ${name}: ${plural(prior, 'mark')}. Each mark is a past failure, and nothing has more. My gut says: just fix it.`,
+      say: `Ooh, ${name}: ${plural(prior, 'mark')}. More marks means it fails more often, and nothing here has more. My gut says: just fix it.`,
       mood: 'think',
       at: { kind: 'swap', i },
     },

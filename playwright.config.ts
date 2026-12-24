@@ -12,7 +12,7 @@ export default defineConfig({
   testDir: 'tests/e2e',
   timeout: 30_000,
   fullyParallel: true,
-  workers: 4,
+  workers: 2, // each one draws a 3D bench, and four at once are too slow on a laptop
   use: {
     baseURL: online ?? 'http://localhost:4210',
     // Use the Chrome that is already installed. On GitHub, Playwright installs its own.
@@ -21,5 +21,10 @@ export default defineConfig({
   },
   ...(online
     ? {}
-    : { webServer: { command: 'npm run preview -- --port 4210 --strictPort', port: 4210 } }),
+    : {
+        webServer: {
+          command: 'node node_modules/vite/bin/vite.js preview --port 4210 --strictPort',
+          port: 4210,
+        },
+      }),
 });

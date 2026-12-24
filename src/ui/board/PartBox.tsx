@@ -72,7 +72,7 @@ export function PartBox(props: PartBoxProps): JSX.Element | null {
         <span className={s.name}>{part.name}</span>
         {dead && <span className="hidden">not working</span>}
         <span className={s.state}>{STATE_WORDS[state]}</span>
-        <span className="hidden">{plural(part.prior, 'failure')} in the repair log</span>
+        <span className="hidden">{plural(part.prior, 'mark')} for how often it fails</span>
         <Tally count={part.prior} />
         <span className={`${s.cost} num`}>fix {part.swapMin} min</span>
       </button>

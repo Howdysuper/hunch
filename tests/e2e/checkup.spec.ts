@@ -20,9 +20,9 @@ test('the checkup compares first moves before and after practice', async ({ page
     () => replace(page, 'Signal light'),
     check('Is there sound after the microphone?'),
     check('Does the battery read 36 V?'),
-    check('Does the receiver light blink?'),
+    check('Does the video light on it blink?'),
     () => replace(page, 'Power bank'),
-    () => replace(page, 'Battery pack'),
+    () => replace(page, 'Controller'),
   ]);
 
   // The answers stay hidden, even after a reload.

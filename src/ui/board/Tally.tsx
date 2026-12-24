@@ -1,7 +1,7 @@
 /**
  * Tally.tsx
  * What it does: draws a count as tally marks, in fives.
- * Why it exists: "6 marks in the repair log" is easier to compare at a glance than a chance,
+ * Why it exists: "6 marks" is easier to compare at a glance than a chance,
  * and it is exactly what the weight means.
  */
 import type { JSX } from 'react';

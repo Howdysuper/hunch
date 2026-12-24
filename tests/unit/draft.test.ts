@@ -33,6 +33,12 @@ describe('draft', () => {
     expect(toDrawing(removePart(chain, 2)).deadPart).toBe('Cord');
   });
 
+  it('keeps what a check proves when a part is renamed or removed', () => {
+    const d = changePart(chain, 2, { alsoProves: [1] });
+    expect(toDrawing(changePart(d, 1, { name: 'Wire' })).parts[2]?.alsoProves).toEqual(['Wire']);
+    expect(toDrawing(removePart(d, 1)).parts[1]?.alsoProves).toEqual([]);
+  });
+
   it('adds each new part to the end', () => {
     const d = addPart(chain);
     expect(d.parts.at(-1)).toMatchObject({ key: 3, fedBy: 2, name: '' });

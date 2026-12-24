@@ -63,6 +63,10 @@ export default function How(): JSX.Element {
           Each part is a switch: on means suspected, off means cleared. A check splits the switches
           into two groups. Flip some and watch.
         </p>
+        <p>
+          Which switches does a check cover? Power that reaches the bulb proves every part before
+          it. A meter that beeps on a cord proves only the cord.
+        </p>
         <Switches />
       </section>
       <section>
@@ -97,8 +101,8 @@ a repair  = its minutes
           <li>Exactly one part is broken.</li>
           <li>Checks never lie, and a repair always works.</li>
           <li>
-            The failure counts and minutes in the ready cases are estimates for teaching. They were
-            not measured.
+            The marks and minutes in the ready cases are estimates for teaching. They were not
+            measured.
           </li>
           <li>Hunch is practice. It is not a repair guide for real powered equipment.</li>
         </ul>

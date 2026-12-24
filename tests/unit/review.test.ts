@@ -62,7 +62,7 @@ describe('your time against the best plan', () => {
   it('splits the gap into choices and luck, and the two add up', () => {
     const r = reviewRound(robot, 4, [swap(0), t(0), t(3), swap(5), t(4), swap(4)]);
     expect(whereTimeWent(r)).toBe(
-      'You took 22 min more than the best plan. Your choices cost 17.4 min of that. The other 4.6 min was luck: with this fault, the best plan happened to get there sooner than it usually does.',
+      'You took 22 min more than the best plan. Your choices cost 17.4 min of that. The other 4.6 min was luck: the best plan found this fault sooner than it usually does.',
     );
   });
 

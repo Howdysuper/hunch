@@ -43,6 +43,18 @@ describe('meaning', () => {
     );
   });
 
+  it('claims only what the check could see', () => {
+    const c = buildCase(coffee, 'x');
+    const cord = c.tests.findIndex((t) => c.parts[t.at]?.name === 'Cord');
+    const i = c.parts.findIndex((p) => p.name === 'Cord');
+    expect(meaning(round([{ kind: 'test', i: cord }], coffee, 0))).toMatch(
+      /^Cord is fine\. Cleared: Cord\./,
+    );
+    expect(meaning(round([{ kind: 'test', i: cord }], coffee, i))).toMatch(
+      /^The trouble is at Cord\./,
+    );
+  });
+
   it('never clears the broken part, and always says what to do with the last suspect', () => {
     const random = randomFrom(7);
     for (const ready of READY_CASES)

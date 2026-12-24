@@ -39,7 +39,7 @@ export default function Cases(): JSX.Element {
       <PracticeNext />
 
       <h2 className={s.title}>Ready to play</h2>
-      <p>Failure counts and minutes in these cases are estimates.</p>
+      <p>The marks and minutes in these cases are estimates.</p>
       <ul className={s.shelf}>
         {READY.map((r) => (
           <Manual key={r.id} ready={r} best={best.get(r.id)} />

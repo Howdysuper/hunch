@@ -69,6 +69,9 @@ export function biggest(habits: Record<Habit, number>): Habit | null {
  * Your time against the best plan on this fault, split into choices and luck. The two add up to
  * the gap: the choices are the lost minutes, and luck is everything they do not explain. The best
  * plan is the fastest on average, so with luck you can beat it.
+ *
+ * Luck has two halves: you can be slower than choices like yours usually are, and the best plan can
+ * be faster than it usually is. The sentence names the bigger half.
  */
 export function whereTimeWent(r: Review): string {
   const gap = r.yourMinutes - r.perfectMinutes;
@@ -82,9 +85,20 @@ export function whereTimeWent(r: Review): string {
   if (lost === 0 && luck === 0) return 'You took the same time as the best plan.';
   if (lost === 0) return `You took ${against}, and that was all luck. Your choices lost nothing.`;
   if (luck === 0) return `You took ${against}, and all of it came from your choices.`;
-  if (luck > 0)
-    return `You took ${against}. Your choices cost ${minutes(lost)} of that. The other ${minutes(luck)} was luck: with this fault, the best plan happened to get there sooner than it usually does.`;
-  return `You took ${against}, thanks to luck: the fault was in a good place for your moves. On most days, choices like yours cost ${minutes(lost)} more than the best plan.`;
+  const planWasQuick = r.startValue - r.perfectMinutes;
+  const youWereSlow = r.yourMinutes - r.startValue - r.totalLost;
+  if (luck > 0) {
+    const whose =
+      planWasQuick > youWereSlow
+        ? 'the best plan found this fault sooner than it usually does'
+        : 'your moves found this fault later than they usually would';
+    return `You took ${against}. Your choices cost ${minutes(lost)} of that. The other ${minutes(luck)} was luck: ${whose}.`;
+  }
+  const whose =
+    planWasQuick < youWereSlow
+      ? 'the best plan found this fault later than it usually does'
+      : 'your moves found this fault sooner than they usually would';
+  return `You took ${against}, thanks to luck: ${whose}. On average, choices like yours cost ${minutes(lost)} more than the best plan.`;
 }
 
 /** Grade a whole round. `opening` moves were made for the learner and are not graded. */

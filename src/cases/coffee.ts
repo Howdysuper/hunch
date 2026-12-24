@@ -22,6 +22,7 @@ export const coffee: Drawing = {
     {
       name: 'Cord',
       fedBy: 'Outlet',
+      alsoProves: [], // a meter test sees one part, with the power off
       howOften: 2,
       swapMin: 10,
       checkMin: 3,
@@ -32,6 +33,7 @@ export const coffee: Drawing = {
     {
       name: 'Power switch',
       fedBy: 'Cord',
+      alsoProves: [], // a meter test sees one part, with the power off
       howOften: 3,
       swapMin: 12,
       checkMin: 2,
@@ -42,6 +44,7 @@ export const coffee: Drawing = {
     {
       name: 'Thermal fuse',
       fedBy: 'Power switch',
+      alsoProves: [], // a meter test sees one part, with the power off
       howOften: 4,
       swapMin: 15,
       checkMin: 3,
@@ -52,6 +55,7 @@ export const coffee: Drawing = {
     {
       name: 'Heater',
       fedBy: 'Thermal fuse',
+      alsoProves: [], // a meter test sees one part, with the power off
       howOften: 1,
       swapMin: 25,
       checkMin: 4,

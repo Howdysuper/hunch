@@ -5,6 +5,9 @@
  * this file works out what each check would tell you. All eight ready cases use it too.
  *
  * The one rule: a check on a part reads bad if that part, or anything feeding it, is broken.
+ * Some checks see less. A meter that beeps on a cord says nothing about the outlet before it, so a
+ * check can also list exactly what it proves.
+ *
  * So a check on the part that is not working could only read bad. It is left out, because nobody
  * should pay minutes for an answer they already have.
  */
@@ -25,6 +28,11 @@ export interface DrawnPart {
   good?: string;
   bad?: string;
   fix?: string;
+  /**
+   * Leave this out if a good reading proves every part before this one too, as a voltage does.
+   * Otherwise, name the other parts it proves. An empty list means it tests only this part.
+   */
+  alsoProves?: string[] | undefined;
   /** Its shape on the bench. Without it, the name decides. */
   look?: Look | undefined;
 }
@@ -70,9 +78,24 @@ function upstream(d: Drawing, at: Map<string, number>, i: number): number {
   return mask;
 }
 
+/** The parts that a good reading clears, as a suspect number. */
+function provenBy(d: Drawing, at: Map<string, number>, i: number): number {
+  const path = upstream(d, at, i);
+  const also = d.parts[i]?.alsoProves;
+  if (!also) return path;
+  const listed = also.reduce((mask, name) => mask | (1 << (at.get(name) ?? i)), 1 << i);
+  return listed & path; // a check cannot prove a part that does not feed it
+}
+
 /** "Battery" reads better as "the battery" inside a question, but "USB cable" stays as it is. */
 const inSentence = (name: string): string =>
   /^[A-Z][a-z]+(\s|$)/.test(name) ? name.charAt(0).toLowerCase() + name.slice(1) : name;
+
+/** What a check asks if nobody wrote a question for it. */
+const askAbout = ({ name, alsoProves }: DrawnPart): string =>
+  alsoProves?.length === 0
+    ? `Is the ${inSentence(name)} good by itself?`
+    : `Does it work as far as the ${inSentence(name)}?`;
 
 /** Build the playable case. */
 export function buildCase(d: Drawing, id = 'custom'): Machine {
@@ -91,9 +114,9 @@ export function buildCase(d: Drawing, id = 'custom'): Machine {
       ? []
       : [
           {
-            name: p.check ?? `Does it work as far as the ${inSentence(p.name)}?`,
+            name: p.check ?? askAbout(p),
             min: p.checkMin,
-            failMask: upstream(d, at, i),
+            failMask: provenBy(d, at, i),
             at: i,
             good: p.good ?? 'Yes',
             bad: p.bad ?? 'No',

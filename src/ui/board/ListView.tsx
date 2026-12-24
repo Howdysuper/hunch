@@ -6,7 +6,7 @@
  */
 import type { JSX } from 'react';
 import { has } from '../../engine/solver';
-import { minutes } from '../../game/words';
+import { minutes, plural } from '../../game/words';
 import type { BoardProps } from './Board';
 import { STATE_WORDS } from './PartBox';
 import ui from '../parts/ui.module.css';
@@ -29,7 +29,7 @@ export function ListView({ c, moment, onAct }: BoardProps): JSX.Element {
                 {STATE_WORDS[moment.parts[i] ?? 'aside']}
                 {i === c.dead && ', and the part that is not working'}.{' '}
                 {p.fedBy === null ? 'The source.' : `Fed by ${c.parts[p.fedBy]?.name ?? ''}.`}{' '}
-                {p.prior} in the repair log.
+                {plural(p.prior, 'mark')} for how often it fails.
               </p>
             </div>
             {test && (

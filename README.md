@@ -76,7 +76,7 @@ More: [requirements](docs/requirements.md), [decisions](docs/decisions.md), [AI 
 ## What it does not do
 
 - It assumes one broken part, checks that never lie, and repairs that always work.
-- The failure counts and minutes in the ready cases are **estimates**. We have not measured them.
+- The marks (how often a part fails) and the minutes in the ready cases are **estimates**. We have not measured them.
 - **It has not been tested with people yet**, so we cannot say that it teaches anything.
 - It is practice, not a repair guide for real powered equipment.
 

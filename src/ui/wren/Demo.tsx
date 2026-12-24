@@ -12,7 +12,7 @@ import type { Beat } from '../../game/demo';
 import type { Round } from '../../game/round';
 import { ask } from '../../worker/client';
 import ui from '../parts/ui.module.css';
-import { buttonFor, Reach } from './Reach';
+import { buttonFor, Reach, uncoverBench } from './Reach';
 import { Wren } from './Wren';
 import s from './strip.module.css';
 
@@ -63,6 +63,8 @@ export function Demo({ round, onShow, onAgain, onEnd }: DemoProps): JSX.Element 
   const beat = beats[at];
   const over = beats.length > 0 && at === beats.length - 1;
 
+  // On a small laptop her strip would hide the last row of parts.
+  useEffect(() => uncoverBench(strip.current), []);
   useEffect(() => onShow(beat?.at), [beat, onShow]);
 
   // One thought: time to read it, then the press if there is one, then the next thought.

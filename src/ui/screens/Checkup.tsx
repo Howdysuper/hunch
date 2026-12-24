@@ -172,8 +172,8 @@ function Machines({ form, onDone }: { form: 0 | 1; onDone: (picks: Pick[]) => vo
       </div>
       <p className={ui.note}>
         <strong>What would you do first?</strong> Run one check, or tap a part and replace it. The
-        goal is to get it fixed in the fewest minutes on average. Marks count how often each part
-        has failed before.
+        goal is to get it fixed in the fewest minutes on average. More marks mean that a part fails
+        more often.
       </p>
       <Board key={c.id} c={c} moment={moment} onAct={answer} flat />
     </main>
