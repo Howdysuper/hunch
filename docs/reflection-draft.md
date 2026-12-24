@@ -1,71 +1,100 @@
-# Resources and AI reflection (draft)
+# Resources and AI Reflection (draft)
 
-This draft uses only what is in [ai-log.md](ai-log.md). Lines marked **Team** are for you to write. Put the sources into APA or MLA format, and keep the finished document to four pages.
+These are the questions on TSA's official form (2027 and 2028 guide, Forms Appendix, pages 405 and 406). Ask your advisor for the form, and copy the finished answers onto it. Four pages at most. No names and no school.
 
-## How we used AI
+The facts below come from [ai-log.md](ai-log.md). Lines marked **Team** are questions that only you can answer. The form is not complete until you have, and AI should not write them for you.
 
-We used Claude (Opus 5.6, in Claude Code). It wrote most of the first version of the code, the tests and these documents on December 22, 2026, from a plan that was also written with AI help.
+## 1. Program resources used
 
-**Team:** what did you decide, change or write yourselves? Which parts can each person explain?
+React and TypeScript (the screens), Vite (the build), Three.js (the 3D bench), Dexie (saving on the device), Zustand (the round being played), qrcode and jsQR (class codes), lz-string (short links), Vitest and Playwright (tests), axe (accessibility), GitHub (history and automatic checks), and Cloudflare Pages (the website). Every source is listed at the end.
 
-The app itself has no AI in it. Wren is not a chatbot: the solver writes her facts, and people can read every line that makes her talk. We left a chatbot out on purpose, because it can be wrong, it needs the internet, and we could not explain its answers.
+**Did you use AI?** Yes, so questions 4 to 8 apply.
 
-**Team:** say which of these choices were yours, and which you only agreed with.
+## 4. Format of AI use
 
-## How we checked it
+**Both.** AI made code and text, and it looked for information.
 
-- **The math.** A second program with no shortcuts solves 300 random cases. Both give the same answer every time.
-- **The example game.** The six moves in our plan give the same minutes lost and the same score, 39.
-- **The app.** A browser plays whole games with the mouse and with only the keyboard, and plays offline.
-- **A second opinion.** AIs that had never seen Hunch scored it and looked for mistakes. They found real ones, listed below. They are not judges, and they are not students.
-- **Not checked yet:** whether people enjoy it, understand it or learn from it. See [study.md](study.md).
+## 5. AI tools used
 
-## What AI got wrong
+Claude (Anthropic), in Claude Code and in the Aside browser. The app itself has no AI in it.
 
-1. **It said our first idea was new.** An earlier AI-assisted plan led us to build ReStart, a CPR coach, and claimed that no similar product existed. Later research found one that does. Now we list similar products inside the app.
-2. **It built a claim nobody had measured.** ReStart said that it measured the depth of a push. That was never checked against a ruler.
-3. **Its first flashlight case taught nothing.** Checking in order was already perfect play. A test that compares the two showed this, and the numbers were changed.
-4. **It covered up a button.** A small style change put a check on top of the "Replace" button, so nobody could replace a part. The browser tests caught it.
-5. **Its first class QR code was too dense to scan easily.** It now sends the name of a ready case, not the whole case.
-6. **It forgot the newcomer.** The app worked, but its first screen never said that it was a game or how to win. One of us asked if a newcomer would understand it, and the answer was no. AI then added a welcome sheet and a first round with a pin on the next button. One of us tried that and said it did not help, because it showed what to press but not how to think. So AI built Wren, who thinks out loud.
-7. **It called its own answer "perfect".** A lucky player finished sooner than "perfect play", which made no sense. It is the best plan **on average**, and now the app says so.
-8. **It sold a useless check.** On a machine you build yourself, it offered to test the part that you already knew was not working. Now the builder leaves out any check that can only give one answer.
+## 6. AI use explanation
 
-**Team:** which of these surprised you? What will you do differently next time?
+**Context: what did you give the AI?** The TSA theme and rating form, a written plan, and rules for the work: no server, no accounts, no chatbot in the app, plain words, and no file that a student could not explain.
 
-## What we learned
+**Role: what did you use it for?** Most of the first version of the code, the tests and the documents. Finding similar products. Reviewing the app as if it had never seen it.
 
-**Team:** write this together, after the tests with people.
+**Action and outcomes: what did you ask it to do?**
 
-## Resources
+| We asked for                                                         | What came out                                                                             |
+| -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| A solver that finds the fastest move, and proof that it is right     | The engine, and a second program with no shortcuts that agrees on 300 of 300 random cases |
+| A bench that shows doubt, not decoration                             | 3D parts that float while they are suspects                                               |
+| A person who thinks out loud, because a pointing arrow did not teach | Wren, whose every number comes from the solver                                            |
+| A cold review by an AI that had never seen the app                   | A list of real mistakes, some of them below                                               |
+
+**Team:** what did each of you decide, write or change? Which parts can each of you explain without notes?
+
+## 7. Effectiveness
+
+**How did you check it?** The math has a second program to agree with. A browser plays whole games with the mouse, with only the keyboard, and with no internet. The facts about other products were read on their own pages.
+
+**Was it wrong or misleading?** Yes, many times. These changed the project the most:
+
+1. **It said that our first idea was new.** An earlier plan led us to a CPR coach, and claimed that nothing like it existed. Later research found one. We stopped, and now we list similar products inside the app.
+2. **Its first case taught nothing.** Checking the flashlight in order was already the best plan. A table that compares the two showed it.
+3. **It forgot the newcomer.** The first screen never said that this is a game. It added a pointer to the next button. One of us tried it, and said that it showed what to press but not how to think. That is why Wren exists.
+4. **It called its own answer "perfect".** Then a lucky player finished sooner than "perfect play". It is the best plan **on average**, and now the app says so.
+5. **It sold a useless check.** On a machine you build yourself, it offered to test the part that you already knew was broken.
+
+**What the checks could not see.** All the tests passed while numbers 3, 4 and 5 were in the app. Tests find code that does the wrong thing. They do not find a screen that says the wrong thing. People and slow reading found those.
+
+**What we still do not know.** No student outside the project has used Hunch, so we cannot say that it teaches. The checkup in the app is there to find out.
+
+**Team:** which of these did you find yourselves? What would you do differently?
+
+## 8. Ethical reflection
+
+Facts you can use:
+
+- There is no AI in the app, so nobody who plays it depends on one. Every sentence that Wren says comes from code you can read.
+- No account and no names. Nothing that a student does leaves the device.
+- The failure counts are labeled as estimates in the app, because nobody measured them.
+- AI wrote most of the first version. This form says so, and so does the log.
+
+**Team:** the form asks how you made sure that the work shows **your own** ideas, understanding and creativity, and how you avoided relying on AI too much. Answer honestly, and with examples.
+
+## Sources (APA 7)
 
 **Ideas and similar products**
 
-**Team:** open every link before you cite it, and write the date you read it.
+- Collins, C. (2026, November 5). _Fault-finding trainer_. https://geekychris.github.io/tools/fault-finder/
+- de Kleer, J., & Williams, B. C. (1987). Diagnosing multiple faults. _Artificial Intelligence, 32_(1), 97–130. https://doi.org/10.1016/0004-3702(87)90063-4
+- _Faultline101: Train troubleshooters, not parts-changers_. (2026). https://faultline101.com
+- _Faultpath: The answer only counts if you can show why_. (n.d.). Retrieved December 22, 2026, from https://faultpath.org
+- Qualtech Systems. (2026). _TEAMS-RDS_. https://teamqsi.com
+- _Relay Response: CPR readiness for everyone_. (n.d.). Retrieved December 22, 2026, from https://relayresponse.com
 
-- Collins, C. (2026). "Fault-finding trainer." geekychris.github.io/tools/fault-finder. Read December 24, 2026.
-- de Kleer, J., and Williams, B. C. (1987). "Diagnosing Multiple Faults." _Artificial Intelligence_.
-- Faultpath. faultpath.org. Read December 22, 2026.
-- Faultline101. faultline101.com. Read December 22, 2026.
-- Qualtech Systems. "TEAMS-RDS Training Center Demo Guide." teamqsi.com.
-- Relay Response. relayresponse.com. Read December 22, 2026.
+**Software**
 
-**Software and fonts**
+- Anthropic. (2026). _Claude_ [Large language model]. https://claude.ai
+- Day, R. (2024). _qrcode_ (Version 1.5.4) [Computer software]. MIT License. https://github.com/soldair/node-qrcode
+- Deque Systems. (2026). _axe-core for Playwright_ (Version 4.14.1) [Computer software]. MPL 2.0. https://github.com/dequelabs/axe-core-npm
+- Fahlander, D. (2026). _Dexie.js_ (Version 4.4.7) [Computer software]. Apache 2.0. https://dexie.org
+- Fu, A. (2026). _Vite PWA_ (Version 2.0.0) [Computer software]. MIT License. https://vite-pwa-org.netlify.app
+- Meta Open Source. (2026). _React_ (Version 19.3.1) [Computer software]. MIT License. https://react.dev
+- Microsoft. (2025). _TypeScript_ (Version 5.9.3) [Computer software]. Apache 2.0. https://www.typescriptlang.org
+- Microsoft. (2026). _Playwright_ (Version 1.66.1) [Computer software]. Apache 2.0. https://playwright.dev
+- pieroxy. (2023). _lz-string_ (Version 1.5.0) [Computer software]. MIT License. https://github.com/pieroxy/lz-string
+- Poimandres. (2026). _Zustand_ (Version 5.1.1) [Computer software]. MIT License. https://github.com/pmndrs/zustand
+- Three.js authors. (2026). _Three.js_ (Version 0.188.0) [Computer software]. MIT License. https://threejs.org
+- Vitest Team. (2026). _Vitest_ (Version 5.1.2) [Computer software]. MIT License. https://vitest.dev
+- Vite Team. (2026). _Vite_ (Version 8.4.5) [Computer software]. MIT License. https://vite.dev
+- Wolfe, C. (2021). _jsQR_ (Version 1.4.0) [Computer software]. Apache 2.0. https://github.com/cozmo/jsQR
 
-- @fontsource/ibm-plex-mono 5.3.2 (OFL-1.1)
-- @fontsource/ibm-plex-sans 5.3.1 (OFL-1.1)
-- Barlow Condensed (OFL-1.1), from https://github.com/jpt/barlow
-- dexie 4.4.7 (Apache-2.0)
-- jsqr 1.4.0 (Apache-2.0)
-- lz-string 1.5.0 (MIT)
-- qrcode 1.5.4 (MIT)
-- react 19.3.1 (MIT)
-- react-dom 19.3.1 (MIT)
-- zustand 5.1.1 (MIT)
-- three 0.188.0 (MIT), for the 3D bench
-- vite 8.4.5 (MIT)
-- vite-plugin-pwa 2.0.0 (MIT)
-- typescript 5.9.3 (Apache-2.0)
-- vitest 5.1.2 (MIT)
-- @playwright/test 1.66.1 (Apache-2.0)
-- @axe-core/playwright 4.14.1 (MPL-2.0)
+**Fonts**
+
+- IBM. (2026). _IBM Plex Sans and IBM Plex Mono_ (Fontsource Versions 5.3.1 and 5.3.2) [Typefaces]. SIL Open Font License 1.1. https://www.ibm.com/plex/
+- Tribby, J. (n.d.). _Barlow Condensed_ [Typeface]. SIL Open Font License 1.1. https://github.com/jpt/barlow
+
+**Team:** open each link before you hand this in.
