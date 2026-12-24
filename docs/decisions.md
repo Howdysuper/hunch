@@ -112,3 +112,10 @@ One entry per choice that shaped the code.
 - **Why:** "3 suspects became 1" is a result, not a reason. The reason is what Hunch teaches, so it is now under every reading: "Everything up to Switch works. Cleared: Batteries, Switch."
 - **What it does not say:** which move is best. Outside the round with help, you still choose, and the review still grades you.
 - **Turned down:** saying it only in the first round. Harder machines are where people need the reason most.
+
+## 21. Choices and luck, side by side
+
+- **Before:** the review said "Fixed in 51 min. Perfect play takes 35 min", and then "4.3 min lost". A reader expects 16, so the review looked wrong.
+- **Why both are right:** 4.3 is what the choices cost on average. The rest is where the fault happened to be. A good plan can still have a slow day.
+- **What we did:** one sentence splits the gap into choices and luck, and the two add up. `whereTimeWent` in `src/game/review.ts` writes it, and a test checks the sum. A chance now shows its marks: "33% chance (6 of the 18 marks left)".
+- **Turned down:** showing only the minutes on the clock. That would grade luck, and this app grades choices.

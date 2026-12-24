@@ -55,6 +55,10 @@
   gap: var(--s4);
   align-items: center;
 }
+.why {
+  max-width: 58ch;
+  margin-top: var(--s2);
+}
 .key {
   margin-bottom: var(--s3);
   font-size: var(--t-s);

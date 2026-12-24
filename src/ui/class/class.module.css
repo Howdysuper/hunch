@@ -19,6 +19,14 @@
 .classes a {
   padding: var(--s3) 0;
 }
+.habits {
+  display: grid;
+  gap: var(--s2);
+  font-size: var(--t-s);
+}
+.habits dt {
+  font-weight: 600;
+}
 .scroll {
   overflow-x: auto;
 }

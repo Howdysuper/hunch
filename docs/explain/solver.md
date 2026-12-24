@@ -53,18 +53,18 @@ Look at the check **"Is the hub light on?"** It takes 1 minute.
 
 Do the same for the other moves and compare:
 
-| First move                 |      Cost | Minutes lost |
-| -------------------------- | --------: | -----------: |
-| Is the hub light on?       | **11.11** |            0 |
-| Does the motor shaft spin? |     11.50 |         0.39 |
-| Battery voltage under load |     12.11 |         1.00 |
-| Replace the battery        |     12.11 |         1.00 |
-| Voltage at the hub input   |     12.67 |         1.56 |
-| Replace the motor          |     24.89 |        13.78 |
+| First move                        |      Cost | Minutes lost |
+| --------------------------------- | --------: | -----------: |
+| Is the hub light on?              | **11.11** |            0 |
+| Does the motor shaft spin?        |     11.50 |         0.39 |
+| Is the battery strong enough?     |     12.11 |         1.00 |
+| Replace the battery               |     12.11 |         1.00 |
+| Does power reach the control hub? |     12.67 |         1.56 |
+| Replace the motor                 |     24.89 |        13.78 |
 
 The hub light is cheapest, so it is the best move, and 11.11 is the value of the whole case. **Minutes lost** is your move's cost minus the best move's cost. That is the whole grading system.
 
-Notice that "Voltage at the hub input" splits the weights exactly in half (9 and 9), and it still loses. It takes 3 minutes, and the hub light takes 1. **An even split is not always the best check.**
+Notice that "Does power reach the control hub?" splits the weights exactly in half (9 and 9), and it still loses. It takes 3 minutes, and the hub light takes 1. **An even split is not always the best check.**
 
 ### Where did the 9 come from?
 

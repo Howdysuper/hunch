@@ -9,7 +9,12 @@ import { count } from '../../engine/solver';
 import type { Action, Case, Grade } from '../../engine/types';
 import { moveName } from '../../game/explain';
 import { HABITS } from '../../game/habits';
-import { totalMinutes, type Review as ReviewData, type ReviewedMove } from '../../game/review';
+import {
+  totalMinutes,
+  whereTimeWent,
+  type Review as ReviewData,
+  type ReviewedMove,
+} from '../../game/review';
 import { momentOf, type Round } from '../../game/round';
 import { minutes, plural } from '../../game/words';
 import { Board } from '../board/Board';
@@ -72,6 +77,7 @@ export function Review({ round, review }: ReviewProps): JSX.Element {
           <p className={ui.lead}>
             {c.title}. The fault was: {c.parts[round.fault]?.name}.
           </p>
+          <p className={s.why}>{whereTimeWent(review)}</p>
           <NextStep round={round} />
         </div>
         <p className={s.score}>
@@ -196,8 +202,6 @@ function Ghost({ round, review, time, left }: GhostProps): JSX.Element {
 /** Say what matters most first. */
 function headline(r: ReviewData): string {
   if (r.totalLost < 1e-6) return 'Perfect play';
-  const lucky = r.moves.at(-1)?.text.startsWith('Lucky');
-  if (lucky) return `Fixed in ${minutes(r.yourMinutes)}, with some luck`;
   return `Fixed in ${minutes(r.yourMinutes)}. Perfect play takes ${minutes(r.perfectMinutes)}.`;
 }
 
@@ -237,7 +241,7 @@ function HabitNote({ review }: { review: ReviewData }): JSX.Element | null {
       <h2>One habit to work on: {habit.name.toLowerCase()}</h2>
       <p>
         It cost <span className="num">{minutes(review.habits[review.topHabit])}</span> of the{' '}
-        <span className="num">{minutes(review.totalLost)}</span> you lost. {habit.idea}
+        <span className="num">{minutes(review.totalLost)}</span> your choices lost. {habit.idea}
       </p>
     </div>
   );

@@ -7,7 +7,7 @@ import { makeSolver } from '../../src/engine/solver';
 import type { Action, Case } from '../../src/engine/types';
 import { moveName } from '../../src/game/explain';
 import { recentHabits, weakestHabit } from '../../src/game/habits';
-import { reviewRound } from '../../src/game/review';
+import { reviewRound, whereTimeWent } from '../../src/game/review';
 import { chooseFault, randomFrom } from '../../src/game/rng';
 import { minutes, percent, plural } from '../../src/game/words';
 import { anyMove, randomCase } from './helpers';
@@ -51,10 +51,25 @@ describe('the example game in Section 6', () => {
   it('says so when a guess was lucky, and still shows the better move', () => {
     const lucky = reviewRound(robot, 0, [swap(0)]);
     expect(lucky.moves[0]?.text).toContain(
-      'Lucky! Battery was the fault, but the chance was only 33%',
+      'Lucky! Battery was the fault, but it had only a 33% chance (6 of the 18 marks left)',
     );
     expect(lucky.moves[0]?.text).toContain('“Is the hub light on?”');
     expect(lucky.score).toBeLessThan(100);
+  });
+});
+
+describe('your time against perfect play', () => {
+  it('splits the gap into choices and luck, and the two add up', () => {
+    const r = reviewRound(robot, 4, [swap(0), t(0), t(3), swap(5), t(4), swap(4)]);
+    expect(whereTimeWent(r)).toBe(
+      'You took 22 min more than perfect play. Your choices cost 17.4 min of that. The other 4.6 min was bad luck: where the fault happened to be.',
+    );
+  });
+
+  it('says when luck helped, and when there is nothing to explain', () => {
+    expect(whereTimeWent(reviewRound(robot, 0, [swap(0)]))).toContain('good luck gave');
+    const perfect = reviewRound(robot, 4, reviewRound(robot, 4, [swap(4)]).perfect);
+    expect(whereTimeWent(perfect)).toBe('You took the same time as perfect play.');
   });
 });
 
@@ -73,8 +88,8 @@ function auditGame(c: Case, seed: number): number {
           ? c.tests[m.recommends.i]?.min
           : c.parts[m.recommends.i]?.swapMin;
       expect(m.text).toContain(minutes(time ?? -1));
-      if (m.text.includes('saves'))
-        expect(m.text).toContain(`saves ${minutes(cost - solver.V(m.before))}`);
+      if (m.text.includes('sooner'))
+        expect(m.text).toContain(`${minutes(cost - solver.V(m.before))} sooner on average`);
     } else if (m.grade !== 'best') {
       expect(m.grade).toBe('wasted');
       expect(m.text).toContain(minutes(m.minutes));

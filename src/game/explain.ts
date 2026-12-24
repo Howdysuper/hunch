@@ -42,6 +42,12 @@ const timeOf = (c: Case, a: Action): number =>
 const chanceOf = ({ c, solver, S }: Position, i: number): number =>
   has(S, i) ? (c.parts[i]?.prior ?? 0) / solver.weight(S) : 0;
 
+/** "33% chance (6 of the 18 marks left)": the number, and where it comes from. */
+function oddsOf(p: Position, i: number): string {
+  const marks = has(p.S, i) ? (p.c.parts[i]?.prior ?? 0) : 0;
+  return `${percent(chanceOf(p, i))} chance (${marks} of the ${p.solver.weight(p.S)} marks left)`;
+}
+
 /** Do two checks sort these suspects into the same two groups? */
 function sameSplit(c: Case, S: number, a: Action, b: Action): boolean {
   if (a.kind !== 'test' || b.kind !== 'test') return false;
@@ -54,8 +60,7 @@ function whyBest(p: Position): string {
   const { c, S, action } = p;
   if (action.kind === 'swap') {
     if (count(S) === 1) return 'It was the only suspect left.';
-    const odds = percent(chanceOf(p, action.i));
-    const quick = `At ${minutes(timeOf(c, action))} and a ${odds} chance, fixing it beat any check here.`;
+    const quick = `At ${minutes(timeOf(c, action))} and a ${oddsOf(p, action.i)}, fixing it beat any check here.`;
     return p.fixed ? quick : `${quick} It was not the fault this time, but it was the right call.`;
   }
   const bad = count(S & (c.tests[action.i]?.failMask ?? 0));
@@ -72,14 +77,13 @@ function whyAlreadyKnown({ c, S, action }: Position): string {
     : `You already knew this. Everything it covers was cleared, so ${time} told you nothing new.`;
 }
 
-/** The best move, its cost, and what it saves. */
+/** The best move, its cost, and how much sooner it ends the job. */
 function better(p: Position): string {
   const { c, best, lost } = p;
-  const saves = `saves ${minutes(lost)} on average`;
-  if (best.kind === 'test')
-    return `${moveName(c, best)} takes ${minutes(timeOf(c, best))} and ${saves}.`;
-  const odds = percent(chanceOf(p, best.i));
-  return `“${moveName(c, best)}” takes ${minutes(timeOf(c, best))}, has a ${odds} chance of being the fix, and ${saves}.`;
+  const time = minutes(timeOf(c, best));
+  const sooner = `you finish ${minutes(lost)} sooner on average, counting the time it takes`;
+  if (best.kind === 'test') return `Start with ${moveName(c, best)} (${time}) and ${sooner}.`;
+  return `“${moveName(c, best)}” takes ${time} and has a ${oddsOf(p, best.i)}. Do it first and ${sooner}.`;
 }
 
 function whyWeak(p: Position): string {
@@ -88,10 +92,13 @@ function whyWeak(p: Position): string {
     return `It tells you the same thing as ${moveName(c, best)}, but takes ${minutes(timeOf(c, action))} instead of ${minutes(timeOf(c, best))}.`;
   if (action.kind === 'test') return better(p);
   const name = c.parts[action.i]?.name ?? '';
-  const odds = percent(chanceOf(p, action.i));
-  const start = p.fixed
-    ? `Lucky! ${name} was the fault, but the chance was only ${odds}.`
-    : `${name} had a ${odds} chance of being the fault.`;
+  const odds = oddsOf(p, action.i);
+  // Better than even is a fair bet, not luck. It was still slower than checking first.
+  const right =
+    chanceOf(p, action.i) < 0.5
+      ? `Lucky! ${name} was the fault, but it had only a ${odds}.`
+      : `Right, and it had a ${odds}. It still was not the fastest move on average.`;
+  const start = p.fixed ? right : `${name} had a ${odds}.`;
   return `${start} ${better(p)}`;
 }
 

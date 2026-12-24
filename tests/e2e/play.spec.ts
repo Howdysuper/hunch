@@ -22,11 +22,11 @@ test('the example game from the brief, with the mouse', async ({ page }) => {
   await page.goto(ROBOT);
   await replace(page, 'Battery');
   await expect(status(page)).toContainText('Battery was not the fault. 7 suspects became 6.');
-  await check(page, 'Battery voltage under load').click();
+  await check(page, 'Is the battery strong enough?').click();
   await check(page, 'Is the hub light on?').click();
   await expect(status(page)).toContainText('Light on. 6 suspects became 3.');
   await replace(page, 'Motor');
-  await check(page, 'Swap motor cable').click();
+  await check(page, 'Does power reach the motor?').click();
   await replace(page, 'Motor cable');
   await expect(status(page)).toContainText('Fixed. It was: Motor cable.');
 

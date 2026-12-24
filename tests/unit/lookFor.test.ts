@@ -42,6 +42,7 @@ const NAMES: [string, Look][] = [
   ['Thermal fuse', 'fuse'],
   ['Wall outlet', 'outlet'],
   ['Outdoor plug', 'outlet'],
+  ['Wall charger', 'outlet'],
   ['Hot plate', 'plate'],
   ['Laptop screen', 'screen'],
   ['First layer', 'print'],

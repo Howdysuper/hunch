@@ -102,3 +102,15 @@ Every AI-assisted change, written the same day: the tool, what was asked, what i
 **What was not checked.** No new person has tried it. We think it is clearer. We have not measured that.
 
 **Checked by the team:** not yet.
+
+## 2026-12-24 · Claude (Claude Code): a cold review
+
+**Asked.** Is this good enough for nationals? Compare it with past winners.
+
+**What it did.** A second AI, which had not seen the app, scored it with the official form. It gave the project part 73 out of 100. That is one AI's opinion, not a judge's score.
+
+**What it found and changed.** The minutes in the review did not seem to add up. Percentages did not say where they came from. The robot's checks used words like "known-good port". A wall charger was drawn as a battery. The four habits were not explained to teachers.
+
+**What it found and could not change.** Nobody has tested the app. The reflection has empty lines for the team.
+
+**Checked by the team:** not yet.

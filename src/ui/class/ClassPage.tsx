@@ -160,37 +160,48 @@ function ClassHabit({ results }: { results: readonly ClassResult[] }): JSX.Eleme
 
 function ResultsTable({ results }: { results: readonly ClassResult[] }): JSX.Element {
   return (
-    <div className={s.scroll} tabIndex={0} role="region" aria-label="Results table">
-      <table className={s.table}>
-        <thead>
-          <tr>
-            <th scope="col">Nickname</th>
-            <th scope="col">Score</th>
-            <th scope="col">Minutes</th>
-            {HABIT_ORDER.map((h) => (
-              <th key={h} scope="col">
-                {HABITS[h].name}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {results.map((r) => (
-            <tr key={r.id}>
-              <th scope="row">{r.nickname}</th>
-              <td className="num">{r.score}</td>
-              <td className="num">
-                {r.minutes} (perfect: {r.perfect})
-              </td>
-              {r.habits.map((h, k) => (
-                <td key={HABIT_ORDER[k]} className="num">
-                  {h ? minutes(h) : 'none'}
-                </td>
+    <>
+      <div className={s.scroll} tabIndex={0} role="region" aria-label="Results table">
+        <table className={s.table}>
+          <thead>
+            <tr>
+              <th scope="col">Nickname</th>
+              <th scope="col">Score</th>
+              <th scope="col">Minutes</th>
+              {HABIT_ORDER.map((h) => (
+                <th key={h} scope="col">
+                  {HABITS[h].name}
+                </th>
               ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+          </thead>
+          <tbody>
+            {results.map((r) => (
+              <tr key={r.id}>
+                <th scope="row">{r.nickname}</th>
+                <td className="num">{r.score}</td>
+                <td className="num">
+                  {r.minutes} (perfect: {r.perfect})
+                </td>
+                {r.habits.map((h, k) => (
+                  <td key={HABIT_ORDER[k]} className="num">
+                    {h ? minutes(h) : 'none'}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <h3>What the four habits mean</h3>
+      <dl className={s.habits}>
+        {HABIT_ORDER.map((h) => (
+          <div key={h}>
+            <dt>{HABITS[h].name}</dt>
+            <dd>{HABITS[h].idea}</dd>
+          </div>
+        ))}
+      </dl>
+    </>
   );
 }

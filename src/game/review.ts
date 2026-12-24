@@ -7,6 +7,7 @@ import type { Action, Case, Habit, Move } from '../engine/types';
 import { decisionScore, gradeMove, step } from '../engine/grade';
 import { makeSolver, type Solver } from '../engine/solver';
 import { explain, type Explained } from './explain';
+import { minutes } from './words';
 
 /** One move in the review. */
 export interface ReviewedMove extends Move, Explained {
@@ -62,6 +63,27 @@ const noHabits = (): Record<Habit, number> => ({
 export function biggest(habits: Record<Habit, number>): Habit | null {
   const [top] = (Object.entries(habits) as [Habit, number][]).sort((a, b) => b[1] - a[1]);
   return top && top[1] > NOTHING ? top[0] : null;
+}
+
+/**
+ * Your time against perfect play on this fault, split into choices and luck. The two add up to
+ * the gap: the choices are the lost minutes, and luck is everything they do not explain.
+ */
+export function whereTimeWent(r: Review): string {
+  const gap = r.yourMinutes - r.perfectMinutes;
+  // Round first, so that the numbers on the screen add up.
+  const lost = Math.round(r.totalLost * 10) / 10;
+  const luck = Math.round((gap - lost) * 10) / 10;
+  const against =
+    gap === 0
+      ? 'the same time as perfect play'
+      : `${minutes(Math.abs(gap))} ${gap > 0 ? 'more' : 'less'} than perfect play`;
+  if (lost === 0 && luck === 0) return 'You took the same time as perfect play.';
+  if (lost === 0) return `You took ${against}, and that was all luck. Your choices lost nothing.`;
+  if (luck === 0) return `You took ${against}, and all of it came from your choices.`;
+  if (luck > 0)
+    return `You took ${against}. Your choices cost ${minutes(lost)} of that. The other ${minutes(luck)} was bad luck: where the fault happened to be.`;
+  return `You took ${against}. Your choices cost ${minutes(lost)}, but good luck gave ${minutes(-luck)} back.`;
 }
 
 /** Grade a whole round. `opening` moves were made for the learner and are not graded. */
