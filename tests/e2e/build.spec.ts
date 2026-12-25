@@ -6,6 +6,9 @@ test('five typed parts become a playable, graded case', async ({ page, context }
   await page.getByLabel(/^Type the parts in order/).fill('Outlet > Cord > Switch > Motor > Blade');
   await page.getByRole('button', { name: 'Draw it' }).click();
   await expect(page.getByRole('group', { name: 'Diagram: Blade is not working' })).toBeVisible();
+  // Each name gets its own first numbers, and the page says that they are guesses.
+  await expect(page.getByText('Hunch guessed the numbers from each name.')).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Motor .* fix 25 min/ })).toBeVisible();
   await expect(page.getByText(/5 suspects\. The best plan is \d+% faster/)).toBeVisible();
   await page.getByRole('button', { name: 'Show the best first move' }).click();
   await expect(page.locator('[data-pin="Best first move"]')).toBeVisible();
@@ -21,7 +24,7 @@ test('five typed parts become a playable, graded case', async ({ page, context }
   await friend.goto(link);
   await expect(friend.getByRole('heading', { name: 'Blade is not working' })).toBeVisible();
   await friend.getByRole('button', { name: 'Play it' }).click();
-  await friend.getByRole('button', { name: /as far as the switch/ }).click();
+  await friend.getByRole('button', { name: 'Any power after the switch?' }).click();
   await expect(friend.getByRole('status').first()).toContainText('5 suspects became');
 });
 
@@ -55,5 +58,17 @@ test('damaged files and links cannot crash the app', async ({ page }) => {
       buffer: Buffer.from(text),
     });
     await expect(page.getByRole('alert')).toContainText(/damaged/);
+  }
+});
+
+test('the buttons for looking around never cover a check in the example', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 700 });
+  await page.goto('/#/build');
+  await expect(page.getByText('Drag to look around')).toBeVisible({ timeout: 20_000 });
+  const bar = await page.getByRole('group', { name: 'Look around' }).boundingBox();
+  for (const check of await page.locator('[data-move^="test-"]').all()) {
+    const box = await check.boundingBox();
+    expect((box?.y ?? 0) + (box?.height ?? 0)).toBeLessThanOrEqual(bar?.y ?? 0);
+    expect(await check.evaluate((b) => b.scrollHeight - b.clientHeight)).toBeLessThanOrEqual(1);
   }
 });

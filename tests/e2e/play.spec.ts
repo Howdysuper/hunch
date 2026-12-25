@@ -18,7 +18,7 @@ test('under the welcome sheet is a case, and a first move takes one click', asyn
   await expect(status(page)).toContainText('3 suspects became');
 });
 
-test('the example game from the brief, with the mouse', async ({ page }) => {
+test('a game with six moves, with the mouse', async ({ page }) => {
   await page.goto(ROBOT);
   await replace(page, 'Battery');
   await expect(status(page)).toContainText('Battery was not the fault. 7 suspects became 6.');

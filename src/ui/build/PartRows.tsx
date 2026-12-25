@@ -34,6 +34,12 @@ export function PartRows({ problems }: { problems: Problem[] }): JSX.Element {
   const general = problems.filter((p) => p.part === undefined && draft.parts.length > 0);
   return (
     <section className={s.rows} aria-label="Parts">
+      {draft.parts.length > 0 && (
+        <p>
+          <strong>Hunch guessed the numbers from each name.</strong> Change the ones that are wrong,
+          because the best plan depends on them.
+        </p>
+      )}
       {draft.parts.map((part, i) => (
         <PartRow key={part.key} part={part} problems={problems.filter((p) => p.part === i)} />
       ))}

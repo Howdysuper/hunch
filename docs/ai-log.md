@@ -269,3 +269,20 @@ The answer was ready, but it waited for a pause that only Wren's strip needs, an
 | The buttons for looking around covered "Leave it" on a small laptop.                          | The cold review            |
 
 **Checked by the team:** not yet.
+
+## 2026-12-24 · Claude (Claude Code): an eighth cold review, and first guesses
+
+**Asked.** Review Hunch again next to two other public entries, and fix what it finds.
+
+**What it did.** The reviewer built a machine of its own and got "fix 10 min", "2 min" and three marks on every part. AI wrote `src/builder/guess.ts`, so that a typed name now gets its own first numbers and its own question. It also moved the buttons for looking around off the checks, and took out comments in the tests that named sections of a plan nobody else can open.
+
+**What AI got wrong, and how it was caught.**
+
+| Mistake                                                             | Caught by                             |
+| ------------------------------------------------------------------- | ------------------------------------- |
+| It guessed that a new engine takes 25 minutes, and a car battery 3. | Drawing a car and reading the numbers |
+| Its new questions filled three lines on a small laptop.             | Looking at a screenshot               |
+
+**Not changed.** The reviewer said that the coach covers the bottom of the page on a small laptop. Nothing you can press on the bench is under it, so we left it.
+
+**Checked by the team:** not yet.

@@ -29,10 +29,10 @@ function randomGame(c: Case, seed: number): { fault: number; moves: Action[] } {
   return { fault, moves: [...moves, swap(fault)] };
 }
 
-describe('the example game in Section 6', () => {
+describe('a robot game with six moves', () => {
   const r = reviewRound(robot, 4, [swap(0), t(0), t(3), swap(5), t(4), swap(4)]);
 
-  it('has the totals from the brief', () => {
+  it('has the right totals', () => {
     expect(r.yourMinutes).toBe(29);
     expect(r.perfectMinutes).toBe(7);
     expect(r.score).toBe(39);

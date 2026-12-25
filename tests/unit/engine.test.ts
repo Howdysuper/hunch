@@ -1,4 +1,4 @@
-/** engine.test.ts: the six engine checks from the brief, plus the numbers it quotes. */
+/** engine.test.ts: the solver against brute force, and the robot case (src/cases/robot.ts) in numbers. */
 import { describe, expect, it } from 'vitest';
 import { buildCase } from '../../src/builder/buildCase';
 import { robot as robotDrawing } from '../../src/cases/robot';
@@ -15,7 +15,7 @@ const test_ = (i: number): Action => ({ kind: 'test', i });
 const swap = (i: number): Action => ({ kind: 'swap', i });
 
 describe('the robot case', () => {
-  it('has the checks from Appendix C', () => {
+  it('has six checks, and each one covers one part more', () => {
     expect(robot.tests.map((t) => listOf(robot, t.failMask))).toEqual([
       [0],
       [0, 1],
@@ -32,7 +32,7 @@ describe('the robot case', () => {
     expect(solver.best(robot.start).kind).toBe('test');
   });
 
-  it('matches the first-move table in Section 7', () => {
+  it('knows what each first move costs on average', () => {
     const cost = (a: Action): number => solver.Q(robot.start, a);
     expect(cost(test_(5))).toBeCloseTo(11.5, 2);
     expect(cost(swap(0))).toBeCloseTo(12.11, 2);
@@ -45,7 +45,7 @@ describe('the robot case', () => {
     expect(bits(2)).toBeCloseTo(1.0, 2);
   });
 
-  it('grades the six-move game from Section 6', () => {
+  it('grades a game with six moves, from best to miss', () => {
     const fault = 4;
     const moves = [swap(0), test_(0), test_(3), swap(5), test_(4), swap(4)];
     let S = robot.start;

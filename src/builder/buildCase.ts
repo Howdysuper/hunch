@@ -12,6 +12,7 @@
  * should pay minutes for an answer they already have.
  */
 import type { Case, Part, Test } from '../engine/types';
+import { askAbout } from './guess';
 import { lookFor, type Look } from './lookFor';
 
 /** One part as the learner types it. */
@@ -23,7 +24,7 @@ export interface DrawnPart {
   swapMin: number;
   /** Minutes to check it, or null if it cannot be checked. */
   checkMin: number | null;
-  /** Optional wording. Without it the check asks if the machine works as far as this part. */
+  /** Optional wording. Without it, the name decides what the check asks. See guess.ts. */
   check?: string;
   good?: string;
   bad?: string;
@@ -86,16 +87,6 @@ function provenBy(d: Drawing, at: Map<string, number>, i: number): number {
   const listed = also.reduce((mask, name) => mask | (1 << (at.get(name) ?? i)), 1 << i);
   return listed & path; // a check cannot prove a part that does not feed it
 }
-
-/** "Battery" reads better as "the battery" inside a question, but "USB cable" stays as it is. */
-const inSentence = (name: string): string =>
-  /^[A-Z][a-z]+(\s|$)/.test(name) ? name.charAt(0).toLowerCase() + name.slice(1) : name;
-
-/** What a check asks if nobody wrote a question for it. */
-const askAbout = ({ name, alsoProves }: DrawnPart): string =>
-  alsoProves?.length === 0
-    ? `Is the ${inSentence(name)} good by itself?`
-    : `Does it work as far as the ${inSentence(name)}?`;
 
 /** Build the playable case. */
 export function buildCase(d: Drawing, id = 'custom'): Machine {

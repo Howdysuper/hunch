@@ -5,6 +5,7 @@
  * press. A draft connects them by a fixed key instead, so renaming never breaks a wire.
  */
 import type { Drawing, DrawnPart } from './buildCase';
+import { guessFor } from './guess';
 import { newPart, quickChain } from './quickChain';
 
 export interface DraftPart extends Omit<DrawnPart, 'fedBy' | 'alsoProves'> {
@@ -93,8 +94,19 @@ export function addPart(d: Draft): Draft {
   return { ...d, parts: [...d.parts, part], dead: d.dead ?? key };
 }
 
+/** True if the numbers are still our first guess, so nobody has corrected them. */
+function isGuess(p: DraftPart): boolean {
+  const g = guessFor(p.name);
+  return p.howOften === g.howOften && p.swapMin === g.swapMin && p.checkMin === g.checkMin;
+}
+
+/** Change one part. A new name also gets new first guesses, but never over a corrected number. */
 export function changePart(d: Draft, key: number, change: Partial<DraftPart>): Draft {
-  return { ...d, parts: d.parts.map((p) => (p.key === key ? { ...p, ...change } : p)) };
+  const changed = (p: DraftPart): DraftPart => {
+    const guess = change.name !== undefined && isGuess(p) ? guessFor(change.name) : {};
+    return { ...p, ...guess, ...change };
+  };
+  return { ...d, parts: d.parts.map((p) => (p.key === key ? changed(p) : p)) };
 }
 
 /** Remove a part, and connect whatever it fed to the part that fed it. */

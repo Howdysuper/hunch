@@ -1,6 +1,8 @@
 /** builder.test.ts: drawings become correct cases, and bad input never gets through. */
 import { describe, expect, it } from 'vitest';
 import { buildCase, type Drawing, type DrawnPart } from '../../src/builder/buildCase';
+import { changePart, EMPTY_DRAFT, fromChain } from '../../src/builder/draft';
+import { askAbout, guessFor } from '../../src/builder/guess';
 import { parseDrawing } from '../../src/builder/parse';
 import { quickChain } from '../../src/builder/quickChain';
 import {
@@ -12,7 +14,7 @@ import {
   toFile,
   unpack,
 } from '../../src/builder/share';
-import { findProblems, lookAlikes } from '../../src/builder/validate';
+import { findProblems, lookAlikes, MAX_MINUTES } from '../../src/builder/validate';
 import { makeSolver } from '../../src/engine/solver';
 import { randomFrom } from '../../src/game/rng';
 
@@ -33,7 +35,7 @@ const drawing = (parts: DrawnPart[], deadPart: string): Drawing => ({
   source: 'Estimate',
 });
 
-/** Appendix B, word for word. */
+/** The first drawing we planned. Its meter tests clear the whole line, unlike the ready case. */
 const coffee = drawing(
   [
     P('Outlet', null, 3, 2, 1),
@@ -54,7 +56,7 @@ describe('buildCase', () => {
     expect(s.V(c.start)).toBeCloseTo(16.36, 2);
     const best = s.best(c.start);
     expect(best.kind).toBe('test');
-    expect(c.tests[best.i]?.name).toBe('Does it work as far as the clock light?');
+    expect(c.tests[best.i]?.name).toBe('Does the clock light come on?');
   });
 
   it('leaves out a check that could only read one way', () => {
@@ -85,6 +87,35 @@ describe('buildCase', () => {
   it('adds the safety line for wall power', () => {
     expect(buildCase({ ...coffee, wallPower: true }).safety).toContain('Unplug it first');
     expect(buildCase(coffee).safety).toBeUndefined();
+  });
+});
+
+describe('first guesses', () => {
+  it('gives different parts different numbers, so there is something to weigh', () => {
+    const parts = quickChain('Outlet > Fuse > Motor > Fan belt > Fan');
+    expect(new Set(parts.map((p) => `${p.howOften} ${p.swapMin}`)).size).toBeGreaterThan(3);
+    expect(findProblems(drawing(parts, 'Fan'))).toEqual([]);
+    expect(guessFor('Car battery').swapMin).toBeGreaterThan(guessFor('Battery').swapMin);
+    expect(guessFor('Engine').swapMin).toBeLessThanOrEqual(MAX_MINUTES);
+  });
+
+  it('asks about what you would really see, and stays general when it cannot know', () => {
+    const ask = (name: string): string => askAbout({ name });
+    expect(ask('Timer switch')).toBe('Any power after the timer switch?');
+    expect(ask('Garden hose')).toBe('Any flow after the garden hose?');
+    expect(ask('Heater')).toBe('Does the heater get hot?');
+    // No power runs in these, whatever the shape on the bench looks like.
+    for (const name of ['Brake cable', 'Network switch', 'Gate valve', 'Hub'])
+      expect(ask(name)).toMatch(/^Does it work as far as the /);
+    expect(askAbout({ name: 'Fuse', alsoProves: [] })).toBe('Is the fuse good by itself?');
+  });
+
+  it('guesses again when a part is renamed, but never over a corrected number', () => {
+    const draft = fromChain(EMPTY_DRAFT, 'Outlet > Thing > Lamp');
+    const renamed = changePart(draft, 1, { name: 'Fuse' }).parts[1];
+    expect(renamed).toMatchObject({ name: 'Fuse', ...guessFor('Fuse') });
+    const corrected = changePart(draft, 1, { swapMin: 45 });
+    expect(changePart(corrected, 1, { name: 'Fuse' }).parts[1]?.swapMin).toBe(45);
   });
 });
 

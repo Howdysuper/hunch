@@ -140,7 +140,7 @@ One entry per choice that shaped the code.
 ## 24. The builder only offers checks that can tell you something
 
 - **Before:** the builder gave every part a check. If you built "Wall plug > Charger > Battery" and the battery did not work, it still sold you "Check Battery" for 2 minutes. You already knew the answer.
-- **What we did:** `couldReadBothWays` in `src/builder/buildCase.ts` leaves out a check that reads the same whichever suspect is broken. A check also asks a real question now: "Does it work as far as the charger?"
+- **What we did:** `couldReadBothWays` in `src/builder/buildCase.ts` leaves out a check that reads the same whichever suspect is broken. A check also asks a real question now.
 - **Turned down:** showing it with a warning. A choice that is never right only teaches people to read warnings.
 
 ## 25. The checkup
@@ -176,3 +176,10 @@ One entry per choice that shaped the code.
 
 - **Before:** when a new version was ready, the page loaded again by itself, even in the middle of a round.
 - **What we did:** a new version swaps in only before the first tap or key. After that, it waits for the next visit.
+
+## 30. The builder guesses the first numbers
+
+- **Before:** every part you typed got 3 marks, 10 minutes to fix and 2 minutes to check. So every custom machine had the same best plan: split the line in half. A cold review built one and saw the same three numbers everywhere.
+- **What we did:** `src/builder/guess.ts` guesses from the name. A fuse is quick to replace, and a motor is not. It also asks what you would really look at: "Any power after the fuse?" instead of "Does it work as far as the fuse?"
+- **What it cannot do:** these are estimates close to our nine ready cases, not data. The builder says so above the parts. A name that it does not know still gets 3, 10 and 2.
+- **Turned down:** asking an AI service for the numbers. It would need the internet, and nobody could explain where a number came from.

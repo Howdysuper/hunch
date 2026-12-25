@@ -66,7 +66,11 @@ const OTHER_ROWS = 336;
 /** Pictures of parts are never shorter or taller than this, in pixels. A small laptop gets `least`. */
 const ART = { least: 74, most: 280 };
 /** Empty bench around the diagram. Below it are the "look around" buttons, and on a phone the names of the last row. */
-const ROOM = { wide: { side: 0, top: 34, foot: 46 }, slim: { side: 8, top: 20, foot: 72 } };
+const ROOM = {
+  wide: { side: 0, top: 34, foot: 58 },
+  play: { side: 0, top: 34, foot: 46 },
+  slim: { side: 8, top: 20, foot: 72 },
+};
 
 const same = (a: Action | undefined, kind: Action['kind'], i: number): boolean =>
   a?.kind === kind && a.i === i;
@@ -101,7 +105,7 @@ export function Board(props: BoardProps): JSX.Element {
   const { played, better, shown, shownLabel = '', playedLabel = 'Your move' } = props;
   const [ref, size] = useSize<HTMLDivElement>();
   const slim = size.w < SLIM;
-  const room = slim ? ROOM.slim : ROOM.wide;
+  const room = slim ? ROOM.slim : tall ? ROOM.play : ROOM.wide;
   const width = size.w - 2 * room.side;
   const plan = useMemo(() => {
     if (width <= 0) return null;

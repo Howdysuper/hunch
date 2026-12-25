@@ -5,6 +5,7 @@
  * in a form for each part, which matters when a judge names a machine and is waiting.
  */
 import type { DrawnPart } from './buildCase';
+import { guessFor } from './guess';
 import { cleanText } from './parse';
 import { MAX_NAME, MAX_PARTS } from './validate';
 
@@ -12,9 +13,7 @@ import { MAX_NAME, MAX_PARTS } from './validate';
 export const newPart = (name: string, fedBy: string | null): DrawnPart => ({
   name,
   fedBy,
-  howOften: 3,
-  swapMin: 10,
-  checkMin: 2,
+  ...guessFor(name),
 });
 
 /** Make a line of parts, each fed by the one before it. Repeated names are skipped. */
