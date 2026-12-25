@@ -19,7 +19,9 @@ const board = (page: Page) => page.getByRole('group', { name: /^Diagram/ });
 /** The picture of a part on the flat board, but not of the foam it sits in. */
 const photo = (page: Page, k: number) => board(page).locator('img:not([src*="-tray"])').nth(k);
 const inBench = (page: Page): Promise<void> =>
-  expect(board(page)).toHaveAttribute('data-bench', 'true', { timeout: 25_000 });
+  expect(board(page)).toHaveAttribute('data-bench', 'true', {
+    timeout: process.env.CI ? 60_000 : 25_000,
+  });
 
 /** Replace suspects in order until the machine works. Without a mouse if `keys` is true. */
 async function fixIt(page: Page, names: string[], keys: boolean): Promise<void> {
@@ -39,6 +41,8 @@ async function fixIt(page: Page, names: string[], keys: boolean): Promise<void> 
       await box.click();
       await confirm.click();
     }
+    // The question closes in the same step that updates every label, so wait for that.
+    await expect(confirm).toBeHidden();
   }
   await expect(page.getByRole('button', { name: 'See how you did' })).toBeVisible();
 }

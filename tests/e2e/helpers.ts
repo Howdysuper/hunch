@@ -1,10 +1,13 @@
 /** helpers.ts: finding things the way a person using a screen reader would. */
 import type { Locator, Page } from '@playwright/test';
 
-/** A part on the diagram. "Motor" must not also find "Motor cable". */
+/**
+ * A part on the diagram. "Motor" must not also find "Motor cable". The coach can pin a label on it,
+ * and a screen reader hears that label before the name.
+ */
 export const partBox = (page: Page, name: string): Locator =>
   page.getByRole('button', {
-    name: new RegExp(`^${name} (not working )?(suspect|cleared|new part|fixed)`),
+    name: new RegExp(`^(This was faster )?${name} (not working )?(suspect|cleared|new part|fixed)`),
   });
 
 /** Use the flat view, for tests that are not about 3D. Drawing 3D without a graphics chip is slow. */
