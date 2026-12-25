@@ -283,6 +283,8 @@ The answer was ready, but it waited for a pause that only Wren's strip needs, an
 | It guessed that a new engine takes 25 minutes, and a car battery 3. | Drawing a car and reading the numbers |
 | Its new questions filled three lines on a small laptop.             | Looking at a screenshot               |
 
+**A mistake that eight reviews missed.** In the builder, every line after the first was pushed over by one box, so "Fix, min" stood above the wrong one. A reviewer only said that the form was long. Looking at a screenshot of it showed why. Each part is one line now, in `PartRow.tsx`, and a browser test checks that the boxes stay under their headings.
+
 **Not changed.** The reviewer said that the coach covers the bottom of the page on a small laptop. Nothing you can press on the bench is under it, so we left it.
 
 **Checked by the team:** not yet.

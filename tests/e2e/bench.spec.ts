@@ -180,7 +180,11 @@ test('a chosen shape is saved and shared', async ({ page }) => {
   await askFor(page, 'flat');
   await page.goto('/#/build');
   await page.getByRole('button', { name: 'Start from this one' }).click();
-  await page.getByLabel('Shape').nth(2).selectOption('motor');
+  await page
+    .getByRole('button', { name: /^More about/ })
+    .nth(2)
+    .click();
+  await page.getByLabel('Shape').selectOption('motor');
   await expect(photo(page, 2)).toHaveAttribute('src', '/pictures/motor.webp');
   await page.getByRole('button', { name: 'Play it' }).click();
   await expect(photo(page, 2)).toHaveAttribute('src', '/pictures/motor.webp');

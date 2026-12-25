@@ -72,3 +72,22 @@ test('the buttons for looking around never cover a check in the example', async 
     expect(await check.evaluate((b) => b.scrollHeight - b.clientHeight)).toBeLessThanOrEqual(1);
   }
 });
+
+test('each part is one line, and its numbers stay under their headings', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 700 });
+  await page.goto('/#/build');
+  await page.getByLabel(/^Type the parts in order/).fill('Outlet > Fuse > Pump > Hose > Sprinkler');
+  await page.getByRole('button', { name: 'Draw it' }).click();
+  for (const field of ['Fed by', 'Fails', 'Check, min', 'Fix, min']) {
+    const boxes = await page.getByLabel(field).all();
+    expect(boxes).toHaveLength(5);
+    const lefts = await Promise.all(boxes.map(async (b) => (await b.boundingBox())?.x ?? 0));
+    expect(Math.max(...lefts) - Math.min(...lefts)).toBeLessThan(2);
+  }
+  // What people rarely change is behind "More", and it still works.
+  await page.getByRole('button', { name: 'More about Fuse' }).click();
+  await page.getByLabel('A good check clears').selectOption({ label: 'Only this part' });
+  await expect(page.getByRole('button', { name: 'Is the fuse good by itself?' })).toBeVisible();
+  await page.getByRole('button', { name: 'Remove Fuse' }).click();
+  await expect(page.getByLabel('Fails')).toHaveCount(4);
+});
