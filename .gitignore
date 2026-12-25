@@ -11,3 +11,6 @@ playwright-report
 scripts/.*
 dist-design
 *.tsbuildinfo
+
+# Made by scripts/build-reflection.mjs. Commit it once it is finished.
+docs/reflection.pdf

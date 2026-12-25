@@ -1,8 +1,12 @@
 # Resources and AI Reflection (draft)
 
-These are the questions on TSA's official form (2027 and 2028 guide, Forms Appendix, pages 405 and 406). Ask your advisor for the form, and copy the finished answers onto it. Four pages at most. No names and no school.
+<!-- notes -->
 
-The facts below come from [ai-log.md](ai-log.md). Lines marked **Team** are questions that only you can answer. The form is not complete until you have, and AI should not write them for you.
+These are the questions on TSA's official form (2027 and 2028 guide, Forms Appendix, pages 405 and 406). Four pages at most. No names and no school.
+
+The facts below come from [ai-log.md](ai-log.md). The rest are questions that only the team can answer, in [team-answers.md](team-answers.md). `node scripts/build-reflection.mjs` puts the two together into `reflection.pdf`. It is not finished until the team has answered, and AI should not write those answers.
+
+<!-- end of notes -->
 
 ## 1. Program resources used
 
@@ -33,7 +37,7 @@ Claude (Anthropic), in Claude Code and in the Aside browser. The app itself has 
 | A person who thinks out loud, because a pointing arrow did not teach | Wren, whose every number comes from the solver                                            |
 | A cold review by an AI that had never seen the app                   | A list of real mistakes, some of them below                                               |
 
-**Team:** what did each of you decide, write or change? Which parts can each of you explain without notes?
+<!-- answers: decide explain -->
 
 ## 7. Effectiveness
 
@@ -51,18 +55,16 @@ Claude (Anthropic), in Claude Code and in the Aside browser. The app itself has 
 
 **What we still do not know.** No student outside the project has used Hunch, so we cannot say that it teaches. The checkup in the app is there to find out.
 
-**Team:** which of these did you find yourselves? What would you do differently?
+<!-- answers: found users differently -->
 
 ## 8. Ethical reflection
-
-Facts you can use:
 
 - There is no AI in the app, so nobody who plays it depends on one. Every sentence that Wren says comes from code you can read.
 - No account and no names. Nothing that a student does leaves the device.
 - The marks in the vacuum case come from 2,080 real repairs, and the app names the source. All the other marks are labeled as estimates, because nobody measured them.
 - AI wrote most of the first version. This form says so, and so does the log.
 
-**Team:** the form asks how you made sure that the work shows **your own** ideas, understanding and creativity, and how you avoided relying on AI too much. Answer honestly, and with examples.
+<!-- answers: own reliance -->
 
 ## Sources (APA 7)
 
@@ -98,4 +100,8 @@ Facts you can use:
 - IBM. (2026). _IBM Plex Sans and IBM Plex Mono_ (Fontsource Versions 5.3.1 and 5.3.2) [Typefaces]. SIL Open Font License 1.1. https://www.ibm.com/plex/
 - Tribby, J. (n.d.). _Barlow Condensed_ [Typeface]. SIL Open Font License 1.1. https://github.com/jpt/barlow
 
-**Team:** open each link before you hand this in.
+<!-- notes -->
+
+Team: open each link before you hand this in.
+
+<!-- end of notes -->
