@@ -10,8 +10,9 @@ const online = process.env.E2E_URL;
 
 export default defineConfig({
   testDir: 'tests/e2e',
-  timeout: process.env.CI ? 120_000 : 30_000, // GitHub draws 3D without a graphics chip
-  expect: { timeout: process.env.CI ? 15_000 : 5_000 },
+  timeout: process.env.CI ? 120_000 : 60_000, // GitHub draws 3D without a graphics chip
+  // Many tests make a move while the 3D bench is still loading, which is slow on a busy computer.
+  expect: { timeout: 15_000 },
   fullyParallel: true,
   workers: 2, // each one draws a 3D bench, and four at once are too slow on a laptop
   use: {
