@@ -111,3 +111,31 @@ test('a link to a case that is not here says so, and never opens another one', a
   await page.getByRole('link', { name: 'See all the cases' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Cases');
 });
+
+test('on a small laptop the whole robot case fits without scrolling', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 700 });
+  await page.goto(ROBOT);
+  await expect(page.getByText('Round 1008')).toBeInViewport({ ratio: 1 });
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(700);
+});
+
+test('on a phone every part has its name in the picture, clear of the buttons', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 780 });
+  await page.goto('/#/play?case=vacuum&round=1008');
+  const names = page.locator('[class*="names"] > span');
+  await expect(names).toHaveText([
+    'Cord',
+    'Switch',
+    'Circuit board',
+    'Motor',
+    'Filter',
+    'Dust bag',
+    'Hose',
+    'Brush head',
+  ]);
+  const last = await names.last().boundingBox();
+  const buttons = await page.getByRole('button', { name: 'Turn left' }).boundingBox();
+  expect(last && buttons && last.y + last.height <= buttons.y).toBe(true);
+});

@@ -168,10 +168,46 @@
   font-size: var(--t-s);
   color: var(--ink-soft);
 }
+/* A small laptop: the case, the meter, the bench and your moves all fit without scrolling. */
+@media (min-width: 64em) and (max-height: 50em) {
+  .head {
+    padding-block: 0.25rem 0.125rem;
+  }
+  .head h1 {
+    font-size: 1.625rem;
+  }
+  .foot {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    padding-block: 0.125rem;
+  }
+  .foot > :first-child {
+    grid-row: auto;
+    padding-top: 0;
+  }
+  .legend {
+    order: 1;
+  }
+}
 @media (max-width: 40em) {
   .head,
   .foot {
     padding-inline: var(--s4);
+  }
+  /* The story gets the whole width, under the title and its button. */
+  .head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 var(--s3);
+  }
+  .head > div {
+    display: contents;
+  }
+  .head > div > p {
+    grid-column: 1 / -1;
+  }
+  .head > button {
+    grid-area: 1 / 2;
   }
   .foot {
     grid-template-columns: minmax(0, 1fr);

@@ -227,3 +227,20 @@ Every AI-assisted change, written the same day: the tool, what was asked, what i
 **Not fixed.** Once, when a site moves from the old update rule to the new one, a visitor must close all its tabs to get the new version. After that, updates arrive by themselves.
 
 **Checked by the team:** not yet.
+
+## 2026-12-24 · Claude (Claude Code): a sixth cold review
+
+**Asked.** Review Hunch once more with a new AI, next to two other public entries, and fix what it finds.
+
+**What it made.** Names under the parts on a phone, a play screen that fits a small laptop, two browser tests for those, and a page where the team fills in its answers for the reflection.
+
+**What AI got wrong, and how it was caught.**
+
+| Mistake                                                                                                         | Caught by       |
+| --------------------------------------------------------------------------------------------------------------- | --------------- |
+| On a phone the parts in the picture had no names.                                                               | The cold review |
+| On a small laptop your moves were below the edge of the screen.                                                 | The cold review |
+| The description that search engines show still said "perfect troubleshooter", after we stopped using that word. | The cold review |
+| The first version of the names was hidden behind the buttons for looking around.                                | A screenshot    |
+
+**Checked by the team:** not yet.

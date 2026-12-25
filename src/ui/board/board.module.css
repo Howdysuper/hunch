@@ -118,6 +118,34 @@
   z-index: auto !important;
 }
 
+/* The name of each part, under its picture. It steps aside while you look around. */
+.names {
+  position: absolute;
+  height: 0;
+  pointer-events: none;
+}
+.names > span {
+  position: absolute;
+  color: var(--white);
+  font-family: var(--titles);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+  text-shadow:
+    0 0 3px #0b2a30,
+    0 1px 2px #0b2a30;
+}
+.names > [data-state='cleared'],
+.names > [data-state='replaced'] {
+  text-decoration: line-through;
+  opacity: 0.75;
+}
+.labels[data-away='true'] ~ .names,
+.board[data-fixed='true'] .names {
+  display: none;
+}
+
 /* A job tag: white card with a colored edge. The edge is orange while its part is in doubt. */
 .part {
   position: relative;

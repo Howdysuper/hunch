@@ -62,11 +62,11 @@ export interface BoardProps {
 /** Narrower than this, the picture goes on top and the parts become a list below it. */
 const SLIM = 600;
 /** Everything on the play screen that is not the diagram takes about this much height. */
-const OTHER_ROWS = 330;
-/** Pictures of parts are never shorter or taller than this, in pixels. */
-const ART = { least: 92, most: 280 };
-/** Empty bench around the diagram. The space below it is for the "look around" buttons. */
-const ROOM = { wide: { side: 0, top: 34, foot: 46 }, slim: { side: 8, top: 20, foot: 50 } };
+const OTHER_ROWS = 336;
+/** Pictures of parts are never shorter or taller than this, in pixels. A small laptop gets `least`. */
+const ART = { least: 74, most: 280 };
+/** Empty bench around the diagram. Below it are the "look around" buttons, and on a phone the names of the last row. */
+const ROOM = { wide: { side: 0, top: 34, foot: 46 }, slim: { side: 8, top: 20, foot: 72 } };
 
 const same = (a: Action | undefined, kind: Action['kind'], i: number): boolean =>
   a?.kind === kind && a.i === i;
@@ -259,6 +259,20 @@ export function Board(props: BoardProps): JSX.Element {
           );
         })}
       </div>
+      {/* On a phone the labels are a list under the picture, so each part gets its name here too. */}
+      {slim && plan && (
+        <div className={s.names} style={{ left: frame.left, top: frame.top }} aria-hidden>
+          {plan.spots.map((spot) => (
+            <span
+              key={spot.i}
+              style={{ left: spot.x, top: spot.y + plan.box.art, width: plan.box.w }}
+              data-state={moment.parts[spot.i]}
+            >
+              {c.parts[spot.i]?.name}
+            </span>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
