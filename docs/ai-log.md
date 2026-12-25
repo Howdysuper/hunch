@@ -210,3 +210,20 @@ Every AI-assisted change, written the same day: the tool, what was asked, what i
 **What was not checked.** Nobody who repairs vacuums has read the case. The minutes in it are estimates.
 
 **Checked by the team:** not yet.
+
+## 2026-12-24 · Claude (Claude Code): a fifth cold review
+
+**Asked.** Score Hunch again with a new AI, next to Pulse and Reframe.
+
+**What it did.** It gave 82 out of 100 for Hunch, 74 for Pulse and 72 for Reframe, which it could only judge from the code. The last review gave Hunch 85. Scores from an AI move by a few points for no reason, so we look at the problems it lists and not at the total.
+
+**What AI got wrong, and how it was caught.**
+
+| Mistake                                                                                                             | Caught by       |
+| ------------------------------------------------------------------------------------------------------------------- | --------------- |
+| A link to a case that does not exist opened the flashlight, and said nothing.                                       | The cold review |
+| With the new update rule, the reviewer got an old version, because another tab with the old version was still open. | The cold review |
+
+**Not fixed.** Once, when a site moves from the old update rule to the new one, a visitor must close all its tabs to get the new version. After that, updates arrive by themselves.
+
+**Checked by the team:** not yet.

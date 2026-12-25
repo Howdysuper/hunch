@@ -102,3 +102,12 @@ test('a lesson starts with a move already made, then suggests what to practice',
   await page.getByRole('link', { name: 'Cases', exact: true }).click();
   await expect(page.getByRole('heading', { name: /^Work on this next/ })).toBeVisible();
 });
+
+test('a link to a case that is not here says so, and never opens another one', async ({ page }) => {
+  await page.goto('/#/play?case=toaster');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'There is no case called “toaster”',
+  );
+  await page.getByRole('link', { name: 'See all the cases' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Cases');
+});

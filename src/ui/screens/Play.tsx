@@ -6,6 +6,7 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type JSX } from 'react';
 import { buildCase } from '../../builder/buildCase';
+import { readyCase } from '../../cases';
 import { db } from '../../data/db';
 import { count } from '../../engine/solver';
 import type { Action, Case } from '../../engine/types';
@@ -21,7 +22,7 @@ import { ListView } from '../board/ListView';
 import { Digits } from '../parts/Digits';
 import { Tape, type Block } from '../parts/Tape';
 import ui from '../parts/ui.module.css';
-import { go, usePlace } from '../router';
+import { go, linkTo, usePlace } from '../router';
 import { useGame } from '../store';
 import { playSound } from '../sound';
 import { useView } from '../view';
@@ -54,9 +55,32 @@ async function startFrom(params: URLSearchParams): Promise<void> {
   start(startLesson(params.get('lesson')) ?? { ...startReady(params.get('case')), number });
 }
 
+/** Someone followed a link to a case that is not here. Say so: another case would only confuse them. */
+function NoSuchCase({ id }: { id: string }): JSX.Element {
+  return (
+    <main id="main" className={ui.page}>
+      <h1>There is no case called “{id}”</h1>
+      <p>The link may have a typing mistake, or it may need a newer version of Hunch.</p>
+      <p className={ui.row}>
+        <a className={`${ui.button} ${ui.main}`} href={linkTo('cases')}>
+          See all the cases
+        </a>
+        <button type="button" className={ui.button} onClick={() => location.reload()}>
+          Look for a newer version
+        </button>
+      </p>
+    </main>
+  );
+}
+
 export function Play({ params }: { params: URLSearchParams }): JSX.Element | null {
   const { round, review, showReview } = useGame();
-  useEffect(() => void startFrom(params), [params]);
+  const wanted = params.get('case');
+  const missing = wanted !== null && !readyCase(wanted);
+  useEffect(() => {
+    if (!missing) void startFrom(params);
+  }, [params, missing]);
+  if (missing) return <NoSuchCase id={wanted.slice(0, 40)} />;
   if (!round) return null;
   if (showReview && review) return <Review round={round} review={review} />;
   const firstScreen = params.size === 0;
