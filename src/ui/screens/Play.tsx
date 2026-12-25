@@ -130,15 +130,19 @@ function CoachButton(): JSX.Element {
 
 interface VerdictProps {
   about: Coaching | null;
-  /** True once a move is made. The coach can need a moment to work out how good it was. */
   moved: boolean;
+  /** The coach can need a moment to work out how good the move was. */
+  thinking: boolean;
   open: boolean;
   onOpen: () => void;
 }
 
 /** How the last move did, in two words. It stays when Wren steps aside, and brings her back. */
-function Verdict({ about, moved, open, onOpen }: VerdictProps): JSX.Element {
-  if (!about) return <span className={s.verdict}>{moved ? 'checking' : 'none yet'}</span>;
+function Verdict({ about, moved, thinking, open, onOpen }: VerdictProps): JSX.Element {
+  if (!about) {
+    const words = thinking ? 'checking' : moved ? 'no answer' : 'none yet';
+    return <span className={s.verdict}>{words}</span>;
+  }
   const best = about.better === null;
   return (
     <button type="button" className={s.verdict} data-best={best} disabled={open} onClick={onOpen}>
@@ -169,7 +173,7 @@ export function PlayRound({ round, welcome = false }: PlayRoundProps): JSX.Eleme
   const isClass = round.source.kind === 'class';
   // In class, everyone plays the same round for a result, so nobody gets help.
   const coached = coach && !isClass && !round.demo;
-  const { about, open, close: closeCoach, reopen } = useCoach(round, coached);
+  const { about, thinking, open, close: closeCoach, reopen } = useCoach(round, coached);
   /** After the demo: the same machine, with a new fault. */
   const yourTurn = useCallback(() => {
     if (params.has('demo')) go('play', { case: 'robot' });
@@ -239,6 +243,7 @@ export function PlayRound({ round, welcome = false }: PlayRoundProps): JSX.Eleme
                 <dd>
                   <Verdict
                     moved={round.moves.length > 0}
+                    thinking={thinking}
                     about={about}
                     open={open}
                     onOpen={reopen}

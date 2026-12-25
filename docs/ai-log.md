@@ -244,3 +244,28 @@ Every AI-assisted change, written the same day: the tool, what was asked, what i
 | The first version of the names was hidden behind the buttons for looking around.                                | A screenshot    |
 
 **Checked by the team:** not yet.
+
+## 2026-12-24 · Claude (Claude Code): a seventh cold review, and a slow verdict
+
+**Asked.** Review Hunch again next to two other public entries, and fix what it finds.
+
+**What it did.** Two reviewers in a row said that "Last move: checking" stayed on the screen. On this computer it did not, so AI first said that it was only a slow tab. Then a browser test failed for the same reason. We slowed the browser down six times and timed each step.
+
+| What we timed, right after the page opened      | Before       | After         |
+| ----------------------------------------------- | ------------ | ------------- |
+| The solver has its answer                       | about 0.05 s | about 0.05 s  |
+| The verdict is on the screen                    | 2.7 to 5.2 s | 0.04 to 1.0 s |
+| The verdict, on a browser slowed down six times | 8.0 to 9.1 s | 0.5 to 1.0 s  |
+
+The answer was ready, but it waited for a pause that only Wren's strip needs, and for the 3D bench to load.
+
+**What AI got wrong, and how it was caught.**
+
+| Mistake                                                                                       | Caught by                  |
+| --------------------------------------------------------------------------------------------- | -------------------------- |
+| It said that the slow verdict was not real.                                                   | A browser test that failed |
+| Then it said that the verdict waits for the review. The solver needs less than 6 ms for each. | Timing it                  |
+| If the solver ever failed, the meter would say "checking" forever.                            | Reading the code           |
+| The buttons for looking around covered "Leave it" on a small laptop.                          | The cold review            |
+
+**Checked by the team:** not yet.

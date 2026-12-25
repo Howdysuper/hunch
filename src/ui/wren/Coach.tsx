@@ -25,12 +25,14 @@ const FACE: Record<Grade, Mood> = {
   wasted: 'oops',
 };
 
-/** Time to watch the parts being crossed off first. */
+/** Time to watch the parts being crossed off, before her strip covers the bottom of the bench. */
 const LET_THEM_LOOK = 900;
 
 export interface CoachState {
   /** What she says about the last move, or null while there is nothing to say. */
   about: Coaching | null;
+  /** True while she works out how good the last move was. */
+  thinking: boolean;
   /** Is her strip open? If not, the verdict is still on the meter, and pressing it opens this. */
   open: boolean;
   close: () => void;
@@ -38,7 +40,9 @@ export interface CoachState {
 }
 
 export function useCoach(round: Round, on: boolean): CoachState {
-  const [said, setSaid] = useState<{ round: Round; about: Coaching } | null>(null);
+  const [said, setSaid] = useState<{ round: Round; about: Coaching | null } | null>(null);
+  /** The round in which the player has had time to look at the bench. */
+  const [looked, setLooked] = useState<Round | null>(null);
   /** The round in which the player waved her away. She may not even have spoken yet. */
   const [quiet, setQuiet] = useState<Round | null>(null);
   useEffect(() => {
@@ -47,21 +51,33 @@ export function useCoach(round: Round, on: boolean): CoachState {
     if (!on || !last) return;
     let current = true;
     const [before, now] = [momentOf(round, made - 1), momentOf(round)];
-    const look = new Promise((done) => setTimeout(done, LET_THEM_LOOK));
-    void Promise.all([ask('coach', round.c, before.S, last, now.fixed ? 0 : now.S), look])
-      .then(([about]) => {
+    const look = setTimeout(() => setLooked(round), LET_THEM_LOOK);
+    // The meter shows the verdict as soon as it is known, even while the 3D bench is still loading.
+    void ask('coach', round.c, before.S, last, now.fixed ? 0 : now.S)
+      .then((about) => {
         if (current) setSaid({ round, about });
       })
-      .catch(() => undefined); // without the coach, the game still works
+      .catch(() => {
+        // Without the coach the game still works, but the meter must not say "checking" forever.
+        if (current) setSaid({ round, about: null });
+      });
     return () => {
       current = false;
+      clearTimeout(look);
     };
   }, [round, on]);
   // A new move makes a new round, so an old answer is never shown.
   const close = useCallback(() => setQuiet(round), [round]);
-  const reopen = useCallback(() => setQuiet(null), []);
-  const about = on && said?.round === round ? said.about : null;
-  return { about, open: about !== null && quiet !== round, close, reopen };
+  /** Pressing the verdict opens the strip at once, with no time to look first. */
+  const reopen = useCallback(() => {
+    setLooked(round);
+    setQuiet(null);
+  }, [round]);
+  const answered = said?.round === round;
+  const about = on && answered ? said.about : null;
+  const thinking = on && !answered && round.moves.length > 0;
+  const open = about !== null && looked === round && quiet !== round;
+  return { about, thinking, open, close, reopen };
 }
 
 interface CoachProps {

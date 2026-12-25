@@ -106,3 +106,22 @@ for (const width of [1366, 1280, 1100])
       .evaluateAll((bars) => bars.filter((b) => b.scrollWidth > b.clientWidth + 1).length);
     expect(spills).toBe(0);
   });
+
+test('if the engine breaks, the meter says so and the game goes on', async ({ page }) => {
+  await page.route('**/solver.worker*', (route) => route.abort());
+  await page.goto('/#/play?case=robot&round=1008');
+  await page.getByRole('button', { name: 'Is the hub light on?' }).click();
+  await expect(page.locator('[data-meter]')).toContainText('no answer');
+  await page.getByRole('button', { name: /^Motor cable/ }).click();
+  await expect(page.getByRole('button', { name: /^Replace Motor cable/ })).toBeVisible();
+});
+
+test('the buttons for looking around never cover the question about a part', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 700 });
+  await page.goto('/#/play?case=robot&round=1008');
+  await expect(page.getByText('Drag to look around')).toBeVisible({ timeout: 20_000 });
+  for (const part of ['Motor cable', 'Motor', 'Wheel coupler']) {
+    await partBox(page, part).click();
+    await page.getByRole('button', { name: 'Leave it' }).click({ timeout: 4000 });
+  }
+});
