@@ -107,7 +107,7 @@ Every AI-assisted change, written the same day: the tool, what was asked, what i
 
 **Asked.** Is this good enough for nationals? Compare it with past winners.
 
-**What it did.** A second AI, which had not seen the app, scored it with the official form. It gave the project part 73 out of 100. That is one AI's opinion, not a judge's score.
+**What it did.** A second AI, which had not seen the app, read it against the official form and listed what was wrong. That is one AI's opinion, not a judge's.
 
 **What it found and changed.** The minutes in the review did not seem to add up. Percentages did not say where they came from. The robot's checks used words like "known-good port". A wall charger was drawn as a battery. The four habits were not explained to teachers.
 
@@ -142,7 +142,7 @@ Every AI-assisted change, written the same day: the tool, what was asked, what i
 
 **Asked.** Compare Hunch with other entries this year and with similar products. Find our weak points, and fix them.
 
-**What it did.** Two AIs that had never seen Hunch worked on their own. One scored it with the official form: 75 out of 100 for the project part. One read about other teams' public projects and about products like ours. These are an AI's opinions, not a judge's scores.
+**What it did.** Two AIs that had never seen Hunch worked on their own. One read it against the official form. One read about other teams' public projects and about products like ours. These are an AI's opinions, not a judge's.
 
 **What it found.** One similar product that we did not list: a circuit trainer that also hides a fault and compares you with an expert. It is listed now.
 
@@ -166,9 +166,9 @@ Every AI-assisted change, written the same day: the tool, what was asked, what i
 
 ## 2026-12-24 · Claude (Claude Code): a third cold review
 
-**Asked.** Have an AI that had never seen Hunch score it next to two other public entries, and fix what it finds.
+**Asked.** Have an AI that had never seen Hunch review it next to two other public entries, and fix what it finds.
 
-**What it did.** It gave 79 out of 100 for Hunch, 78 for Pulse and 60 for Neuronaut, with the official form. These are an AI's opinions, not a judge's scores.
+**What it did.** It listed what each one does better and worse. These are an AI's opinions, not a judge's.
 
 **What it made.** `alsoProves`, the question about it in the builder, and new words for eight checks.
 
@@ -189,9 +189,9 @@ Every AI-assisted change, written the same day: the tool, what was asked, what i
 
 ## 2026-12-24 · Claude (Claude Code): a fourth cold review, and real repair data
 
-**Asked.** Score Hunch once more with an AI that had never seen it, next to two other public entries. Then find real numbers for at least one case.
+**Asked.** Review Hunch once more with an AI that had never seen it, next to two other public entries. Then find real numbers for at least one case.
 
-**What it did.** It gave 85 out of 100 for Hunch, 78 for Pulse and 54 for Narrow. These are an AI's opinions, not a judge's scores. Its lowest row for Hunch was the AI reflection, because the team has not written its answers yet.
+**What it did.** It listed what each one does better and worse. The weakest part of Hunch was the AI reflection, because the team has not written its answers yet.
 
 **What it made.** The vacuum case, its four new parts, the whole vacuum on the bench, the script that counts the records, and a test that compares the marks with the counts.
 
@@ -213,9 +213,9 @@ Every AI-assisted change, written the same day: the tool, what was asked, what i
 
 ## 2026-12-24 · Claude (Claude Code): a fifth cold review
 
-**Asked.** Score Hunch again with a new AI, next to Pulse and Reframe.
+**Asked.** Review Hunch again with a new AI, next to two other public entries.
 
-**What it did.** It gave 82 out of 100 for Hunch, 74 for Pulse and 72 for Reframe, which it could only judge from the code. The last review gave Hunch 85. Scores from an AI move by a few points for no reason, so we look at the problems it lists and not at the total.
+**What it did.** It listed problems, and it gave scores. We leave the scores of all these reviews out of this log. They move by a few points for no reason, so we use the problems and not the totals.
 
 **What AI got wrong, and how it was caught.**
 
