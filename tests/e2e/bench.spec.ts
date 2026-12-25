@@ -3,9 +3,17 @@ import { expect, test, type Page } from '@playwright/test';
 import { READY_CASES } from '../../src/cases';
 import { partBox, replace } from './helpers';
 
-/** The test computer has no graphics card, so ask for 3D instead of waiting for "fast enough". */
-const askFor = (page: Page, wish: 'bench' | 'flat'): Promise<unknown> =>
-  page.addInitScript((w) => localStorage.setItem('hunch-view', JSON.stringify({ wish: w })), wish);
+/**
+ * Ask for 3D instead of waiting for "fast enough". GitHub's computers have no graphics chip, and
+ * drawing every moving picture there takes minutes. So there each move is drawn once, at its end.
+ */
+async function askFor(page: Page, wish: 'bench' | 'flat'): Promise<void> {
+  if (process.env.CI) await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.addInitScript(
+    (w) => localStorage.setItem('hunch-view', JSON.stringify({ wish: w })),
+    wish,
+  );
+}
 
 const board = (page: Page) => page.getByRole('group', { name: /^Diagram/ });
 /** The picture of a part on the flat board, but not of the foam it sits in. */
@@ -19,16 +27,17 @@ async function fixIt(page: Page, names: string[], keys: boolean): Promise<void> 
     const box = partBox(page, name);
     if (!(await box.count()) || (await box.isDisabled())) continue;
     if ((await box.getAttribute('data-state')) !== 'suspect') continue;
+    const confirm = page
+      .getByRole('group', { name: /^Replace/ })
+      .getByRole('button')
+      .first();
     if (keys) {
       await box.press('Enter');
-      await page.keyboard.press('Enter'); // the confirm button has the focus now
+      await expect(confirm).toBeFocused(); // so the next press needs no Tab
+      await page.keyboard.press('Enter');
     } else {
       await box.click();
-      await page
-        .getByRole('group', { name: /^Replace/ })
-        .getByRole('button')
-        .first()
-        .click();
+      await confirm.click();
     }
   }
   await expect(page.getByRole('button', { name: 'See how you did' })).toBeVisible();

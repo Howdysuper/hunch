@@ -71,7 +71,7 @@ More: [requirements](docs/requirements.md), [decisions](docs/decisions.md), [AI 
 
 - A second program that tries every sequence, with no shortcuts, agrees with the solver on 300 of 300 random cases.
 - The best plan always scores 100, and a tie for best counts as best.
-- A browser plays full games with the mouse, with only the keyboard, and with no internet. It plays all nine cases on the 3D bench too.
+- A browser plays full games with the mouse, with only the keyboard, and with no internet. It plays all nine cases on the 3D bench too. (On GitHub, without the animations, because its computers have no graphics chip.)
 - First visit on a slow phone connection (Chrome's "Slow 4G" numbers with a 4x slower processor, measured on 24 December 2026): ready to play in 7 to 10 seconds over three tries, with about 300 KB downloaded. The 3D bench adds about 180 KB after that. Later visits load from the device, even with no internet.
 
 ## What it does not do
